@@ -1,0 +1,161 @@
+<ion-content style="--background: #002152;">
+
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <ion-icon (click)="cancel()" style="color: white; font-size: 25px; padding: 15px;"
+      name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium'; color: #FFF;">{{'locale.Documents' | translate}}</div>
+    <ion-icon style="color: white; font-size: 25px; padding: 15px; opacity: 0;" name="chevron-back-outline"></ion-icon>
+  </div>
+
+  <div
+    style="width: 100%;padding: 10px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .7s, opacity .5s;">
+    <div>
+
+      <div style="border-radius: 30px; padding: 20px; background: #FFF;">
+        <div style="display: flex; align-items: center;">
+
+          <img style="height: 60px; width: 60px; border-radius: 100%; margin-right: 10px;"
+            [src]="userinfo?.photo || 'assets/icon/icon.png'" alt="">
+
+          <div style="font-size: 14px; color: #0067FF; font-family: 'Gotham Medium';">
+            <div style="margin-bottom: 5px; font-size: 20px;">{{userinfo?.name}}</div>
+            <div>+{{userinfo?.phone}}</div>
+          </div>
+        </div>
+
+        <div style="color: #0067FF; font-size: 14px; font-family: 'Gotham Medium'; margin-top: 20px;">{{'locale.Personal Informations' | translate}}
+        </div>
+
+        <div style="border-radius: 20px; background: white; margin-top: 10px;">
+          <div style="font-size: 12px; color: #0067FF; ">{{'locale.Monthly Income' | translate}}</div>
+          <div
+            style=" display: flex; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;">
+            <div style="color: #0067FF;  margin-right: 10px; font-size: 12px; ">RM </div>
+            <div style="color:#0067FF; font-size: 16px;"> {{requiredInput['monthly_income']}}</div>
+          </div>
+        </div>
+
+        <div style="border-radius: 20px; background: white; margin-top: 10px;">
+          <div style="font-size: 12px; color: #0067FF; ">{{'locale.Email Address' | translate}}</div>
+          <div
+            style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;">
+            {{requiredInput['email']}}</div>
+        </div>
+
+        <div style="border-radius: 20px; background: white; margin-top: 10px;">
+          <div style="font-size: 12px; color: #0067FF; ">{{'locale.Current Residential Address' | translate}}</div>
+          <div
+            style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;">
+            {{requiredInput['address']}}</div>
+        </div>
+
+        <div style="border-radius: 20px; background: white; margin-top: 10px;">
+          <div style="font-size: 12px; color: #0067FF; ">{{'locale.Marital Status' | translate}}Marital Status</div>
+          <div
+            style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;">
+            {{requiredInput['marital_status']}}</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div
+    style="width: 100%;padding: 10px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .7s, opacity .5s;">
+    <div>
+
+      <div style="border-radius: 30px; padding: 20px; background: #FFF;">
+
+        <div style="color: #0067FF; font-size: 14px; font-family: 'Gotham Medium'; margin-bottom: 20px;">{{'locale.Job Information' | translate}}
+        </div>
+
+        <div style="border-radius: 20px; background: white; margin-top: 10px;">
+          <div style="font-size: 12px; color: #0067FF; ">{{'locale.Employment Position' | translate}}</div>
+          <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['emp_position']}}</div>
+        </div>
+
+        <div style="border-radius: 20px; background: white; margin-top: 10px;">
+          <div style="font-size: 12px; color: #0067FF; ">{{'locale.Year(s) of Employment' | translate}}</div>
+          <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['year_exp']}}</div>
+        </div>
+
+        <div style="border-radius: 20px; background: white; margin-top: 10px;">
+          <div style="font-size: 12px; color: #0067FF; ">{{'locale.Company Name' | translate}}</div>
+          <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['company_name']}}</div>
+        </div>
+
+        <div style="border-radius: 20px; background: white; margin-top: 10px;">
+          <div style="font-size: 12px; color: #0067FF; ">{{'locale.Office Address' | translate}}</div>
+          <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['company_address']}}</div>
+        </div>
+
+        <div style="border-radius: 20px; background: white; margin-top: 10px;">
+          <div style="font-size: 12px; color: #0067FF; ">{{'locale.Office Contact Number' | translate}}</div>
+          <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['company_contact']}}</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div
+    style="width: 100%;padding: 10px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .7s, opacity .5s;">
+
+    <div style="border-radius: 30px; padding: 20px; background: #FFF;">
+
+      <div style="color: #0067FF; font-size: 14px; font-family: 'Gotham Medium'; margin-bottom: 20px;">{{'locale.Reference' | translate}} 1
+      </div>
+
+      <div style="border-radius: 20px; background: white; margin-top: 10px;">
+        <div style="font-size: 12px; color: #0067FF; ">{{'locale.Name' | translate}}</div>
+        <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['refercontact1'].name}}</div>
+      </div>
+
+      <div style="border-radius: 20px; background: white; margin-top: 10px;">
+        <div style="font-size: 12px; color: #0067FF; ">{{'locale.Relationship' | translate}}</div>
+        <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['refercontact1'].relationship}}
+        </div>
+      </div>
+
+      <div style="border-radius: 20px; background: white; margin-top: 10px;">
+        <div style="font-size: 12px; color: #0067FF; ">{{'locale.Contact Number' | translate}}</div>
+        <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['refercontact1'].contact}}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div
+    style="width: 100%;padding: 10px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .7s, opacity .5s;">
+
+    <div style="border-radius: 30px; padding: 20px; background: #FFF;">
+
+      <div style="color: #0067FF; font-size: 14px; font-family: 'Gotham Medium'; margin-bottom: 20px;">{{'locale.Reference' | translate}} 2
+      </div>
+
+      <div style="border-radius: 20px; background: white; margin-top: 10px;">
+        <div style="font-size: 12px; color: #0067FF; ">{{'locale.Name' | translate}}</div>
+        <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['refercontact2'].name}}</div>
+      </div>
+
+      <div style="border-radius: 20px; background: white; margin-top: 10px;">
+        <div style="font-size: 12px; color: #0067FF; ">{{'locale.Relationship' | translate}}</div>
+        <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['refercontact2'].relationship}}
+        </div>
+      </div>
+
+      <div style="border-radius: 20px; background: white; margin-top: 10px;">
+        <div style="font-size: 12px; color: #0067FF; ">{{'locale.Contact Number' | translate}}</div>
+        <div style="color:#0067FF; font-size: 16px; margin-top: 5px; background-color: #C8DEFF; padding: 15px 20px; border-radius: 30px;"> {{requiredInput['refercontact2'].contact}}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+</ion-content>

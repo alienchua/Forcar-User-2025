@@ -1,0 +1,49 @@
+<ion-tabs #myTabs (ionTabsDidChange)="getSelectedTab()" style="font-family: 'Gotham Medium';">
+
+  <ion-tab-bar slot="bottom"
+    style="border-radius: 10px 10px 0px 0px; margin-top: -10px; padding: 10px 0px; 
+    box-shadow: 0px 0px 20px rgba(0, 123, 200, 0.2); display: flex; align-items: center; justify-content: space-around;">
+
+    <ion-tab-button tab="tab1" style="min-width:  max-content; max-width: max-content" class="disable-ripple">
+      <div [ngClass]="nowtab === 'tab1' ? 'selected' : 'selectedx'"
+        style="display: flex; align-items: center; transition: .2s; border-radius: 100px; color: white;">
+        <img style=" height: 25px; width: 25px; object-fit: contain;"
+          [src]="nowtab !== 'tab1' ? 'assets/icon/icon.svg' : 'assets/homet.png'">
+        <div [ngStyle]="{'color': nowtab === 'tab1' ? 'white' : '#81B4FF'}" style="margin-left: 5px; font-size: 14px;">
+          {{'locale.Home'|translate}}</div>
+      </div>
+    </ion-tab-button>
+
+    <!-- <ion-tab-button tab="tab4" style="min-width:  max-content; max-width: max-content" class="disable-ripple">
+      <div [ngClass]="nowtab === 'tab4' ? 'selected' : 'selectedx'"
+        style="display: flex; align-items: center; transition: .2s; border-radius: 100px; color: white;">
+        <img [ngStyle]="{'display': nowtab !== 'tab4' ? 'initial' : 'none'}"
+          style=" height: 25px; width: 25px; object-fit: contain;" src="assets/home.png">
+        <img [ngStyle]="{'display': nowtab === 'tab4' ? 'initial' : 'none'}"
+          style=" height: 25px; width: 25px; object-fit: contain;" src="assets/homet.png">
+        <div [ngStyle]="{'display': nowtab === 'tab4' ? 'initial' : 'none'}" style="margin-left: 5px; font-size: 14px;">
+          {{'locale.My Car'|translate}}</div>
+      </div>
+    </ion-tab-button> -->
+
+    <ion-tab-button tab="tab2" style="min-width:  max-content;max-width: max-content" class="disable-ripple">
+      <div [ngClass]="nowtab === 'tab2' ? 'selected' : 'selectedx'"
+        style="display: flex; align-items: center; transition: .2s; border-radius: 100px; color: white;">
+        <img style=" height: 25px; width: 25px; object-fit: contain;" src="assets/activity.svg">
+        <div [ngStyle]="{'color': nowtab === 'tab2' ? 'white' : '#81B4FF'}" style="margin-left: 5px; font-size: 14px;">
+          {{'locale.Activity'|translate}}</div>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="tab3" style="min-width:  max-content;max-width: max-content" class="disable-ripple">
+      <div [ngClass]="nowtab === 'tab3' ? 'selected' : 'selectedx'"
+        style="display: flex; align-items: center; transition: .2s; border-radius: 100px; color: white;">
+        <img style=" height: 25px; width: 25px; object-fit: contain;" src="assets/profile.svg">
+        <div [ngStyle]="{'color': nowtab === 'tab3' ? 'white' : '#81B4FF'}" style="margin-left: 5px; font-size: 14px;">
+          {{'locale.Profile'|translate}}</div>
+      </div>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+
+</ion-tabs>

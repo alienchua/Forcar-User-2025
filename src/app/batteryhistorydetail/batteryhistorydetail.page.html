@@ -1,0 +1,137 @@
+<ion-content [fullscreen]="true" style='--background: #FFF;'>
+
+  <div style="color:#2D2B29; display: flex; align-items: center; justify-content: space-between;">
+    <ion-icon name="chevron-back" class="ion-padding" size="large" (click)="cancel()"></ion-icon>
+    <span style="font-weight: bold; font-size: 20px;">{{'locale.Order Detail' | translate}}</span>
+    <ion-icon name="ellipse" class="ion-padding" size="large" style="opacity: 0;"></ion-icon>
+  </div>
+
+  <ion-card style="background:white; border-radius: 20px; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);">
+    <ion-list style="background-color: inherit;">
+
+      <ion-list-header style="--color:#7e7e7e;">
+        <ion-label>
+          <h3>{{'locale.Order Detail' | translate}}</h3>
+        </ion-label>
+      </ion-list-header>
+
+      <ion-item lines="none" style="--background: transparent; --color: #2D2B29;">
+        <ion-label slot="start">ID</ion-label>
+        <ion-label slot="end">BS{{orderDetail.no}}</ion-label>
+      </ion-item>
+
+      <ion-item lines="none" style="--background: transparent; --color: #2D2B29;">
+        <ion-label slot="start">{{'locale.Order Time' | translate}}</ion-label>
+        <ion-label slot="end">
+          {{orderDetail.order_time | date : 'hh:mm aa'}}
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none" style="--background: transparent; --color: #2D2B29;">
+        <ion-label slot="start">{{'locale.Complete Time' | translate}}</ion-label>
+        <ion-label slot="end">
+          {{orderDetail.complete_time | date : 'hh:mm aa'}}
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none" style="--background: transparent; --color: #2D2B29;">
+        <ion-label slot="start">{{'locale.Status' | translate}}</ion-label>
+        <ion-label slot="end">{{orderDetail.status}}</ion-label>
+      </ion-item>
+
+      <ion-item [lines]="orderDetail.total ? 'none' : 'full'" style="--background: transparent; --color: #2D2B29;"
+        *ngIf="orderDetail.remark">
+        <ion-label class="ion-text-wrap">
+          <h3 style="font-size: 16px;">{{'locale.Order Remark' | translate}}</h3>
+          <p style="color: #2D2B29;">
+            {{orderDetail.remark}}
+          </p>
+        </ion-label>
+      </ion-item>
+
+      <ion-list style="background-color: inherit;">
+        <ion-list-header style="--color:#7e7e7e;">
+          <ion-label>
+            <h3>{{'locale.Cart' | translate}}</h3>
+          </ion-label>
+        </ion-list-header>
+        <ion-item lines="none" *ngFor="let item of orderDetail.cart" style="--background: transparent; --color: #2D2B29;">
+          <ion-label slot="start">{{item.name}}</ion-label>
+          <ion-label slot="end">{{item.price | currency : 'RM '}}</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-item lines="none" style="--background: transparent; --color: #2D2B29;" *ngIf="orderDetail.total">
+        <ion-label slot="start">{{'locale.Payment methods' | translate}}</ion-label>
+        <ion-label slot="end">{{orderDetail.payment || '-'}}</ion-label>
+      </ion-item>
+
+      <ion-item lines="full" style="--background: transparent; --color: #2D2B29;" *ngIf="orderDetail.total">
+        <ion-label slot="start">{{'locale.Total Amount' | translate}}</ion-label>
+        <ion-label slot="end">{{orderDetail.total | currency : 'RM '}}</ion-label>
+      </ion-item>
+
+      <hr>
+
+      <ion-list-header style="--color:#7e7e7e;">
+        <ion-label>
+          <h3>{{'locale.Client' | translate}}</h3>
+        </ion-label>
+      </ion-list-header>
+      <ion-item lines="none" style="--background: transparent; --color: #2D2B29;">
+        <ion-label slot="start">{{'locale.Name' | translate}}</ion-label>
+        <ion-label slot="end">{{orderDetail.name}}</ion-label>
+      </ion-item>
+
+      <ion-item lines="none" style="--background: transparent; --color: #2D2B29;">
+        <ion-label slot="start">{{'locale.Contact' | translate}}</ion-label>
+        <ion-label slot="end">{{orderDetail.phone}}</ion-label>
+      </ion-item>
+
+      <ion-item lines="full" style="--background: transparent; --color: #2D2B29; align-items: unset; margin-top: 10px;">
+        <ion-label slot="start" style="max-width: max-content;">{{'locale.Address' | translate}}</ion-label>
+        <ion-label slot="end" class="ion-text-wrap"
+          style="text-align: end; margin-top: 0;">{{orderDetail.address}}</ion-label>
+      </ion-item>
+
+      <hr>
+
+      <ion-list-header style="--color:#7e7e7e;">
+        <ion-label>
+          <h3>{{'locale.Rider' | translate}}</h3>
+        </ion-label>
+      </ion-list-header>
+      <ion-item lines="none" style="--background: transparent; --color: #2D2B29;">
+        <ion-label slot="start">{{'locale.Name' | translate}}</ion-label>
+        <ion-label slot="end">{{orderDetail.rider_name}}</ion-label>
+      </ion-item>
+
+      <ion-item lines="full" style="--background: transparent; --color: #2D2B29;">
+        <ion-label slot="start">{{'locale.Contact' | translate}}</ion-label>
+        <ion-label slot="end">{{orderDetail.rider_phone}}</ion-label>
+      </ion-item>
+
+      <hr>
+
+      <ion-list-header style="--color:#7e7e7e;">
+        <ion-label>
+          <h3>{{'locale.Car Detail' | translate}}</h3>
+        </ion-label>
+      </ion-list-header>
+      <ion-item lines="none" style="--background: transparent; --color: #2D2B29;">
+        <ion-label slot="start">{{'locale.Car Plate' | translate}}</ion-label>
+        <ion-label slot="end"
+          style="max-width: 34vw; width: max-content;">{{textspliter(orderDetail.car_detail)[0]}}</ion-label>
+      </ion-item>
+
+      <ion-item [lines]="orderDetail.orderRemark ? 'full' : 'none'"
+        style="--background: transparent; --color: #2D2B29; margin-top: 10px; align-items: unset;">
+        <ion-label slot="start" style="max-width: max-content;">{{'locale.Car Model' | translate}}</ion-label>
+        <ion-label slot="end" class="ion-text-wrap"
+          style="text-align: end; margin-top: 0;">{{textspliter(orderDetail.car_detail)[1]}}</ion-label>
+      </ion-item>
+
+      <br>
+    </ion-list>
+  </ion-card>
+</ion-content>

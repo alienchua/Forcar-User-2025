@@ -1,0 +1,65 @@
+<ion-content style='--background: white;'>
+
+  <div style="padding: 15px; border-radius: 15px; color: #0067FF;
+       display: flex; align-items: center; justify-content: space-between;">
+    <ion-icon (click)="back()" style="font-size: 30px;" name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium';"> {{'locale.Workshop Ratings'|translate}}</div>
+    <ion-icon style="font-size: 20px;color: transparent;" name="add"></ion-icon>
+  </div>
+
+  <div style="border-radius: 10px 10px 0 0;margin-top: -8px;background: white;z-index: 10;padding:25px 15px;">
+
+    <div style="display: flex; justify-content:space-between;">
+      <div style="color: #81B4FF; font-size: 16px;font-family: 'Gotham Medium'; margin-bottom: 15px;"> {{'locale.Ratings &
+        Reviews'|translate}} </div>
+
+
+      <div style="font-size: 12px;color: #81B4FF;">
+        {{vendor.rating_count}} {{'locale.Ratings'|translate}}</div>
+    </div>
+
+    <div style="display: flex;align-items: center;justify-content: space-between; height: 8vh;">
+
+      <div style="width: 20%; text-align: center;">
+        <div style="font-family: 'Gotham Medium'; font-size: 25px;color: #0067FF;">{{(vendor.rating /
+          vendor.rating_count).toFixed(1)}} <span style="font-size: 10px; color:#002761;">/ 5</span></div>
+      </div>
+
+      <div style="width: 80%; height: 100%; display: flex; justify-content: space-between; flex-direction: column;">
+
+        <div *ngFor="let x of [5,4,3,2,1]" style="display: flex; align-items: center;">
+          <div
+            style="display: flex; align-items: center; justify-content: flex-end; width: 30%; min-width: 80px; padding-right: 10px;">
+            <ion-icon *ngFor="let y of arrayer(x)" style="color: #FFC327; font-size: 12px;" name="star"></ion-icon>
+          </div>
+          <div style="width: 70%;height: 5px;border-radius: 100px;background: #ededed; position: relative;">
+            <div [ngStyle]="{'width': rating_counter(x) + '%' }"
+              style="background: #0067FF; border-radius: 100px; height: 5px;"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div style="padding: 10px 15px;">
+
+    <div *ngFor="let x of logs" style="padding: 15px; border-radius:20px; margin-bottom:10px; background: #EAF5FF; ">
+
+      <div style="font-size: 14px;font-weight: 750; color: #002152;">{{x['username']}}</div>
+
+      <div style="display: flex; align-items: center; margin: 3px 0px 5px 0px;">
+        <ion-icon *ngFor="let y of arrayer(x['rating'])" style="font-size: 12px; color: #FFC327" name="star">
+        </ion-icon>
+      </div>
+
+      <div *ngIf="x['feedback']"
+        style="font-size: 12px;display: -webkit-box ;overflow: hidden; text-overflow: ellipsis;-webkit-box-orient: vertical;-webkit-line-clamp: 3; color:#002152;">
+        "{{x['feedback']}}."</div>
+
+    </div>
+
+  </div>
+</ion-content>

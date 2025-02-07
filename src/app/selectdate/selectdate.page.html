@@ -1,0 +1,15 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Select Date</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content style='--background: white;'>
+  <div style="padding: 20px;">
+    <ion-datetime [(ngModel)]="date" style="border-radius: 20px;" presentation="date"></ion-datetime>
+    <ion-button (click)="complete()" style="margin-top: 20px; width: 100%; --background: #0251C8;">
+      {{'locale.Select'|translate}}</ion-button>
+  </div>
+</ion-content>

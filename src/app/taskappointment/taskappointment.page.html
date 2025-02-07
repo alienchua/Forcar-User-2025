@@ -1,0 +1,188 @@
+<ion-content style='--background: white;'>
+  <!-- Header -->
+  <div style="background-color: #09223C; padding: 15px; border-radius: 15px;margin: 15px;">
+    <div style="color: white; display: flex; align-items: center; justify-content: space-between;">
+      <ion-icon (click)="back()" style="font-size: 20px;" name="chevron-back-outline"></ion-icon>
+      <div style="font-size: 18px; ">{{'locale.Appointment'|translate}}</div>
+      <ion-icon style="font-size: 20px;color: transparent;" name="add"></ion-icon>
+    </div>
+    <div
+      style="height: 35px ;background-color: #CDE1FF;text-align: center; padding: 10px 15px; display: flex; align-items: center; border-radius: 20px; margin-top: 30px;">
+      <img src="assets/magni.png" alt="">
+      <ion-input
+        style="font-size: 12px; color: #103826; --placeholder-color: #000000; --placeholder-opacity: 1;  font-family: 'Gotham Medium'; letter-spacing: 0.6px;"
+        class="ion-no-padding" placeholder="{{'locale.Search'|translate}}" clearInput="true"></ion-input>
+    </div>
+  </div> <!-- Calender -->
+  <div style="display: flex;align-items: center;justify-content: space-between;padding: 0 20px;">
+    <div (click)="datestartfilter()"
+      style="min-height: 31px;background-color: #C5D4FF;border-radius: 15px;display: flex;justify-content: space-between;align-items: center;padding:5px 10px;">
+      <img src="assets/calendar-fill.png">
+      <div style="color: #0251C8;margin-bottom: -2px;font-size: 14px;margin-left: 10px;">{{datestart |date : 'dd MMM
+        yyyy'}}</div>
+    </div> <img src="assets/arrow-right.png">
+    <div (click)="dateendfilter()"
+      style="min-height: 31px;background-color: #C5D4FF;border-radius: 15px;display: flex;justify-content: space-between;align-items: center;padding: 5px 10px;">
+      <img src="assets/calendar-fill.png">
+      <div style="color: #0251C8;margin-bottom: -2px;font-size: 14px;margin-left: 10px;">{{dateend |date : 'dd MMM
+        yyyy'}}</div>
+    </div>
+  </div> <!-- Quotation/Appointment/Invoice -->
+  <!-- <div class="noscroll" style="display: flex; align-items: center; padding: 0px 10px; padding-top: 30px; position: sticky; top: 0px;background-color: #f7f9fd;  overflow-x: scroll;overflow-y: hidden; z-index: 100; ">    <div (click)="tab = 0" [ngClass]="tab == 0? 'active' : 'activex'" style="width: calc( 100% / 3);     min-width: max-content;">Request <span *ngIf="request.length > 0">({{request.length}})</span></div>    <div (click)="tab = 1" [ngClass]="tab == 1? 'active' : 'activex'" style="width: calc( 100% / 3);    min-width: max-content;">Upcoming <span *ngIf="request.length > 0">({{upcoming.length}})</span></div>    <div (click)="tab = 2" [ngClass]="tab == 2? 'active' : 'activex'" style="width: calc( 100% / 3);    min-width: max-content;">Past</div>  </div> -->
+  <!-- List -->
+  <div
+    style="background-color: white; min-height: calc(100% - 250px); width: 100%; padding: 0px 20px; margin-top: 15px;">
+    <!-- Request List -->
+    <div *ngIf="tab == 0">
+      <div (click)="appointmentDetails(x)" *ngFor="let x of filterer(request)"
+        style="padding: 20px 0px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #D0E6F4;">
+        <div style="display: flex; align-items: center;">
+          <div
+            style="font-family: 'Gotham Medium';  color: white; background-color: #09223C; letter-spacing: 0.8px; padding: 5px 7.5px 0 7.5px;             border-radius: 15px;width: 75px;height: 75px;display: flex;flex-direction: column;justify-content: space-between;align-items: center;">
+            <div style="font-size: 14px;">{{x.appointment_date |date: 'MMM yy'}}</div>
+            <div style="font-size: 35px;">{{x.appointment_date |date: 'dd'}}</div>
+          </div>
+          <div style="margin: 0 10px;">
+            <div style="font-family: 'Gotham Medium'; font-size: 16px;">{{x.car_plate ||('locale.No Car Selected'|translate)}} </div>
+            <div style="font-size: 12px; margin-top: 10px; color: #7A7A7A; font-weight: 500;"> {{'locale.Requested
+              on'|translate}}</div>
+            <div style="font-size: 12px; margin-top: 5px; color: #7A7A7A; font-weight: 500;"> {{x.date |date: 'dd MMM
+              yyyy | hh:mm a'}} </div>
+          </div>
+        </div>
+        <div style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
+          <!-- *ngIf="x.status == false" -->
+          <div style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
+            <div style="font-family: 'Gotham Medium'; color: #0251C8; font-size: 15px;font-family: 'Gotham Medium';width: 66px;">
+              {{x.appointment_date |date: 'hh:mm a'}}</div>
+            <div
+              style="background: #233862;border-radius: 15px;margin-top: 7px;color: white;font-size: 14px;height: 23px;width: 90px;            display: flex;justify-content: center;align-items: center;">
+              {{'localePending|translate}}</div>
+          </div>
+          <!-- <div *ngIf="x.status" style="margin-top: 7px;color: #00D709;font-size: 14px;width: 90px;            display: flex;justify-content: center;align-items: center;">            {{x.price | currency: 'RM '}}</div> -->
+        </div>
+      </div>
+    </div> <!-- Upcoming List -->
+    <div *ngIf="tab == 1">
+      <div (click)="appointmentDetails(x)" *ngFor="let x of filterer(upcoming)"
+        style="padding: 20px 0px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #D0E6F4;">
+        <div style="display: flex; align-items: center;">
+          <div
+            style="font-family: 'Gotham Medium';  color: white; background-color: #09223C; letter-spacing: 0.8px; padding: 5px 7.5px 0 7.5px;             border-radius: 15px;width: 75px;height: 75px;display: flex;flex-direction: column;justify-content: space-between;align-items: center;">
+            <div style="font-size: 14px;">{{x.appointment_date |date: 'MMM yy'}}</div>
+            <div style="font-size: 35px;">{{x.appointment_date |date: 'dd'}}</div>
+          </div>
+          <div style="margin: 0 10px;">
+            <div style="font-family: 'Gotham Medium'; font-size: 16px;">{{x.car_plate ||('locale.No Car Selected'|translate)}} </div>
+            <div style="font-size: 12px; margin-top: 10px; color: #7A7A7A; font-weight: 500;"> {{'locale.Requested
+              on'|translate}}</div>
+            <div style="font-size: 12px; margin-top: 5px; color: #7A7A7A; font-weight: 500;"> {{x.date |date: 'dd MMM
+              yyyy | hh:mm a'}} </div>
+          </div>
+        </div>
+        <div style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
+          <div style="font-family: 'Gotham Medium'; color: #0251C8; font-size: 15px;font-family: 'Gotham Medium';width: 66px;">
+            {{x.appointment_date |date: 'hh:mm a'}} </div>
+          <div
+            style="background: #00BF13;border-radius: 15px;margin-top: 7px;color: white;font-size: 14px;height: 23px;width: 90px;            display: flex;justify-content: center;align-items: center;">
+            {{'locale.Approved'|translate}}</div>
+        </div>
+      </div>
+    </div> <!-- Past List -->
+    <div *ngIf="tab == 2">
+      <div (click)="appointmentPastDetails(x)" *ngFor="let x of filterer(past)"
+        style="padding: 20px 0px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #D0E6F4;">
+        <div style="display: flex; align-items: center;">
+          <div
+            style="font-family: 'Gotham Medium';  color: white; background-color: #09223C; letter-spacing: 0.8px; padding: 5px 7.5px 0 7.5px;             border-radius: 15px;width: 75px;height: 75px;display: flex;flex-direction: column;justify-content: space-between;align-items: center;">
+            <div style="font-size: 14px;">{{x.appointment_date |date: 'MMM yy'}}</div>
+            <div style="font-size: 35px;">{{x.appointment_date |date: 'dd'}}</div>
+          </div>
+          <div style="margin: 0 10px;">
+            <div style="font-family: 'Gotham Medium'; font-size: 16px;">{{x.car_plate ||('locale.No Car Selected'|translate)}} </div>
+            <div style="font-size: 12px; margin-top: 10px; color: #7A7A7A; font-weight: 500;"> {{'locale.Requested
+              on'|translate}}</div>
+            <div style="font-size: 12px; margin-top: 5px; color: #7A7A7A; font-weight: 500;"> {{x.date |date: 'dd MMM
+              yyyy | hh:mm a'}} </div>
+          </div>
+        </div>
+        <div style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
+          <div style="font-family: 'Gotham Medium'; color: #0251C8; font-size: 15px;font-family: 'Gotham Medium';width: 66px;">
+            {{x.appointment_date |date: 'hh:mm a'}} </div>
+          <div [ngClass]="x.status == 'Complete' ? 'green' : 'red' "
+            style="border-radius: 15px;margin-top: 7px;color: white;            font-size: 14px;height: 23px;width: 90px;display: flex;justify-content: center;align-items: center;">
+            {{x.status}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+<div *ngIf="onrequest"
+  style="position: fixed;top: 0; left: 0;z-index: 100;background: rgba(0, 0, 0, 0.50); width: 100%; height: 100%;backdrop-filter: blur(3px);">
+  <div
+    style="height: 80%;width: 100%;position: fixed;bottom: 0; left: 0;z-index: 110;background-color: white;border-radius: 30px 30px 0 0;padding: 0 20px 20px 20px; overflow-y: scroll;">
+    <div
+      style="position: sticky;top: 0;left: 0;font-size: 25px; z-index: 120;background-color: white;padding-top: 15px;color: black;">
+      <ion-icon (click)="closeRequest()" style="font-size: 25px; " name="close-outline"></ion-icon>
+    </div>
+    <div style="margin-top: 15px;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Service Selection'|translate}}
+        ({{'locale.Optional'|translate}})</div>
+      <ion-select class="ion-no-padding" placeholder="Select a service type" interface="popover" md="ios"
+        style="width: 100%;height: 30px; margin-right: 10px;        padding: 0 15px;margin-top: 10px; background: #D7ECFF; border-radius: 7px;font-size: 12px;color: #0251C8;">
+        <ion-select-option value="Car Wash">{{'locale.Car Wash Service'|translate}}</ion-select-option>
+        <ion-select-option value="Polishing Service">{{'locale.Polishing Service'|translate}}</ion-select-option>
+        <ion-select-option value="General Service">{{'locale.General Service'|translate}}</ion-select-option>
+        <ion-select-option value="Car Wash">{{'locale.Change Battery'|translate}}</ion-select-option>
+        <ion-select-option value="Painting">{{'locale.Painting'|translate}}</ion-select-option>
+      </ion-select>
+    </div>
+    <div style="margin-top: 15px;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Available Date'|translate}}</div>
+      <div style="min-width: max-content;">
+        <div (click)="date()"
+          style="height: 30px;padding: 10px; background-color: #D7ECFF; margin-top: 10px;           border-radius: 10px; display: flex; align-items: center;">
+          <div style="color: #0251C8; font-size: 12px; margin: 0px 5px; width: 100%;"> {{datetime.datetime |date: 'dd
+            MMM yyyy'}} </div> <img src="assets/arrow.png" alt="">
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 15px; min-width: max-content;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Available Time'|translate}}</div>
+      <div (click)="time()"
+        style="height: 30px;padding: 10px; background-color: #D7ECFF; margin-top: 10px;         border-radius: 10px; display: flex; align-items: center;">
+        <div style="color: #0251C8; font-size: 12px; margin: 0px 5px; width: 100%;">{{ datetime.datetime | date: 'hh mm
+          a'}}</div> <img src="assets/arrow.png" alt="">
+      </div>
+    </div>
+    <div style="margin-top: 15px;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Car Plate'|translate}}
+        ({{'locale.Optional'|translate}})</div>
+      <div style='display:flex;width:100%;flex-wrap: wrap;padding-top:10px'>
+        <div (click)="selectCar(x)" [ngClass]="x == getCar ? 'now' : 'nowx'" *ngFor="let x of car; let i = index"
+          style='padding:7px 15px;border-radius:5px; margin-right:5px;margin-bottom:5px;'>
+          <div style='font-size:12px;'>{{x}}</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 15px;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Car Photo'|translate}}
+        ({{'locale.Optional'|translate}})</div>
+      <div style="font-size: 12px; color: #868686;margin-top: 5px;">{{'locale.Maximum 10 images to upload'|translate}}
+      </div>
+      <div style="margin-top: 5px; display: flex; justify-content: space-between;"> <img *ngFor="let x of [1,2,3]"
+          style="width: 75px; height: 75px; border-radius: 10px; border: 1px solid #0251C8;"
+          src="https://i.pinimg.com/originals/bd/ee/4e/bdee4e68dac1084edd2d201671d87b3a.png"> <img *ngFor="let x of [1]"
+          style="width: 75px; height: 75px; object-fit: scale-down; border-radius: 10px; border: 1px solid #0251C8;"
+          src="assets/empty_image.png"> </div>
+    </div>
+    <ion-textarea placeholder="{{'locale.Remarks'|translate}}" auto-grow="true"
+      style="min-height: 90px; margin-top: 5px; background: #D7ECFF; border-radius: 6px;margin-top: 20px;color: #09223C;       --padding-start: 10px; --padding-end: 10px; border-radius: 10px;font-size: 12px;font-weight: 450;">
+    </ion-textarea>
+    <div style="color: white;padding: 10px;margin: 20px 0;display: flex;justify-content: center;">
+      <div
+        style="width: 70%;height: 100%;background: #0251C8;display: flex;justify-content: center;align-items: center;          border-radius: 10px;font-size: 14px;font-family: 'Gotham Medium';">
+        {{'locale.Request Appointment'|translate}} </div>
+    </div>
+  </div>
+</div>

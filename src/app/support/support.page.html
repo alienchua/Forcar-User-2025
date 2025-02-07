@@ -1,0 +1,152 @@
+<ion-header style='--background: white;'>
+  <div
+    style="display: flex; align-items: center; justify-content: space-between; padding: 15px;  background-color: #f7f9fd; color: black;">
+    <ion-icon (click)="back()" style="font-size: 20px;" name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium';">{{'locale.Pay Later'|translate}}</div>
+    <div style="width: 20px;"></div>
+  </div>
+</ion-header>
+
+<ion-content style='--background: white;'>
+  <div style="background-color: #09223C; padding: 15px; border-radius: 15px;margin: 15px;">
+    <div style="color: white; text-align: center;">
+
+      <div *ngIf="paylaterDetails['status'] == 'Pending' && isLoaded">
+        <div style="font-size: 12px; text-transform: capitalize;">{{'locale.Not Verifed'|translate}}</div>
+        <div style="font-family: 'Gotham Medium'; gap: 5px; margin-block: 10px; display: inline-flex;">
+          <span style="font-size: 20px; ">{{'locale.Request Pending'|translate}}</span>
+        </div>
+        <div style="font-size: 10px;">{{'locale.Date Submitted'|translate}} : {{paylaterDetails['date_submit'] | date :
+          'dd/MM/yyyy'}}</div>
+      </div>
+
+      <div *ngIf="paylaterDetails['status'] == 'Rejected' && isLoaded" (click)="sendRequest()">
+        <div style="font-size: 12px; text-transform: capitalize;">{{'locale.Not Verifed'|translate}}</div>
+        <div style="font-family: 'Gotham Medium'; gap: 5px; margin-block: 10px; display: inline-flex;">
+          <span style="font-size: 20px; ">{{'locale.Request Rejected'|translate}}</span>
+        </div>
+        <div style="font-size: 10px;">{{'locale.Apply again'|translate}}</div>
+      </div>
+
+      <div *ngIf="paylaterDetails['status'] == 'Approved' && isLoaded">
+        <div style="font-size: 12px; ">{{'locale.Available Limit'|translate}}</div>
+        <div style="font-family: 'Gotham Medium'; gap: 5px; margin-block: 10px; display: inline-flex;"><span
+            style="font-size: 10px;">RM</span><span style="font-size: 20px; ">{{ ((paylaterDetails['max_limit'] - topay) || 0) | currency : ' '}}</span>
+        </div>
+        <div style="font-size: 10px;">{{'locale.Total Limit'|translate}} {{paylaterDetails['max_limit'] | currency :
+          'RM'}}</div>
+      </div>
+
+      <div *ngIf="!paylaterDetails['status'] && isLoaded" (click)="sendRequest()">
+        <div style="font-size: 12px; text-transform: capitalize;">{{'locale.Not Verifed'|translate}}</div>
+        <div style="font-family: 'Gotham Medium'; gap: 5px; margin-block: 10px; display: inline-flex;">
+          <span style="font-size: 20px; ">{{'locale.Request Pay Later'|translate}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding-inline: 15px; background-color: white;"
+    *ngIf="!paylaterDetails || paylaterDetails['status'] != 'Approved' && isLoaded">
+    <div
+      style="display: flex; gap: 5px; background-color: #f3f5f7; border-radius: 10px; padding: 5px; margin-top: 10px;">
+      <ion-icon name="alert-circle" style="font-size: 30px; color: #0251C8; flex: 0 0 30px;"></ion-icon>
+      <div>
+        <p style="margin-block: 5px 2px; font-size: 12px; color: #0251C8; font-family: 'Gotham Medium';">{{'locale.Why Pay
+          Later?'|translate}}</p>
+        <div style="font-size: 10px; color: #7d7474;">{{'locale.A wallet friendly solution that provide user flexibility
+          during payment, a variety of payment schemes is applied depending on payment range and amount.'|translate}}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding-inline: 15px; background-color: white;"
+    *ngIf="paylaterDetails['status'] == 'Approved' && isLoaded">
+
+    <div *ngIf="topay">
+      <p style="font-size: 14px;">{{'locale.Amount to pay'|translate}}</p>
+
+      <div style="display: flex; justify-content: space-between;">
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 5px;">
+          <div style="font-family: 'Gotham Medium';">{{topay | currency : 'RM'}}</div>
+          <div style="font-size: 10px; color: #7d7474;">{{'locale.Due Date'|translate}} 09 Sep 2023</div>
+        </div>
+        <button style="background-color: #09223C; color: white; padding: 10px 16px; border-radius: 10px;">{{'locale.Pay
+          Now'|translate}}</button>
+      </div>
+
+      <div
+        style="display: flex; gap: 5px; background-color: #f3f5f7; border-radius: 10px; padding: 5px; margin-top: 10px;">
+        <ion-icon name="notifications-circle" style="font-size: 30px; color: #0251C8; flex: 0 0 30px;"></ion-icon>
+        <div>
+          <p style="margin-block: 5px 2px; font-size: 12px; color: #0251C8; font-family: 'Gotham Medium';">8 {{'locale.Days to due
+            date'|translate}}</p>
+          <div style="font-size: 10px; color: #7d7474;">{{'locale.Paying on time may avoid addiontal charges and prevent
+            account/benefits ban'|translate}}</div>
+        </div>
+      </div>
+    </div>
+
+    <ul style="list-style: none; margin: 0; padding: 0; margin-top: 20px; color: black;">
+      <li style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;"
+        (click)="openModal(false, 'My Transactions')">
+        <ion-icon name="receipt-outline" style="color: #09223C; font-size: 25px;"></ion-icon> <span>{{'locale.My
+          Transactions'|translate}}</span><ion-icon name="chevron-forward" style="margin-left: auto;"></ion-icon>
+      </li>
+      <!-- <li style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;"
+        (click)="openModal(true , 'Payment Records')">
+        <ion-icon name="cash-outline" style="color: #09223C; font-size: 25px;"></ion-icon> <span>{{'locale.Payment
+          Records'|translate}}</span><ion-icon name="chevron-forward" style="margin-left: auto;"></ion-icon>
+      </li> -->
+    </ul>
+  </div>
+
+  <ion-modal [isOpen]="isModalOpen">
+    <ng-template>
+      <ion-content>
+        <div
+          style="display: flex; align-items: center; justify-content: space-between; padding: 15px;  background-color: #fff; color: black;">
+          <div (click)="closeModal()">
+            <ion-icon style="font-size: 20px;" name="chevron-back-outline"></ion-icon>
+          </div>
+          <div style="font-size: 18px; font-family: 'Gotham Medium';">{{'locale.'+modalTitle|translate}}</div>
+          <div></div>
+        </div>
+
+        <ion-list>
+          <ion-item-group *ngFor="let item of datas">
+            <ion-item-divider style="background-color: #f5f4f4;">
+              <ion-label>
+                {{item.year}}
+              </ion-label>
+            </ion-item-divider>
+
+            <ion-item *ngFor="let row of item.data">
+              <ion-label>
+                <h3>{{(row.amount / 100)|currency:'RM '}}</h3>
+                <p style="font-size: 12px;">{{row.workshop_name}}</p>
+                <p style="position: absolute; right: 10px; top: 12px;font-size: 12px;">{{row.date | date : 'dd MMM'}},
+                  {{row.date | date
+                  : 'hh:mmaa'}}</p>
+                <p style="position: absolute; right: 10px; bottom: 10px; color: red;" *ngIf="row.status == 'Payment Due'">{{'locale.Payment Due'|translate}}
+                </p>
+                <p style="position: absolute; right: 10px; bottom: 10px; color: #6ae31e;" *ngIf="row.status == 'Paid'">{{'locale.Paid'|translate}}
+                </p>
+                <p style="position: absolute; right: 10px; bottom: 10px; color: #ff8100;" *ngIf="row.status == 'Pay Later'">{{'locale.Pay Later'|translate}}
+                </p>
+              </ion-label>
+            </ion-item>
+          </ion-item-group>
+        </ion-list>
+
+        <div *ngIf="!datas.length"
+          style="background-color: #c8d4e0; padding: 15px; border-radius: 15px;margin: 15px; text-align: center; color: #5a5a5a;">
+          {{'locale.Thank you for your patience'|translate}}
+        </div>
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

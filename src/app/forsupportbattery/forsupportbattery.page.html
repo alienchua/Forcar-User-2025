@@ -1,0 +1,484 @@
+<ion-content style='--background: #002152;'>
+  <div id="batteryFloatTop"
+    style="background-color: rgba(1, 173, 200, 0.35); width: 140vw; height: 140vw; position: absolute; top: -40vh; right: -50vw; border-radius: 100%; filter: blur(80px); z-index: -1; transition: right 1s, transform .5s;">
+  </div>
+  <ion-icon (click)="back()" style="font-size: 25px; color: #FFF;margin: 15px 0 0 15px;"
+    name="chevron-back-outline"></ion-icon>
+  <ion-icon (click)="readUserBatteryHistory()"
+    style="font-size: 25px; color: #FFF;margin: 15px  15px 0 0; float: right;" name="list"></ion-icon>
+  <br><br>
+  <div *ngIf="loaded && order.status" style="padding: 0 15px 15px 15px;">
+
+    <div *ngIf="order.status == 'Pending'">
+      <img src="assets/battery3D.png" style="display: block; margin: auto;" alt="Battery">
+      <h1 style="color: #FFF; font-size: 32px; font-family: 'Gotham Medium';">
+        {{'locale.Waiting for support respond' | translate}} <ion-spinner color="dark" name="crescent"
+          style="color: white; width: 32px; height: 32px;"></ion-spinner>
+      </h1>
+      <p style="color: #FFF; margin-top: 25px;">
+        {{'locale.We will be back to you shortly' |
+        translate}}
+      </p>
+    </div>
+
+    <div *ngIf="order.status != 'Pending'"
+      style="background-color: #FFF; border-radius: 30px; padding: 20px 10px 10px 10px;">
+      <ol class="c-stepper">
+        <li class="c-stepper__item"
+          [ngStyle]="{'--checked-color' : order.timeline.length >= 2 ? '#40cf1e' : '#ceefc7', '--checked-color-line' : order.timeline.length >= 2 ? '#9bf186' : '#ceefc7' }">
+          <p class="c-stepper__desc">{{'locale.Accepted' | translate}}</p>
+        </li>
+        <li class="c-stepper__item"
+          [ngStyle]="{'--checked-color' : order.timeline.length >= 3 ? '#40cf1e' : '#ceefc7', '--checked-color-line' : order.timeline.length >= 3 ? '#9bf186' : '#ceefc7' }">
+          <p class="c-stepper__desc">{{'locale.Ongoing' | translate}}</p>
+        </li>
+        <li class="c-stepper__item"
+          [ngStyle]="{'--checked-color' : order.timeline.length >= 4 ? '#40cf1e' : '#ceefc7', '--checked-color-line' : order.timeline.length >= 4 ? '#9bf186' : '#ceefc7' }">
+          <p class="c-stepper__desc">{{'locale.Working' | translate}}</p>
+        </li>
+        <li class="c-stepper__item"
+          [ngStyle]="{'--checked-color' : order.timeline.length >= 5 ? '#40cf1e' : '#ceefc7', '--checked-color-line' : order.timeline.length >= 5 ? '#9bf186' : '#ceefc7' }">
+          <p class="c-stepper__desc">{{'locale.Complete' | translate}}</p>
+        </li>
+      </ol>
+
+      <ion-button (click)="initMap()" *ngIf="order.status != 'Pending' && order.status != 'Complete'"
+        style="--border-radius: 30px; --background: #0251C8; color: white; font-family: 'Gotham Medium'; text-transform: capitalize; height: 56px; width: 100%;">{{'locale.View Location' | translate}}</ion-button>
+
+    </div>
+
+    <div style="background-color: #FFF; border-radius: 30px; padding: 10px; margin-top: 30px;">
+
+      <div style="display: flex; flex-direction: column; padding-inline: 15px; padding-bottom: 15px;">
+
+        <div
+          style="color: #0067FF; font-family: 'Gotham Medium'; font-size: 14px; margin-top: 20px; font-family: 'Gotham Medium';">
+          {{'locale.Order Information' | translate}} <span style="float: right; font-size: 20px;"><ion-icon name="link"
+              (click)="writeToClipboard()"></ion-icon></span></div>
+
+        <div
+          style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px;">
+          <div style="font-size: 10px;">{{'locale.Request sent' | translate}}</div>
+          <div style="font-size: 14px;" *ngIf="order.workshop_name">{{order.workshop_name}}</div>
+        </div>
+
+        <div
+          style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px;">
+          <div style="font-size: 10px;">{{'locale.Order time' | translate}}</div>
+          <div style="font-size: 14px;">{{order.order_time | date : 'dd/mm/yyyy - hh:MMa'}}</div>
+        </div>
+
+        <div
+          style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px;">
+          <div style="font-size: 10px;">{{'locale.Name' | translate}}</div>
+          <div style="font-size: 14px;">{{order.name}}</div>
+        </div>
+
+        <div
+          style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px;">
+          <div style="font-size: 10px;">{{'locale.Phone' | translate}}</div>
+          <div style="font-size: 14px;">{{order.phone}}</div>
+        </div>
+
+        <div
+          style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px; padding-right: 10px;">
+          <div style="font-size: 10px;">{{'locale.Car detail' | translate}}</div>
+          <div style="font-size: 14px;">{{order.car_detail}}</div>
+        </div>
+
+        <div
+          style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px;">
+          <div style="font-size: 10px;">{{'locale.Address' | translate}}</div>
+          <div style="font-size: 14px;">{{order.address}}</div>
+        </div>
+
+        <div *ngIf="order.remark"
+          style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px;">
+          <div style="font-size: 10px;">{{'locale.Remark' | translate}}</div>
+          <div style="font-size: 14px;">{{order.remark}}</div>
+        </div>
+
+        <div *ngIf="order.cart && order.cart.length"
+          style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px; padding-right: 10px;">
+          <div style="font-size: 10px;">{{'locale.Cart' | translate}}</div>
+          <div style="font-size: 14px; display: flex; justify-content: space-between; gap: 6px;"
+            *ngFor="let item of order.cart">{{item.item}} <span style="padding-right: 5px;">
+              {{item.price | currency :
+              'RM '}} </span>
+          </div>
+        </div>
+
+        <div *ngIf="order.total"
+          style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px;">
+          <div style="font-size: 10px;">{{'locale.total' | translate}}</div>
+          <div style="font-size: 14px;">{{order.total | currency : 'RM '}}</div>
+        </div>
+
+        <div *ngIf="order.rider" (click)="presentActionSheet()">
+          <div
+            style="color: #0067FF; font-family: 'Gotham Medium'; font-size: 14px; margin-top: 20px; font-family: 'Gotham Medium';">
+            {{'locale.Rider Information' | translate}}</div>
+
+          <div style="display: flex;margin-top: 20px; align-items: center; gap: 5px;">
+            <img [src]="order.rider.photo || 'assets/icon/icon.png'" [alt]="order.rider.name"
+              style="width: 48px; height: 48px; border-radius: 50%; background-color: #C8DEFF;">
+            <div
+              style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; padding-block:10px; padding-left: 20px; width: 100%;">
+              <div style="font-size: 10px;">{{'locale.Name' | translate}}</div>
+              <div style="font-size: 14px;">{{order.rider.name}}</div>
+            </div>
+          </div>
+
+          <div
+            style="background-color: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px; padding-left: 20px;">
+            <div style="font-size: 10px;">{{'locale.Phone' | translate}}</div>
+            <div style="font-size: 14px;">{{order.rider.phone}}</div>
+          </div>
+        </div>
+
+        <div style="color: #0067FF; margin-top: 10px; font-size: 26px;" *ngIf="order.no && imgList.length">
+          <div>
+            <ion-icon name="camera" [ngStyle]="{opacity: toggleCamera ? 0 : 1, width : toggleCamera ? '0px' : '20px'}"
+              style="transition: opacity .2s, width .2s;" (click)="toggleCamera = true"></ion-icon>
+            <span [ngStyle]="{opacity: !toggleCamera ? 0 : 1}"
+              style=" transition: opacity .2s; font-size: 16px;">{{'locale.Uploaded photo' | translate}}</span>
+            <!-- <ion-icon name="close" [ngStyle]="{opacity: !toggleCamera ? 0 : 1}"
+              style="float: right; transition: opacity .2s; padding-top: 10px;"
+              (click)="toggleCamera = false"></ion-icon> -->
+          </div>
+
+          <div style="display: grid; transition: grid-template-rows 500ms; width: 100%;"
+            [ngStyle]="{'grid-template-rows': toggleCamera ? '1fr' : '0fr' }">
+            <div
+              style="overflow: hidden; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, calc((100vw - 100px) / 3))">
+
+              <div *ngFor="let item of imgList"
+                style="display: grid; place-items: center; background-color: #C8DEFF; height: calc((100vw - 100px) / 3); border-radius: 12px;">
+                <img [src]="imgcheckerbaby(item)" style="width: 100%; height: 100%; object-fit: cover;"
+                  onerror="this.onerror = null; this.src = '';">
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div (click)="cancelRequest()" style="text-align: end; color: #0251C8; font-size: 12px; margin-top: 10px;"
+          *ngIf="order.status != 'Pending' && order.status != 'Complete'">{{"locale.I've changed my mind" | translate}}
+        </div>
+
+        <ion-button (click)="cancelRequest()" *ngIf="order.status == 'Pending'"
+          style="margin-top: 30px; --border-radius: 30px; --background: #0251C8; color: white; font-family: 'Gotham Medium'; text-transform: capitalize; height: 56px;">{{'locale.Cancel Request' | translate}}</ion-button>
+
+        <ion-button (click)="order = {}; details['remark'] = '';" *ngIf="order.status == 'Complete'"
+          style="margin-top: 30px; --border-radius: 30px; --background: #0251C8; color: white; font-family: 'Gotham Medium'; text-transform: capitalize; height: 56px;">{{'locale.Go Back' | translate}}</ion-button>
+
+        <div (click)=" nav.navigateForward('tabs/tab2')" *ngIf="order.status == 'Complete'"
+          style="text-align: end; color: #0251C8; font-size: 12px; margin-top: 10px;">{{'locale.Go to invoice' |
+          translate}}</div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div style="padding: 0 15px 15px 15px;" *ngIf="loaded && !order.status">
+    <!-- <ion-icon (click)="back()" style="font-size: 25px;" name="chevron-back-outline"></ion-icon> -->
+    <img src="assets/battery3D.png" style="display: block; margin: auto;" alt="Battery">
+
+    <h1 style="color: #FFF; font-size: 32px; font-family: 'Gotham Medium';">
+      {{'locale.Battery to the rescue!' | translate}}
+    </h1>
+
+    <p style="color: #FFF; margin-top: 25px;">
+      {{'locale.FORCAR will send an expert to your car location and install the battery for you! No fuss no muss!' |
+      translate}}
+    </p>
+
+    <div style="background-color: #FFF; border-radius: 30px; padding: 10px; margin-top: 30px;">
+
+      <div style="display: flex; flex-direction: column; padding-inline: 15px; padding-bottom: 15px;">
+
+        <div
+          style="color: #0067FF; font-family: 'Gotham Medium'; font-size: 14px; margin-top: 20px; font-family: 'Gotham Medium';">
+          {{'locale.Fill up your Information' | translate}}</div>
+
+        <ion-input
+          style="font-size: 14px; --padding-start: 20px; --background: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px !important; --placeholder-color: #0067FF;"
+          [(ngModel)]="details['name']" placeholder="{{'locale.Enter your name'|translate}}"> </ion-input>
+
+        <!-- MY CAR -->
+        <div *ngIf="mycar">
+          <ion-select
+            style="font-size: 14px; --padding-start: 20px;--padding-end: 10px; --background: #C8DEFF; --placeholder-color: #0066ff50; --placeholder-opacity: 1; color: #0067FF; border-radius: 30px; margin-top: 10px; background-color: #C8DEFF; height: 56px;"
+            [interfaceOptions]="popOption" [(ngModel)]="details['plate']" placeholder="{{'locale.Car Plate'|translate}}"
+            mode="md" (ionChange)="generateCarDetail()">
+            <ion-select-option *ngFor="let item of cars" [value]="item.carplate">{{item.carplate}}</ion-select-option>
+          </ion-select>
+
+          <ion-input
+            style="font-size: 14px; --padding-start: 20px; --background: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 10px; padding-block:10px !important; --placeholder-color: #0067FF; text-transform: capitalize;"
+            [(ngModel)]="details['car']" placeholder="{{'locale.Car Model'|translate}}"> </ion-input>
+        </div>
+
+        <!-- NOT MY CAR -->
+        <div *ngIf="!mycar">
+
+          <ion-input
+            style="font-size: 14px; --padding-start: 20px; --background: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 10px; padding-block:10px !important;--placeholder-color: #0067FF;"
+            [(ngModel)]="details['plate']" placeholder="{{'locale.Car Plate'|translate}}" (ionChange)="toUpper()">
+          </ion-input>
+
+          <!-- <ion-input
+            style="font-size: 14px; --padding-start: 20px; --background: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 10px; padding-block:10px !important;--placeholder-color: #0067FF;"
+            [(ngModel)]="details['car']" placeholder="{{'locale.Car Model'|translate}}"> </ion-input> -->
+
+          <div style="display: flex; gap: 10px;margin-top: 10px; ">
+            <div (click)="selector()"
+              style="height: 56px;border-radius: 30px; display: flex; align-items: center; padding: 20px; padding-block: 10px;font-size: 14px; background-color: #C8DEFF; color: #0067FF; flex: 50%;">
+              {{ brandname || ('locale.Car Brand'|translate)}} </div>
+
+            <div (click)="brandname ? selector2() : null"
+              style="height: 56px;background-color: #C8DEFF;  display: flex; align-items: center; padding: 20px; border-radius: 30px; padding-block: 10px;font-size: 14px; color: #0067FF; flex: 50%;">
+              {{ modelname || ('locale.Car Model'|translate)}} </div>
+          </div>
+        </div>
+
+        <div>
+
+          <ion-textarea id="open-modal-search-address" [autoGrow]="true"
+            style="font-size: 14px; --padding-start: 20px; --background: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 10px; padding-block:10px !important; --placeholder-color: #0067FF; text-transform: capitalize;"
+            [(ngModel)]="details['address']" placeholder="{{'locale.Address'|translate}}"> </ion-textarea>
+
+          <ion-modal #openmodalsearchaddress trigger="open-modal-search-address">
+            <ng-template>
+              <ion-header>
+                <ion-toolbar>
+                  <ion-buttons slot="start">
+                    <ion-button (click)="openmodalsearchaddress.dismiss()" style="--color:#0067FF;">Cancel</ion-button>
+                  </ion-buttons>
+                  <ion-title>{{'locale.Search Address' | translate}}</ion-title>
+                </ion-toolbar>
+              </ion-header>
+              <ion-content class="ion-no-padding">
+                <ion-searchbar [value]="details['address']" [(ngModel)]="details['address']" [debounce]="1000"
+                  style="--color:#0067FF; --background:#C8DEFF; --icon-color:#0067FF; --cancel-button-color: #0067FF; --clear-button-color: #0067FF; --border-radius: 30px;"
+                  (ionChange)="searchMap($event)"></ion-searchbar>
+
+                <ion-list *ngIf="searchedResult.length">
+                  <ion-list-header>
+                    <ion-label>{{'locale.Search result' | translate}}</ion-label>
+                  </ion-list-header>
+                  <ion-item *ngFor="let item of searchedResult"
+                    (click)="selectSearchedItem(item.place_id, item.description); openmodalsearchaddress.dismiss();">
+                    <ion-label class="ion-text-wrap">{{item.description}}</ion-label>
+                  </ion-item>
+                </ion-list>
+                
+                <div *ngIf="!searchedResult.length"
+                  style="height: 50vh; display: grid; place-items: center; color: #8090A9">
+                  <div>
+                    <img style="height: 120px;object-fit: cover;border-radius: 7px 7px 0 0; font-size: 12px;"
+                      src="assets/empty.png">
+                    <div>{{'locale.No record found' | translate}}</div>
+                  </div>
+                </div>
+              </ion-content>
+            </ng-template>
+          </ion-modal>
+        </div>
+
+        <!-- <div [ngStyle]="{'border': focus=='location' ? '2px solid #015ac8'
+          : '2px solid #eeeeee' }" (click)="focus='location' " style="margin-top: 15px; position: relative;
+          border-radius: 5px; padding: 5px;">
+          <div style="font-size: 12px; position: absolute; top: -8px;
+            left: 10px; z-index: 100; background-color: white; padding: 0px 5px;"> {{'locale.Location'|translate}}
+          </div>
+          <ion-textarea style="font-size: 13px; --padding-start: 10px" rows="1" [autoGrow]="true" [(ngModel)]="details['location']"
+            placeholder="{{'locale.Enter location'|translate}}"> </ion-textarea>
+        </div> -->
+
+        <ion-textarea
+          style="font-size: 14px; --padding-start: 20px; --background: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 10px; padding-block:10px !important;"
+          placeholder="{{'locale.Remarks'|translate}}" [(ngModel)]="details['remark']" rows="3"> </ion-textarea>
+
+        <div style="color: #0067FF; margin-top: 10px; font-size: 26px;">
+          <div>
+            <ion-icon name="camera" [ngStyle]="{opacity: toggleCamera ? 0 : 1, width : toggleCamera ? '0px' : '20px'}"
+              style="transition: opacity .2s, width .2s;" (click)="toggleCamera = true"></ion-icon>
+            <span [ngStyle]="{opacity: !toggleCamera ? 0 : 1}"
+              style=" transition: opacity .2s; font-size: 16px;">{{'locale.Upload photo' | translate}}</span>
+            <!-- <ion-icon name="close" [ngStyle]="{opacity: !toggleCamera ? 0 : 1}"
+              style="float: right; transition: opacity .2s; padding-top: 10px;" (click)="closeToggle()"></ion-icon> -->
+          </div>
+
+          <div style="display: grid; transition: grid-template-rows 500ms; width: 100%;"
+            [ngStyle]="{'grid-template-rows': toggleCamera ? '1fr' : '0fr' }">
+            <div
+              style="overflow: hidden; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, calc((100vw - 100px) / 3))"
+              id="listofimager">
+
+              <div *ngIf="imgList.length < 3"
+                style="display: grid; place-items: center; background-color: #C8DEFF; height: calc((100vw - 100px) / 3); border-radius: 12px;">
+                <ion-icon name="add" style="font-size: 40px; opacity: .5;"></ion-icon>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div style="color: #0067FF; font-size: 14px; margin-top: 20px; font-family: 'Gotham Medium';">
+          {{'locale.Is this your car?' | translate}}</div>
+
+        <ion-segment value="default" (ionChange)="changeSegment()"
+          style="margin-top: 10px; height: 50px;border-radius:50px; background-color: #C8DEFF;" mode="ios">
+          <ion-segment-button value="default" style="--border-radius:50px;--color:#0067FF;  --color-checked:#0067FF;">
+            <ion-label style="font-family: 'Gotham Medium';">{{'locale.Yes' | translate}}</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="segment" style="--border-radius:50px;--color:#0067FF;  --color-checked:#0067FF;">
+            <ion-label style="font-family: 'Gotham Medium';">{{'locale.No' | translate}}</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+
+        <ion-button (click)="confirmSend()"
+          style="margin-top: 30px; --border-radius: 30px; --background: #0251C8; color: white; font-family: 'Gotham Medium'; text-transform: capitalize; height: 56px;">{{'locale.Request Support' | translate}}</ion-button>
+
+        <div style="margin-top: 10px; color: black; font-size: 12px; font-family: 'Gotham Medium';">{{'locale.Exclusive with' | translate}} : </div>
+
+        <ion-img src="assets/brand/batteryhub.png" style="width: 50%; margin-top: 5px; max-width: 200px;"></ion-img>
+      </div>
+
+    </div>
+  </div>
+
+  <div *ngIf="!order.status"
+    style="display: flex; flex-wrap: wrap; padding: 15px; gap: 10px; justify-content: space-evenly; align-items: center;">
+    <div style="flex: 0 0 calc((100% - 30px) / 3);">
+      <img src="assets/brand/century.png">
+    </div>
+    <div style="flex: 0 0 calc((100% - 30px) / 3);">
+      <img src="assets/brand/varta.png">
+    </div>
+    <div style="flex: 0 0 calc((100% - 30px) / 3);">
+      <img src="assets/brand/indigo.png">
+    </div>
+    <div style="flex: 0 0 calc((100% - 30px) / 3);">
+      <img src="assets/brand/amaron.png">
+    </div>
+    <div style="flex: 0 0 calc((100% - 30px) / 3);">
+      <img src="assets/brand/voltec.png">
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="modalconfirmbattery">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="modalconfirmbattery = false" style="--color: #0067FF;">{{'locale.Cancel' |
+              translate}}</ion-button>
+          </ion-buttons>
+          <ion-title>{{'locale.Battery Support' | translate}}</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-list class="ion-no-padding">
+          <ion-list-header class="ion-no-padding">
+            <ion-label style="margin-top: 0;">{{'locale.Your information' | translate}}</ion-label>
+          </ion-list-header>
+          <ion-item lines="none" class="ion-no-padding">
+            <ion-label>{{'locale.Name' | translate}}</ion-label>
+            <ion-label slot="end" style="max-width: 50vw;">{{details['name']}}</ion-label>
+          </ion-item>
+          <ion-item lines="none" class="ion-no-padding">
+            <ion-label>{{'locale.Car plate' | translate}}</ion-label>
+            <ion-label slot="end" style="max-width: 50vw;">{{details['plate'] ||
+              '-'}}</ion-label>
+          </ion-item>
+          <ion-item lines="none" class="ion-no-padding">
+            <ion-label>{{'locale.Car detail' | translate}}</ion-label>
+            <ion-label slot="end" style="max-width: 50vw;">{{details['car'] ||
+              '-'}}</ion-label>
+          </ion-item>
+          <ion-item lines="none" class="ion-no-padding">
+            <ion-label>{{'locale.Address' | translate}}</ion-label>
+            <ion-label slot="end" style="max-width: 50vw;">{{details['address'] || '-'}}</ion-label>
+          </ion-item>
+          <ion-item lines="none" class="ion-no-padding">
+            <ion-label>{{'locale.Remark' | translate}}</ion-label>
+            <ion-label slot="end" style="max-width: 50vw;">{{details['remark'] || 'no remark'}}</ion-label>
+          </ion-item>
+        </ion-list>
+        <br>
+        <br>
+        <ion-list class="ion-no-padding" style="max-height: 400px; overflow-y: scroll;">
+          <ion-list-header class="ion-no-padding">
+            <ion-label style="margin-top: 0;">{{'locale.Near you' | translate}}</ion-label>
+          </ion-list-header>
+          <ion-item class="ion-no-padding" *ngFor="let item of batteryNearby"
+            (click)="selectedVendor = (selectedVendor == item.id ? null : item.id)">
+            <ion-thumbnail slot="start">
+              <img [src]="imgParser(item.photo)" />
+            </ion-thumbnail>
+            <ion-label>
+              <h2>{{item.workshop_name}}</h2>
+              <p>{{item.address}}</p>
+              <p>{{calcdis(item.latitude, item.longitude)}}</p>
+            </ion-label>
+            <ion-checkbox slot="end" [checked]="selectedVendor == item.id"></ion-checkbox>
+          </ion-item>
+          <ion-item class="ion-no-padding" *ngIf="!batteryNearby.length">
+            <ion-label>
+              <h2>{{'locale.Could not get nearby vendor' | translate}}</h2>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+        <br>
+        <br>
+        <ion-button expand="block" style="--background:#0067FF;" (click)="sendrequest()"
+          *ngIf="selectedVendor">{{'locale.Confirm' |
+          translate}}</ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal [keepContentsMounted]="true" [isOpen]="openmodalmap" #modalMap (didDismiss)="openmodalmap = false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="modalMap.dismiss()">{{'locale.Close' | translate}}</ion-button>
+          </ion-buttons>
+          <ion-title>{{'locale.Map' | translate}}</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div id="map"></div>
+        <ion-fab slot="fixed" vertical="center" horizontal="end" *ngIf="map != null">
+          <ion-fab-button (click)="gotoCurrentLocation()" size="small" style="--background: #2D2B29; --color: white;">
+            <ion-icon name="locate"></ion-icon>
+          </ion-fab-button>
+        </ion-fab>
+        <ion-card style="border-radius: 20px; margin: 0;" *ngIf="order.rider">
+          <ion-card-header>
+
+            <ion-card-title>
+              <ion-item style="--background:transparent;" lines="none">
+                <ion-avatar slot="start" style="width: 45px; height: 45px;">
+                  <img [src]="order.rider['photo'] || 'assets/icon/icon.png'" />
+                </ion-avatar>
+                <ion-label>
+                  {{order.rider['name'] || '-'}}
+                  <p (click)="presentActionSheet()">
+                    {{order.rider['phone'] || '-'}}
+                  </p>
+                </ion-label>
+              </ion-item>
+            </ion-card-title>
+
+          </ion-card-header>
+        </ion-card>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

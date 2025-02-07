@@ -1,0 +1,73 @@
+::ng-deep .mycomponent-wider-popover {
+    --width: 80%;
+    --max-width: 400px;
+}
+
+.now {
+    background-color: #0251C8;
+    color: white;
+}
+
+.nowx {
+    background-color: #D7ECFF;
+    color: #0251C8;
+}
+.c-stepper {
+    padding: 0px;
+    margin-bottom: 0;
+
+    .c-stepper__item {
+        position: relative;
+        display: flex;
+        gap: 10px;
+        margin-left: 15px;
+
+        &:before {
+            content: "";
+            height: 15px;
+            flex: 0 0 15px;
+            border-radius: 50%;
+            background-color: var(--checkedcolor);
+            z-index: 2;
+            margin-top: 15px;
+        }
+
+        &:not(:last-child) {
+            padding-bottom: 20px;
+            &:after {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 15px;
+                bottom: -15px;
+                z-index: 1;
+                transform: translateX(calc((15px / 2) - 1px));
+                width: 2px;
+                background-color: var(--checkedcolorline);
+            }
+        }
+    }
+
+    .c-stepper__title {
+        font-weight: bold;
+        font-size: 14px;
+        margin-top: 0px;
+        color: #81B4FF;
+    }
+
+    .c-stepper__desc {
+        color: #002152;
+        font-size: 12px;
+        line-height: 1.4;
+        font-weight: 700;
+        margin-top: 0;
+    }
+
+    .c-stepper__content {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+        border-radius: 6px;
+        padding: 0 10px;
+    }
+}

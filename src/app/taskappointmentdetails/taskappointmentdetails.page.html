@@ -1,0 +1,293 @@
+<ion-content style='--background: white;'>
+  <div style="color: #09223C; display: flex; align-items: center; justify-content: space-between;padding: 10px;">
+    <ion-icon (click)="back()" style="font-size: 25px;" name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium';">{{'locale.Appointment'|translate}}</div>
+    <div style="width: 20px;"></div>
+  </div>
+
+  <!-- Brand/Car Info/Edit -->
+  <div style="display: flex;justify-content: center;align-items: center;flex-direction: column;margin-top: 20px;">
+    <img style="height: 10vh;" *ngIf="item.brand_logo"
+      src="{{item.brand_logo || 'https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/3e/63/a2/3e63a27d-1d62-e7bb-8561-6fe03ac585e8/AppIcon-0-0-1x_U007emarketing-0-0-0-10-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/256x256bb.jpg'}}"
+      alt="">
+    <div style="font-size: 15px;font-family: 'Gotham Medium';margin-top: 10px;">{{item.car_plate || "locale.No Car Selected" |
+      translate}} </div>
+    <div *ngIf="item.car_modal != null && item.car_color != null" style="font-size: 10px;color: #7A7A7A;">
+      {{item.car_modal}} <span *ngIf="item.car_year != null">({{item.car_year}})</span> - {{item.car_color}}</div>
+  </div>
+
+  <!-- Check-in Status -->
+  <div style="width: 100%; padding: 15px; border-radius: 15px;">
+    <!-- <div style="justify-content: flex-start; width: 100%;">
+      <div style="font-weight:700;font-size: 15px;margin-bottom: 5px;">{{'locale.Last check-in status'|translate}}
+      </div>
+      <div
+        style="width: fit-content;font-weight: 300;font-size:10px; color: #0251C8;margin-bottom: 5px;border-bottom: 1px solid #0251C8;">
+        {{item.vendor_name}}</div>
+      <div style="font-size:11px; color: rgba(0, 0, 0, 0.6);">{{item.date |date : 'dd MMMM yyyy'}}, {{item.date |date:
+        'hh:mm a'}}</div>
+    </div> -->
+
+    <!-- <div style="display: flex; justify-content: space-evenly; width: 80%;margin-top: 15px;">
+      <div>
+        <div
+          style="width:40px;height: 40px; border-radius: 100%; background: #09223C ;display: flex;justify-content: center;align-items: center;">
+          <img style="width: 20px;height: 20px;" src="assets/checked-in.png">
+        </div>
+        <div style="font-size: 8px;text-align: center;margin-top: 5px;color: rgba(0, 0, 0, 0.6);">
+          {{'locale.Checked-in'|translate}}</div>
+      </div>
+      <div>
+        <div
+          style="width:40px;height: 40px; border-radius: 100%; background: #09223C ;display: flex;justify-content: center;align-items: center;">
+          <img style="width: 20px;height: 20px;" src="assets/service.png">
+        </div>
+        <div style="font-size: 8px;text-align: center;margin-top: 5px;color: rgba(0, 0, 0, 0.6);">
+          {{'locale.Service'|translate}}</div>
+      </div>
+      <div>
+        <div
+          style="width:40px;height: 40px; border-radius: 100%; background: #09223C ;display: flex;justify-content: center;align-items: center;">
+          <img style="width: 30px;height: 15px;" src="assets/collection.png">
+        </div>
+        <div style="font-size: 8px;text-align: center;margin-top: 5px;color: rgba(0, 0, 0, 0.6);">
+          {{'locale.Collection'|translate}}</div>
+      </div>
+      <div>
+        <div
+          style="width:40px;height: 40px; border-radius: 100%; background: #09223C ;display: flex;justify-content: center;align-items: center;">
+          <img style="width: 20px;height: 20px;" src="assets/completed.png">
+        </div>
+        <div style="font-size: 8px;text-align: center;margin-top: 5px;color: rgba(0, 0, 0, 0.6);">
+          {{'locale.Completed'|translate}}</div>
+      </div>
+    </div> -->
+
+    <div *ngIf="item?.quotationid"
+
+      style="background-color: #0067FF; border-radius: 30px; padding-top: 12px; margin-top: 40px; box-shadow: 0px 0px 15px rgba(0, 123, 200, 0.2);">
+
+      <div style="text-align: center; margin-bottom: 10px;">
+        <div style="font-size: 18px; font-family: 'Gotham Medium'; color: white;">{{'locale.Car Status'|translate}}</div>
+        <div style="font-size: 14px; color: #81B4FF;">{{item.vendor_name}}</div>
+
+      </div>
+
+      <div style="background-color: white; border-radius: 30px; padding: 15px; position: relative; z-index: 1
+      ;">
+        <ol class="c-stepper">
+
+          <li class="c-stepper__item"
+            [ngStyle]="{'--checkedcolor' : item.date ? '#0067FF' : '#A6A6A6', '--checkedcolorline' : item.process_by_date ? '#0067FF' : '#A6A6A6'}">
+            <div class="c-stepper__content">
+              <div style="border-radius: 50%; display: grid; place-items: center; width: 40px; height: 40px;"
+                [ngStyle]="{'background-color': item.date ? '#D1E4FF' : '#E4E4E4'}">
+                <ion-icon name="calendar-clear" [ngStyle]="{'color': item.date ? '#0067FF' : '#4A4A4A'}"></ion-icon>
+              </div>
+              <div>
+                <h3 class="c-stepper__title" style="margin-bottom: 5px; ">
+
+                  {{'locale.Checked-in'|translate}}
+                </h3>
+
+                <p class="c-stepper__desc">
+                  <span style="font-size: 12px; font-weight:800;">{{ (item?.date | date : 'dd MMM yyyy') ||
+                    '-'}}</span>
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="c-stepper__item"
+            [ngStyle]="{'--checkedcolor' : item.process_by_date ? '#0067FF' : '#A6A6A6', '--checkedcolorline' : item.complete_by_date ? '#0067FF' : '#A6A6A6'}">
+            <div class="c-stepper__content">
+              <div style="border-radius: 50%; display: grid; place-items: center; width: 40px; height: 40px;"
+                [ngStyle]="{'background-color': item.process_by_date ? '#D1E4FF' : '#E4E4E4'}">
+                <ion-icon name="settings"
+                  [ngStyle]="{'color': item.process_by_date ? '#0067FF' : '#4A4A4A'}"></ion-icon>
+              </div>
+              <div>
+                <h3 class="c-stepper__title" style="margin-bottom: 5px; ">
+
+                  {{'locale.Your car is being serviced'|translate}}
+                </h3>
+
+                <p class="c-stepper__desc">
+                  <span style="font-size: 12px; font-weight:800;">{{ (item?.process_by_date | date : 'dd MMM yyyy') ||
+                    '-'}}</span>
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="c-stepper__item"
+            [ngStyle]="{'--checkedcolor' : item.complete_by_date ? '#0067FF' : '#A6A6A6', '--checkedcolorline' : item.checkout_by_date ? '#0067FF' : '#A6A6A6'}">
+            <div class="c-stepper__content">
+              <div style="border-radius: 50%; display: grid; place-items: center; width: 40px; height: 40px;"
+                [ngStyle]="{'background-color': item.complete_by_date ? '#D1E4FF' : '#E4E4E4'}">
+                <ion-icon name="car-sport"
+                  [ngStyle]="{'color': item.complete_by_date ? '#0067FF' : '#4A4A4A'}"></ion-icon>
+              </div>
+              <div>
+                <h3 class="c-stepper__title" style="margin-bottom: 5px; ">
+
+                  {{'locale.Ready for collection'|translate}}
+                </h3>
+
+                <p class="c-stepper__desc">
+                  <span style="font-size: 12px; font-weight:800;">{{ (item?.complete_by_date | date : 'dd MMM yyyy') ||
+                    '-'}}</span>
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <li class="c-stepper__item" [ngStyle]="{'--checkedcolor' : item.checkout_by_date ? '#0067FF' : '#A6A6A6'}">
+            <div class="c-stepper__content">
+              <div style="border-radius: 50%; display: grid; place-items: center; width: 40px; height: 40px;"
+                [ngStyle]="{'background-color': item.checkout_by_date ? '#D1E4FF' : '#E4E4E4'}">
+                <ion-icon name="checkbox"
+                  [ngStyle]="{'color': item.checkout_by_date ? '#0067FF' : '#4A4A4A'}"></ion-icon>
+              </div>
+              <div>
+                <h3 class="c-stepper__title" style="margin-bottom: 5px; ">
+
+                  {{'locale.Completed'|translate}}
+                </h3>
+
+                <p class="c-stepper__desc">
+                  <span style="font-size: 12px; font-weight:800;">{{ (item?.checkout_by_date | date : 'dd MMM yyyy') ||
+                    '-'}}</span>
+                </p>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <div *ngIf="item?.check_photo" (click)="onEdit()"
+          style="font-weight:700;font-size: 11px;margin-bottom: 5px; color: #0251C8; text-align: end;">
+          {{'locale.View Photo'|translate}}</div>
+      </div>
+    </div>
+
+    <br>
+    <hr>
+
+    <!-- Service -->
+    <div style="display: flex;justify-content: space-between;align-items: center;margin-top: 5px;">
+      <div style="display: flex;align-items: center;">
+        <div style="width: 30px;display: flex;justify-content: center;"> <img src="assets/service_blue.png" alt="">
+        </div>
+        <div style="font-size: 12px; color: #233862;margin-left: 15px;">{{'locale.Services'|translate}}</div>
+      </div>
+      <div style="font-family: 'Gotham Medium'; font-size: 12px; color: #868686;">
+        <div *ngFor="let x of item.products"> {{x.name}} </div>
+        <div *ngIf="lengthof(item.products) == 0"> {{'locale.No Services Selected'|translate}} </div>
+      </div>
+    </div>
+
+    <!-- Date & Time -->
+    <div style="display: flex;justify-content: space-between;align-items: center;margin-top: 30px;">
+      <div style="display: flex;align-items: center;">
+        <div style="width: 30px;display: flex;justify-content: center;"> <img src="assets/clock_blue.png" alt=""> </div>
+        <div style="font-size: 12px; color: #233862;margin-left: 15px;">{{'locale.Date & Time'|translate}}</div>
+      </div>
+      <div style="font-family: 'Gotham Medium'; font-size: 12px; color: #868686;"> {{item.appointment_date |date : 'dd MMMM yyyy'}},
+        {{item.appointment_time |date: 'hh:mm a'}} </div>
+    </div>
+
+    <!-- Location -->
+    <div style="display: flex;justify-content: space-between;align-items: center;margin-top: 30px;">
+      <div style="display: flex;align-items: center;">
+        <div style="width: 30px;display: flex;justify-content: center;">
+          <ion-icon style="font-size: 25px; color: rgb(73,129,215);" name="location-outline"></ion-icon>
+        </div>
+        <div style="font-size: 12px; color: #233862;margin-left: 15px;">{{'locale.Location'|translate}}</div>
+      </div>
+      <div style="font-family: 'Gotham Medium'; font-size: 12px; color: #868686; max-width: 50%;">{{item.vendor_address}}</div>
+    </div>
+
+    <div style="display: flex;justify-content: space-between;align-items: center;margin-top: 30px;">
+      <div style="display: flex;align-items: center;">
+        <div style="width: 30px;display: flex;justify-content: center;">
+          <ion-icon style="font-size: 25px; color: rgb(73,129,215);" name="notifications-outline"></ion-icon>
+        </div>
+        <div style="font-size: 12px; color: #233862;margin-left: 15px;">{{'locale.Status'|translate}}</div>
+      </div>
+      <div style="font-family: 'Gotham Medium'; font-size: 12px; color: #868686; max-width: 50%;">{{'locale.' + item.status|translate}}</div>
+    </div>
+
+    <!-- Car Photo -->
+    <!-- <div style="margin-top: 40px;">      <div style="color: #09223C;font-size: 16px;font-family: 'Gotham Medium';">Car Photo</div>      <div style="color: #868686; font-size: 12px;margin-top: 5px;">Maximum 10 images to upload</div>      <div style="margin-top: 10px; display: flex; justify-content: space-between;">        <img *ngFor="let x of [1,2,3,4]"          style="width: 75px; height: 75px; border-radius: 10px; border: 1px solid #0251C8;"          src="https://i.pinimg.com/originals/bd/ee/4e/bdee4e68dac1084edd2d201671d87b3a.png">      </div>    </div> -->
+    <!-- Button -->
+    <div *ngIf="item.status != 'Complete'"
+      style="font-family: 'Gotham Medium'; font-size: 12px;display: flex; justify-content: center;align-items: center; text-align: center; color: #FFFFFF;margin-top: 60px;">
+      <div (click)="onEdit()" style="width: 45%;background: #868686; border-radius: 6px;padding: 10px 13px;">
+        {{'locale.Edit Appointment'|translate}}</div>
+      <!-- <div style="width: 45%;background: #0251C8; border-radius: 6px;padding: 10px 9.5px;">Request Quotation</div> -->
+    </div>
+
+  </div>
+</ion-content>
+
+<div *ngIf="edit"
+  style="position: fixed;top: 0; left: 0;z-index: 100;background: rgba(0, 0, 0, 0.50); width: 100%; height: 100%;backdrop-filter: blur(3px);">
+  <div
+    style="height: 80%;width: 100%;position: fixed;bottom: 0; left: 0;z-index: 110;background-color: white;border-radius: 30px 30px 0 0;padding: 0 20px 20px 20px; overflow-y: scroll;">
+    <div
+      style="position: sticky;top: 0;left: 0;font-size: 25px; z-index: 120;background-color: white;padding-top: 15px;color: black;">
+      <ion-icon (click)="closeEdit()" style="font-size: 25px; " name="close-outline"></ion-icon>
+    </div>
+    <div style="margin-top: 15px;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Service Selection'|translate}}
+        ({{'locale.Optional'|translate}})</div>
+      <!-- <ion-select class="ion-no-padding" placeholder="Select a service type" interface="popover" md="ios" style="width: 100%;height: 30px; margin-right: 10px;        padding: 0 15px;margin-top: 10px; background: #D7ECFF; border-radius: 7px;font-size: 12px;color: #0251C8;">        <ion-select-option value="Car Wash">Car Wash Service</ion-select-option>        <ion-select-option value="Polishing Service">Polishing Service</ion-select-option>        <ion-select-option value="General Service">General Service</ion-select-option>        <ion-select-option value="Car Wash">Change Battery</ion-select-option>        <ion-select-option value="Painting">Painting</ion-select-option>      </ion-select> -->
+      <div style='display:flex;width:100%;flex-wrap: wrap;padding-top:10px'>
+        <div [ngClass]="checkselect(x) ? 'now' : 'nowx' " (click)="pushorpull(x)"
+          *ngFor="let x of services; let i = index"
+          style='padding:7px 15px;border-radius:5px; margin-right:5px;margin-bottom:5px;'>
+          <div style='font-size:12px;'>{{x.name}}</div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="lengthof(services) <= 0" style="color: #002761;font-size: 14px;"> - {{'locale.No Services
+      Registered'|translate}} - </div>
+    <div style="margin-top: 15px;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Available Date'|translate}}</div>
+      <div style="min-width: max-content;">
+        <div (click)="date()"
+          style="height: 30px;padding: 10px; background-color: #D7ECFF; margin-top: 10px;           border-radius: 10px; display: flex; align-items: center;">
+          <div style="color: #0251C8; font-size: 12px; margin: 0px 5px; width: 100%;"> {{datetime.datetime |date: 'dd
+            MMM yyyy'}} </div> <img src="assets/arrow.png" alt="">
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 15px; min-width: max-content;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Available Time'|translate}}</div>
+      <div (click)="time()"
+        style="height: 30px;padding: 10px; background-color: #D7ECFF; margin-top: 10px;         border-radius: 10px; display: flex; align-items: center;">
+        <div style="color: #0251C8; font-size: 12px; margin: 0px 5px; width: 100%;">{{ datetime.datetime | date: 'hh mm
+          a'}}</div> <img src="assets/arrow.png" alt="">
+      </div>
+    </div>
+    <div style="margin-top: 15px;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Car Plate'|translate}}
+        ({{'locale.Optional'|translate}})</div>
+      <div style='display:flex;width:100%;flex-wrap: wrap;padding-top:10px'>
+        <div (click)="selectCar('No Car')" [ngClass]="getCar == 'No Car' ? 'now' : 'nowx'"
+          style='padding:7px 15px;border-radius:5px; margin-right:5px;margin-bottom:5px;font-size:12px;'>No Car</div>
+        <div (click)="selectCar(x)" [ngClass]="x == getCar ? 'now' : 'nowx'" *ngFor="let x of cars; let i = index"
+          style='padding:7px 15px;border-radius:5px; margin-right:5px;margin-bottom:5px;font-size:12px;'>{{x.carplate}}
+        </div>
+      </div>
+    </div>
+    <!-- <div style="margin-top: 15px;">      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">Car Photo (Optional)</div>      <div style="font-size: 12px; color: #868686;margin-top: 5px;">Maximum 10 images to upload</div>      <div style="margin-top: 5px; display: flex; justify-content: space-between;">        <img *ngFor="let x of [1,2,3]"          style="width: 75px; height: 75px; border-radius: 10px; border: 1px solid #0251C8;"          src="https://i.pinimg.com/originals/bd/ee/4e/bdee4e68dac1084edd2d201671d87b3a.png">        <img *ngFor="let x of [1]"          style="width: 75px; height: 75px; object-fit: scale-down; border-radius: 10px; border: 1px solid #0251C8;"          src="assets/empty_image.png">      </div>    </div> -->
+    <ion-textarea placeholder="Remark" auto-grow="true" [(ngModel)]="getRemark"
+      style="min-height: 90px; margin-top: 5px; background: #D7ECFF; border-radius: 6px;margin-top: 20px;color: #09223C;       --padding-start: 10px; --padding-end: 10px; border-radius: 10px;font-size: 12px;font-weight: 450;">
+    </ion-textarea>
+    <div style="color: white;padding: 10px;margin: 20px 0;display: flex;justify-content: center;">
+      <div (click)="updateAppointment()"
+        style="width: 70%;height: 100%;background: #0251C8;display: flex;justify-content: center;align-items: center;          border-radius: 10px;font-size: 14px;font-family: 'Gotham Medium'; padding : 8px 10px">
+        {{'locale.Update Appointment'|translate}} </div>
+    </div>
+  </div>
+</div>

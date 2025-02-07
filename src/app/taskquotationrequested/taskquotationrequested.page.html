@@ -1,0 +1,70 @@
+<ion-content style='--background: white;'>
+  <div style="padding: 20px;">
+    <!-- Header -->
+    <div
+      style="display: flex; align-items: center; justify-content: space-between;padding: 15px 0; border-radius: 15px; ">
+      <ion-icon (click)="back()" style="font-size: 20px;" name="chevron-back-outline"></ion-icon>
+      <div *ngIf="item.status != 'Reject'" style="font-size: 18px; font-family: 'Gotham Medium';">{{'locale.Request'|translate}}
+      </div>
+      <div *ngIf="item.status == 'Reject'" style="font-size: 18px; font-family: 'Gotham Medium';">{{'locale.Rejected Request'|translate}}</div>
+      <div style="width: 20px;"></div>
+    </div> <!-- Brand/Car Info/Edit -->
+    <div style="display: flex;justify-content: center;align-items: center;flex-direction: column;margin-top: 20px;">
+      <img style="height: 10vh;"
+        src="{{item.brand_logo || 'https://is1-ssl.mzstatic.com/image/thumb/Purple112/v4/3e/63/a2/3e63a27d-1d62-e7bb-8561-6fe03ac585e8/AppIcon-0-0-1x_U007emarketing-0-0-0-10-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/256x256bb.jpg'}}"
+        alt="">
+      <div style="font-size: 15px;font-family: 'Gotham Medium';margin-top: 10px;">{{item.car_plate || ('locale.No Car Selected'|translate)}} </div>
+      <div *ngIf="item.car_modal != null && item.car_year != null && item.car_color != null"
+        style="font-size: 10px;color: #7A7A7A;">{{item.car_modal}} ({{item.car_year}}) - {{item.car_color}}</div>
+      <!-- <div (click)="onCreate()" style="background: #0251C8; padding: 10px; width: 85px;height: 25px; display: flex;align-items: center; justify-content: center;      color: white;border-radius: 5px;margin-top: 20px;font-size: 12px;font-family: 'Gotham Medium';">        Edit</div> -->
+    </div> <!-- Car Photo -->
+    <div *ngIf="lengthof(item.photo) > 0" style="margin-top: 15px;">
+      <div style="font-size: 16px;font-family: 'Gotham Medium';color: #09223C;">{{'locale.Car Photo'|translate}}</div>
+      <!-- <div style="margin-top: 5px; display: flex; justify-content: space-between;">        <img *ngFor="let x of [1,2,3]"          style="width: 75px; height: 75px; border-radius: 10px; border: 1px solid #0251C8;"          src="https://i.pinimg.com/originals/bd/ee/4e/bdee4e68dac1084edd2d201671d87b3a.png">        <img *ngFor="let x of [1]"          style="width: 75px; height: 75px; object-fit: scale-down; border-radius: 10px; border: 1px solid #0251C8;"          src="assets/empty_image.png">      </div> -->
+      <div style="display: flex; align-items: center; display: flex; flex-wrap: wrap; margin-top: 10px;">
+        <div *ngFor='let eve of uploadphoto;let i = index'
+          style="border-radius: 5px; margin-bottom: 10px; width: calc( (100vw / 5)  );           height: calc( (100vw / 5) - 15px); background-color: white; margin-right: 10px;">
+          <div style='width:100%;cursor: pointer;'>
+            <div style='width:100%;padding-bottom:100%;position: relative;'>
+              <!-- <div (click)="deleteimage('this.uploadphoto',i)" style='position: absolute; top:5px;right:5px ;z-index:50;height:15px;width:15px;              display:flex;justify-content: center;align-items: center;background-color: black;border-radius:100%;'>                <ion-icon style='font-size:14px;color:white;' name="close-outline"></ion-icon>              </div> -->
+              <img
+                style='width:100%;height:100%;top:0;left:0;right:0;bottom:0;position: absolute;z-index:10;object-fit: cover;border-radius:5px;'
+                src="{{eve.name}}" alt="">
+            </div>
+          </div>
+        </div>
+        <!-- <div *ngIf="lengthof(uploadphoto) < 10" style="border-radius: 5px; margin-bottom: 10px; width: calc( (100vw / 5) - 15px );           height: calc( (100vw / 5) - 15px); background-color: white; margin-right: 10px;">          <div style='width:100%;cursor: pointer;'>            <div style='width:100%;padding-bottom:100%;position: relative;'>              <label for="{{'filessquare_edit'+i}}" class="btn">                <div                  style='width:100%;height:100%;border-radius: 10px; border: 1px solid #0251C8;display:flex;align-items: center;justify-content: center;position: absolute;top:0;top:0;left:0;right:0;bottom:0;z-index:10;'>                  <img src="assets/empty_image.png" alt="">                </div>              </label>              <input style="display: none" id="{{'filessquare_edit'+i}}" class="inputclass" accept="image/*" type="file"                (change)="fileChange($event,500)">            </div>          </div>        </div> -->
+      </div>
+    </div> <!-- Something -->
+    <div
+      style="background: #f7f9fd; box-shadow: 0px 0px 20px rgba(0, 123, 200, 0.15); border-radius: 15px;padding: 20px 10px;margin-top: 20px;">
+      <div style="font-size: 18px; font-weight: 800; color: #233862;text-align: center;">{{'RQ ' + item.request_id ||
+        'RQ -'}} </div>
+      <div style="font-size: 14px; font-weight: 500; color: #626262;margin-top: 25px;">{{'locale.Date'|translate}}</div>
+      <div style="font-size: 16px; font-weight: 500; color: #0251C8;margin-top: 10px;">{{item.date | date : 'dd MMM
+        yyyy'}}</div>
+    </div> <!-- Selected Car -->
+    <div
+      style="background: #f7f9fd; box-shadow: 0px 0px 20px rgba(0, 123, 200, 0.15); border-radius: 15px;padding: 20px 10px;margin-top: 20px;">
+      <div style="font-size: 14px; font-weight: 800;">{{'locale.Selected Car'|translate}}</div>
+      <div style="font-size: 14px; font-family: 'Gotham Medium'; color: #0251C8;margin-top: 25px;">{{item.car_plate || ('locale.No Car Selected'|translate)}} </div>
+      <div *ngIf="item.car_modal != null && item.car_year != null && item.car_color != null"
+        style="font-size: 14px; color: #4C4C4C;margin-top: 5px;">{{item.car_modal}} ({{item.car_year}}) -
+        {{item.car_color}}</div>
+    </div> <!-- Product Service -->
+    <div
+      style="background: #f7f9fd; box-shadow: 0px 0px 20px rgba(0, 123, 200, 0.15); border-radius: 15px;margin-top: 20px;padding: 20px 10px;">
+      <div style="font-family: 'Gotham Medium'; font-size: 14px;">{{'locale.Product / Services'|translate}}</div>
+      <div *ngFor="let x of item.service" style="margin-top:5px ;">
+        <div style="width: 100%;font-size: 14px;margin-top: 5px;color: #4C4C4C;">- {{x.name}}</div>
+      </div>
+      <div *ngIf="lengthof(item.service) == 0" style="margin-top:5px ;">
+        <div style="width: 100%;font-size: 14px;margin-top: 5px;color: #4C4C4C;">- {{'locale.No Product / Services Requested'|translate}}</div>
+      </div>
+    </div> <!-- Remark -->
+    <ion-textarea readonly placeholder="{{'locale.Empty Remark'|translate}}" auto-grow="true"
+      style="min-height: 70px; margin-top: 5px; background: #f7f9fd; margin-top: 20px;color: #09223C;      box-shadow: 0px 0px 20px rgba(0, 123, 200, 0.15);border-radius: 15px; --padding-start: 10px; --padding-end: 10px; margin-bottom: 25px;      border-radius: 10px;font-size: 14px;font-weight: 450;">
+    </ion-textarea> <!-- Button -->
+    <!-- <div style="margin-top: 20px;display: flex; justify-content: center;">      <div style="background: #0251C8; border-radius: 6px; width: 156px; height: 28px;display: flex;align-items: center;justify-content: center;        color: white;font-size: 12px;font-family: 'Gotham Medium';">        Book Appointment      </div>    </div> -->
+  </div>
+</ion-content>

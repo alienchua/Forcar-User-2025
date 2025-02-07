@@ -1,0 +1,9 @@
+<ion-content style='--background: white;'>
+  <div style="padding: 20px;">
+    <ion-datetime [(ngModel)]="date" style="border-radius: 20px;" presentation="time" displayFormat="HH mm a" mode="ios"
+      hour-cycle="h12">
+    </ion-datetime>
+    <ion-button (click)="complete()" style="margin-top: 20px; width: 100%; --background:
+      #0251C8;">{{'locale.Select'|translate}}</ion-button>
+  </div>
+</ion-content>

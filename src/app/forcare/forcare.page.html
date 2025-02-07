@@ -1,0 +1,152 @@
+<ion-content style="--background:#002152;">
+
+  <div style="color: #FFF; display: flex; align-items: center; justify-content: space-between;padding: 10px;">
+    <ion-icon (click)="back()" style="font-size: 25px;" name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium';">{{'locale.Merchant'|translate}}</div>
+    <div style="width: 20px;"></div>
+  </div>
+
+  <ion-searchbar animated="true" [placeholder]="'locale.Search'|translate" [debounce]="1000"
+    (ionInput)="handleInput($event)"
+    style="color: #FFF; --placeholder-color: #FFF; 
+  --placeholder-opacity: 1; --icon-color:#FFF; --border-radius: 30px; --background:#003687; --clear-button-color:#FFF; padding-bottom: 15px;"></ion-searchbar>
+
+  <div style="display: flex; overflow-x: scroll; gap: 10px; padding-inline: 13px;">
+
+    <div *ngIf="sortby || merchanty || services.length" (click)="sortby = ''; services = []; merchanty = ''; "
+      style="display:flex; background: white; border-radius: 30px; place-items: center; padding: 6px 12px; color: #0067FF;">
+      Clear
+      <ion-icon name="close"></ion-icon>
+    </div>
+
+    <ion-select aria-label="Sort by" interface="popover" placeholder="{{'locale.Sort by' | translate}}"
+      [multiple]="false"
+      style="width: max-content; overflow: visible; background-color: #0067FF; color: #FFF; border-radius: 30px; --placeholder-opacity:1; --padding-top:6px; --padding-bottom:6px; --padding-end:6px; --padding-start: 12px;"
+      mode="md" (ionChange)="filtered()" [(ngModel)]="sortby">
+      <ion-select-option value="Near me">{{'locale.Near me' | translate}}</ion-select-option>
+      <ion-select-option value="Ratings">{{'locale.Ratings' | translate}}</ion-select-option>
+    </ion-select>
+
+    <ion-select aria-label="Merchant" interface="popover" placeholder="{{'locale.Merchant' | translate}}"
+      [multiple]="false"
+      style="width: max-content; overflow: visible; background-color: #0067FF; color: #FFF; border-radius: 30px; --placeholder-opacity:1; --padding-top:6px; --padding-bottom:6px; --padding-end:6px; --padding-start: 12px;"
+      mode="md" (ionChange)="filtered()" [(ngModel)]="merchanty">
+      <ion-select-option value="Preferred">{{'locale.Preferred' | translate}}</ion-select-option>
+      <ion-select-option value="Favorite">{{'locale.Favorite' | translate}}</ion-select-option>
+      <ion-select-option value="All">{{'locale.All' | translate}}</ion-select-option>
+    </ion-select>
+
+    <ion-select aria-label="Service" interface="popover" placeholder="{{'locale.Services' | translate}}"
+      [multiple]="true"
+      style="width: max-content; overflow: visible; background-color: #0067FF; color: #FFF; border-radius: 30px; --placeholder-opacity:1; --padding-top:6px; --padding-bottom:6px; --padding-end:6px; --padding-start: 12px;"
+      mode="md" (ionChange)="filtered()" [(ngModel)]="services">
+      <ion-select-option [value]="item" *ngFor="let item of avaiableServices">{{item[langSvc]}}</ion-select-option>
+    </ion-select>
+
+  </div>
+
+  <!-- <div *ngIf="!loaded">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, calc(50% - 5px)); gap: 10px;
+    border-radius: 30px; padding: 15px">
+      <ion-skeleton-text *ngFor="let item of [1,2,3,4,5,6,7,8]" [animated]="true"
+        style="height: 200px; width: 100%;"></ion-skeleton-text>
+    </div>
+  </div>
+
+  <div *ngIf="loaded && toDisplay.length">
+    <div
+      style="display: grid; padding: 15px; grid-template-columns: repeat(auto-fit, minmax(calc(50% - 10px), 1fr));grid-gap: 20px 10px;  grid-auto-flow: dense; ">
+      <div (click)="toDetails(x)" *ngFor="let x of toDisplay | paginate: { itemsPerPage: 6, currentPage: page }"
+        style="border-radius: 30px; overflow: hidden;">
+
+        <ion-img style="width: 100%; height: calc( 45vw - 25px );object-fit: cover;"
+          [src]="x.photo2 ? x.photo2[0]?.name : x.photo ? imageParser(x.photo) : 'assets/emptygarage.jpg'"
+          class="imgtoload"></ion-img>
+
+        <div style="padding: 5px 15px 10px 15px; background-color: white; position: relative;">
+
+          <div *ngIf="x.verified"
+            style="position: absolute; left: 0; top: -30px; background-color: #0067FF; color: #FFF; text-transform: uppercase; padding: 5px 10px; border-bottom-right-radius: 20px; border-top-right-radius: 20px; display: flex; align-items: center; gap: 5px;">
+            <ion-icon name="shield-checkmark-outline" style="font-size: 18px;"></ion-icon> <span
+              style="font-size: 10px; ">FORCAR WARRANTY</span>
+          </div>
+
+          <div
+            style="width: 100%;font-size: 14px; font-weight: 800; display: -webkit-box ;overflow: hidden;text-overflow: ellipsis;-webkit-box-orient: vertical;-webkit-line-clamp: 2; height: 2lh;">
+            {{x.workshop_name}}</div>
+
+          <div
+            style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; width: 100%;">
+
+            <div style="font-size: 11px; letter-spacing: 0.7px; color: #000; display: flex; align-items: center;">
+              {{calcdis(distancer.latitude, distancer.longitude, x.latitude, x.longitude)}} </div>
+
+            <ion-icon [ngStyle]="{'color': (favorcheck(x.id) ? '#FF2466' : '#999999')}" style="font-size: 20px; "
+              [name]=" favorcheck(x.id) ? 'heart' : 'heart-outline'"> </ion-icon>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="pagination-style">
+      <pagination-controls (pageChange)="page = $event" previousLabel="" [autoHide]="true"
+        nextLabel=""></pagination-controls>
+    </div>
+  </div> -->
+
+  <div *ngIf="loaded && toDisplay.length">
+    <div
+      style="display: grid; padding: 15px; grid-template-columns: repeat(auto-fit, minmax(calc(50% - 10px), 1fr));grid-gap: 20px 10px;  grid-auto-flow: dense; ">
+
+
+      <div (click)="toDetails(x)" *ngFor="let x of toDisplay | paginate: { itemsPerPage: 6, currentPage: page }"
+        style="border-radius: 30px; overflow: hidden; position: relative;">
+
+        <ion-skeleton-text [animated]="true"
+          style="height: 227px; width: 100%; --background: rgb(129 129 129, 1); --background-rgb:130,130,240;"></ion-skeleton-text>
+
+        <ion-img style="width: 100%; height: 158px;object-fit: cover; position: absolute; top: 0;"
+          [src]="x.photo2 ? x.photo2[0]?.name : x.photo ? imageParser(x.photo) : 'assets/emptygarage.jpg'" [ngStyle]="{'opacity': x.loaded ? 1 : 0}" (ionImgDidLoad)="x.loaded = true"></ion-img>
+
+        <div
+          style="padding: 5px 15px 10px 15px; background-color: white; position: absolute; bottom: 0px; width: 100%;">
+
+          <div *ngIf="x.verified"
+            style="position: absolute; left: 0; top: -30px; background-color: #0067FF; color: #FFF; text-transform: uppercase; padding: 5px 10px; border-bottom-right-radius: 20px; border-top-right-radius: 20px; display: flex; align-items: center; gap: 5px; width: 100%;">
+            <ion-icon name="shield-checkmark-outline" style="font-size: 18px;"></ion-icon> <span
+              style="font-size: 10px; ">FORCAR WARRANTY</span>
+          </div>
+
+          <div
+            style="width: 100%;font-size: 14px; font-weight: 800; display: -webkit-box ;overflow: hidden;text-overflow: ellipsis;-webkit-box-orient: vertical;-webkit-line-clamp: 2; height: 2lh;">
+            {{x.workshop_name}}</div>
+
+            <div style="font-size: 11px; letter-spacing: 0.7px; color: #000; display: flex; align-items: center;margin-top: 10px;">
+              Point Left : {{x.reward_point}} </div>
+
+          <div
+            style="display: flex; align-items: center; justify-content: space-between;  width: 100%;">
+
+            <div style="font-size: 11px; letter-spacing: 0.7px; color: #000; display: flex; align-items: center;">
+              {{calcdis(distancer.latitude, distancer.longitude, x.latitude, x.longitude)}} </div>
+
+            <ion-icon [ngStyle]="{'color': (favorcheck(x.id) ? '#FF2466' : '#999999')}" style="font-size: 20px; "
+              [name]=" favorcheck(x.id) ? 'heart' : 'heart-outline'"> </ion-icon>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="pagination-style">
+      <pagination-controls (pageChange)="page = $event" previousLabel="" [autoHide]="true"
+        nextLabel=""></pagination-controls>
+    </div>
+  </div>
+
+  <div *ngIf="loaded && !toDisplay.length" style="height: 50vh; display: grid; place-items: center; color: #8090A9">
+    <div>
+      <img style="height: 120px;object-fit: cover;border-radius: 7px 7px 0 0; font-size: 12px;" src="assets/empty.png">
+      <div>{{'locale.No record found' | translate}}</div>
+    </div>
+  </div>
+</ion-content>

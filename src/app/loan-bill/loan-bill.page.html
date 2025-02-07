@@ -1,0 +1,110 @@
+<ion-content style="--background: white;">
+
+  <div style="display: flex; align-items: center; background-color: #002152; justify-content: space-between;">
+    <ion-icon (click)="back()" style="color: white; font-size: 25px; padding: 15px;"
+      name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium'; color: #FFF;">{{'locale.Bills' | translate}}</div>
+    <ion-icon style="color: white; font-size: 25px; padding: 15px; opacity: 0;" name="chevron-back-outline"></ion-icon>
+  </div>
+
+  <div style="height: max-content; background: #002152; border-radius: 0 0 40px 40px; padding:  20px;">
+
+
+    <div style="display: flex; flex-direction: column; align-items: center; 
+    padding: 10px 30px; color: #0067FF; margin-bottom: 20px;
+       background-color: #FFF; border-radius: 20px;">
+      <div style="font-size: 14px;">{{'locale.Limit Used' | translate}}</div>
+      <div style="font-size: 36px; font-family: 'Gotham Medium'; margin: 10px 0px;">
+        {{lastrepayment?.amount - (lastrepayment?.total_payment / 100) | currency : 'RM ' : 'symbol' : '1.0-0'}}
+      </div>
+      <div *ngIf="lastrepayment?.amount != (lastrepayment?.total_payment / 100) " (click)="repayment()" style="background-color: white; padding: 10px; font-family: 'Gotham Medium'; box-shadow: 0px 3px 6px #00000029;
+       border-radius: 10px; width: 100%; display: flex; align-items: center; justify-content: center;">
+        <ion-icon style="margin-right: 10px;" name="wallet-outline"></ion-icon>
+        <div>{{'locale.Pay Bill' | translate}}</div>
+      </div>
+
+    </div>
+
+    <ion-segment [(ngModel)]="tabs" mode="ios" style="height: 46px;">
+      <ion-segment-button value="1">
+        <ion-label style="font-family: 'Gotham Medium';">{{'locale.Repayment' | translate}}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="2">
+        <ion-label style="font-family: 'Gotham Medium';">{{'locale.Application' | translate}}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+  </div>
+
+  <div style="padding: 20px ;">
+
+    <div *ngIf="tabs == '1'">
+
+      <div *ngIf="lastrepayment">
+        <div style=" font-family: 'Gotham Medium'; color: #002152; margin-bottom: 20px;">{{'locale.Last Repayment Order' | translate}}</div>
+
+        <div (click)="toDetails(lastrepayment)"
+          style='
+        margin-bottom:15px; padding: 10px; background: #f7f9fd; border-radius: 10px; position: relative; overflow: hidden;'>
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="font-size: 14px; font-family: 'Gotham Medium';">Order ID - {{lastrepayment?.invoice_id}}</div>
+              <div
+                [ngStyle]="{'color': lastrepayment?.status == 'Approved' ? '#00c832' : (lastrepayment?.status == 'Reject' ? 'red' : '#b4c800')}"
+                style=" font-family: 'Gotham Medium'; text-align: end;">
+                {{lastrepayment?.status || 'Pending'}}</div>
+            </div>
+            <div style="font-size: 12px; border-radius: 5px;background-color: #0052c8; color: white;
+           font-family: 'Gotham Medium'; margin: 7px 0px; padding: 7px 10px; max-width: max-content;">
+              {{lastrepayment?.order_vendor}}</div>
+            <div style="font-size: 12px; color: #999999;">{{lastrepayment?.order_date | date: 'dd MMM yyyy hh:mm
+              a'}}
+            </div>
+          </div>
+
+          <div style="color: #0052c8; font-family: 'Gotham Medium'; text-align: end;">{{lastrepayment?.order_price | currency:
+            'RM '}}</div>
+        </div>
+
+      </div>
+
+      <div style=" font-family: 'Gotham Medium'; color: #002152; margin-bottom: 20px;">{{'locale.Pay History' | translate}}</div>
+      <div *ngFor="let x of orders" style='display:flex;align-items: center;justify-content: space-between;
+        margin-bottom:15px; padding: 10px; background: #f7f9fd; border-radius: 10px;'>
+        <div>
+          <div style="font-size: 14px; font-family: 'Gotham Medium';">Payment to Order ID - {{x.invoice_id}}</div>
+          <div style="font-size:
+        12px; color: #999999; margin-top: 10px;">{{x.date | date: 'dd MMM yyyy hh:mm a'}} </div>
+        </div>
+        <div style="color: #0052c8; font-family: 'Gotham Medium';">{{x.amount / 100 | currency: 'RM '}}</div>
+      </div>
+
+    </div>
+
+    <div *ngIf="tabs == '2'">
+
+      <div style=" font-family: 'Gotham Medium'; color: #002152; margin-bottom: 20px;">{{'locale.Application History' | translate}}</div>
+
+      <div (click)="toDetails(x)" *ngFor="let x of applications" style='
+      margin-bottom:15px; padding: 10px; background: #f7f9fd; border-radius: 10px;'>
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="font-size: 14px; font-family: 'Gotham Medium';">Order ID - {{x.invoice_id}}</div>
+            <div [ngStyle]="{'color': x.status == 'Approved' ? '#00c832' : (x.status == 'Reject' ? 'red' : '#b4c800')}"
+              style=" font-family: 'Gotham Medium'; text-align: end;">
+              {{x.status || 'Pending'}}</div>
+          </div>
+          <div style="font-size: 12px; border-radius: 5px;background-color: #0052c8; color: white;
+         font-family: 'Gotham Medium'; margin: 7px 0px; padding: 7px 10px; max-width: max-content;">{{x.order_vendor}}</div>
+          <div style="font-size: 12px; color: #999999;">{{x.order_date | date: 'dd MMM yyyy hh:mm a'}}
+          </div>
+        </div>
+
+        <div style="color: #0052c8; font-family: 'Gotham Medium'; text-align: end;">{{x.order_price | currency: 'RM '}}</div>
+
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

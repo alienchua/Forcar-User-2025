@@ -1,0 +1,49 @@
+<ion-content style="--background: #002152;">
+  <ion-icon (click)='back()' style='color:#FFF;font-size:25px;padding:13px;'
+    name="chevron-back-outline">
+  </ion-icon>
+  <!-- <img src="assets/faq.png" alt="FAQ"> -->
+
+  <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_QpolL2.json" background="transparent" speed="1"
+    style="width: 300px; height: 300px; margin: auto;" loop autoplay></lottie-player>
+
+  <div id="favFloatTop"
+    style="background-color: rgba(1, 173, 200, 0.2); width: 140vw; height: 140vw; position: absolute; top: -40vh; right: -50vw; border-radius: 100%; filter: blur(80px); z-index: -1; transition: right 1s, transform .5s;">
+  </div>
+
+  <div style="padding-inline:10px;">
+    <div style="display: flex; align-items: center; justify-content:
+        space-between;">
+      <div style="font-size: 16px;font-weight: 600;color:#FFF;letter-spacing: 1px;">{{'locale.My Ticket'|translate}}
+      </div>
+      <div (click)="create()" style=" padding:3px 6px;font-size: 12px;font-weight:
+          600;color:#FFF;letter-spacing: 1px;display: flex;align-items: center;border:1px solid;border-radius:
+          3px;"> <span>{{'locale.Create'|translate}}</span>
+        <ion-icon slot="start" name="add-outline" style="margin-left:
+            6px;font-size: 20px;"> </ion-icon>
+      </div>
+    </div>
+  </div>
+
+  <div style='padding-inline:10px; margin-top: 20px;'>
+    <div *ngFor="let x of tickets" (click)="next(x)"
+      style="padding: 10px; margin-top: 10px; background-color: #C8DEFF; border-radius: 20px;">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div style="width:
+              calc(100% - 25px); font-size: 16px; overflow: hidden; text-overflow:ellipsis; white-space: nowrap; font-family: 'Gotham Medium';
+              color: #0067FF; letter-spacing: 1px;"> {{x.title || 'locale.No Title'|translate}}</div>
+        <ion-icon [ngStyle]="{'color': x.status ? '#5bd385' : '#FF2466' }" style="font-size: 14px; margin-right: 5px;"
+          name="ellipse"> </ion-icon>
+      </div>
+      <div style="margin: 6px 0px; font-size: 12px;
+          font-weight: 400; letter-spacing: 1px; color: #0067FF;"> {{x.status ? ('locale.Ticket Closed'|translate) :
+        ("locale.We've received your enquiry and we're working on it"|translate)}}</div>
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div style="font-size: 10px; color: #0067FF; letter-spacing: 1px;">{{'locale.Created on'|translate}} {{x.date |
+          date:'dd
+          MMM yyyy: hh:mma'}}</div>
+        <ion-icon style="color: #0067FF; font-size: 20px;" name="chevron-forward-outline"></ion-icon>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,17 @@
+ion-segment-button {
+    --indicator-color: #0067FF;
+  }
+  
+  /* Material Design styles */
+  ion-segment-button.md {
+    --color: #000;
+    --color-checked: #4792FF;
+    --indicator-height: 4px;
+  }
+  
+  /* iOS styles */
+  ion-segment-button.ios {
+    --color: #4792FF;
+    --color-checked: #fff;
+    --border-radius: 20px;
+  }

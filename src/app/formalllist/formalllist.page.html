@@ -1,0 +1,67 @@
+<ion-content style="--background: white;">
+
+  <div style="background-color:#29C282 ;">
+
+    <div style="--color: #000; padding: 15px 10px 15px 0px; display: flex; align-items: center;">
+
+      <ion-buttons (click)="nav.pop()" slot="start" style="align-items: end;">
+        <ion-button fill="clear" size="large">
+          <ion-icon slot="icon-only" name="chevron-back" style="color: #fff; font-size: 22px"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+
+      <ion-searchbar [(ngModel)]="keyword" id="searchBar" #searchbar
+        style="height: 35px; --background: white; --border-radius: 30px; border: 1px solid #dfdede; border-radius: 30px; padding: 0 !important; --placeholder-color:#a3a3a3; color: #3f3f3f;"></ion-searchbar>
+
+    </div>
+
+    <div style="display: flex; gap: 1rem; padding: 15px;  overflow-y: scroll; color: white; border-bottom: 1px solid #3ED496;">
+      <span (click)="selected = 'all'; selectedsub = 'all'" style="padding-inline: 4px; padding-bottom: 5px;" [ngStyle]="{'border-bottom': selected == 'all' ? '2px solid white' : '2px solid #29C282'}">All</span>
+      <span *ngFor="let x of category" (click)="selected = x; selectedsub = 'all'" style=" white-space: nowrap; padding-inline: 4px; padding-bottom: 5px;" [ngStyle]="{'border-bottom': selected == x ? '2px solid white' : '2px solid #29C282'}">{{x.name}}</span>
+    </div>
+
+    <div *ngIf="selected != 'all' && lengthof(selected)" style="display: flex; gap: 1rem; color: white; margin-bottom: 5px; padding-inline: 10px; padding-bottom: 10px; overflow-y: scroll;">
+      <span (click)="selectedsub = 'all'" style="padding: 4px 12px; border-radius: 20px; min-width: max-content;" [ngStyle]="{'background': selectedsub == 'all' ? '#DDF9ED' : '#FFF', 'color': selectedsub == 'all' ? '#1EB475' : '#B9B6B9', 'font-weight' : selectedsub == 'all' ? 'bold' : 'normal'}">All</span>
+      <span *ngFor="let y of selected.sub_category" (click)="selectedsub = y.name" style=" white-space: nowrap; padding: 4px 12px; border-radius: 20px; min-width: max-content;" [ngStyle]="{'background': selectedsub == y.name ? '#DDF9ED' : '#FFF', 'color': selectedsub == y.name ? '#1EB475' : '#B9B6B9', 'font-weight' : selectedsub == y.name ? 'bold' : 'normal'}">{{y.name}}</span>
+    </div>
+
+  </div>
+
+  <div style='width:100%;display:flex;flex-wrap: wrap;padding-left:15px;  background: white; padding-top: 1rem; '>
+
+    <div *ngFor='let eve of (filterer(products)|| []) ;let i = index' (click)="navto('formalldetails?id=' + eve.no)"
+      style='  margin-right:15px;margin-bottom:15px;background-color:white;;position: relative;border:1px solid #eeeeee; box-shadow: 0 0 1px rgba(0,0,0,0.1);border-radius:5px;'
+      [ngStyle]='{"width" :   ((widtherget() - 15)/rounder (widtherget() / 180) ) - 15 +"px"   }'>
+      <div style='width:100%;cursor: pointer;'>
+        <div style='width:100%;padding-bottom:100%;position: relative;'>
+          <img
+            style='width:100%;height:100%;top:0;left:0;right:0;bottom:0;position: absolute;z-index:10;object-fit: cover;border-top-right-radius: 5px;border-top-left-radius: 5px;'
+            src="{{eve.picture[0]}}" alt="">
+
+        </div>
+        <div style='padding:7px 7px 3px 7px;width:100%;'>
+          <div
+            style='font-size:12px;color:#444444;display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 2;overflow: hidden;font-weight: 700;letter-spacing: .5px; min-height: 25px;'>
+            {{eve.name}}</div>
+
+          <div style='display:flex;margin-top:3px;flex-wrap: wrap; justify-content: space-between; margin-bottom: 3px;'>
+            <div style='font-size:14px;font-weight: bold;color:#29C282;letter-spacing: .5px; margin-top:7px;'>
+              {{( (eve.discount || eve.type == 'Group')? eve.price : eve.oriprice) / 100 |currency:'RM '}}</div>
+            <div style='display:flex;align-items: center;margin-top:7px;'>
+            </div>
+
+          </div>
+
+          <div *ngIf="eve.discount" style='display:flex;align-items: center;margin-bottom:3px; font-size: 12px;'>
+            <span style="text-decoration: line-through;">{{ eve.oriprice |
+              currency:"RM" }}</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

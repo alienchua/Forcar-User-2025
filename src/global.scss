@@ -10,28 +10,166 @@
  */
 
 /* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@import "~@ionic/angular/css/core.css";
 
 /* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import '~@ionic/angular/css/display.css';
 
 /* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+@import "~leaflet/dist/leaflet.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/** Ionic CSS Variables **/
+@font-face {
+    font-family: 'Gotham Medium';
+    src: url("font/Gotham\ Medium.otf") format(truetype);
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+@font-face {
+    font-family: 'Gotham Thin';
+    src: url("font/Gotham\ Thin.otf") format(truetype);
+}
+
+@font-face {
+    font-family: 'Gotham Regular';
+    src: url("font/Gotham\ Regular.otf") format(truetype);
+}
+
+.leaflet-routing-container {
+    display: none;
+}
+
+.leaflet-control-rotate{
+    opacity: 0;
+}
+
+.leaflet-bottom {
+    .leaflet-control-attribution {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+* {
+    // font-family: 'Montserrat', sans-serif;
+    // font-family: 'Gotham Regular';
+    font-family: 'Gotham Medium';
+
+    // font-family: 'Gotham Black', sans-serif;
+    scroll-behavior: smooth;
+    // margin: 0;
+    // padding: 0;
+}
+
+.noscroll::-webkit-scrollbar {
+    display: none;
+}
+
+.lineMaxThree {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    /* number of lines to show */
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+.lineMaxOne {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    /* number of lines to show */
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+}
+
+.lineMaxTwo {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    /* number of lines to show */
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+#mySliderCarSlide {
+    .swiper-pagination {
+        top: 98%;
+        width: 30%;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #223655;
+    }
+
+    .swiper-pagination-progressbar-fill {
+        background-color: white !important;
+    }
+}
+
+
+.pagination-style {
+    text-align: center;
+    margin: auto;
+
+    pagination-controls {
+
+        ul {
+            padding: 0;
+        }
+
+        .disabled {
+            opacity: 0;
+        }
+
+        li {
+            color: white !important;
+
+            a {
+                color: #FFF;
+            }
+        }
+
+        .current {
+            background-color: #0067FF;
+            border-radius: 10px;
+            padding: 6px 12px;
+        }
+    }
+
+}
+
+ion-popover::part(backdrop) {
+    background-color: rgb(0, 0, 0);
+}
+
+.forcarBtn {
+    .swal2-styled.swal2-cancel {
+        background-color: #E5252A;
+    }
+
+    .swal2-styled.swal2-confirm {
+        background-color: #0067FF;
+    }
+
+    .swal2-styled.swal2-confirm:focus {
+        box-shadow: 0 0 0 3px rgba(112, 102, 224, 0);
+    }
+}
+
+ion-item.select-interface-option.ion-focused {
+    --background-focused: transparent;
+}
+
+.ngx-pagination a:hover, .ngx-pagination button:hover{
+    background:none !important;
+}

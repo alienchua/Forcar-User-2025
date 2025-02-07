@@ -1,0 +1,158 @@
+<ion-content style='--background: white;'>
+  <!-- Header -->
+  <div style="background-color: #09223C; padding: 15px; border-radius: 15px;margin: 15px;">
+    <div style="color: white; display: flex; align-items: center; justify-content: space-between;">
+      <ion-icon (click)="back()" style="font-size: 20px;" name="chevron-back-outline"></ion-icon>
+      <div style="font-size: 18px; ">{{'locale.Quotation'|translate}}</div>
+      <ion-icon style="font-size: 20px;color: transparent;" name="add"></ion-icon>
+    </div>
+    <div
+      style="height: 35px ;background-color: #CDE1FF;text-align: center; padding: 10px 15px; display: flex; align-items: center; border-radius: 20px; margin-top: 30px;">
+      <img src="assets/magni.png" alt="">
+      <ion-input [(ngModel)]="keyword"
+        style="font-size: 12px; color: #103826; --placeholder-color: #000000; --placeholder-opacity: 1;  font-family: 'Gotham Medium'; letter-spacing: 0.6px;"
+        class="ion-no-padding" placeholder="{{'locale.Search'|translate}}" clearInput="true"></ion-input>
+    </div>
+  </div> <!-- Calender -->
+  <div style="display: flex;align-items: center;justify-content: space-between;padding: 0 20px;">
+    <div (click)="datestartfilter()"
+      style="min-height: 31px;background-color: #C5D4FF;border-radius: 15px;display: flex;justify-content: space-between;align-items: center;padding:5px 10px;">
+      <img src="assets/calendar-fill.png">
+      <div style="color: #0251C8;margin-bottom: -2px;font-size: 14px;margin-left: 10px;">{{datestart | date : 'dd MMM
+        yyyy'}}</div>
+    </div> <img src="assets/arrow-right.png">
+    <div (click)="dateendfilter()"
+      style="min-height: 31px;background-color: #C5D4FF;border-radius: 15px;display: flex;justify-content: space-between;align-items: center;padding: 5px 10px;">
+      <img src="assets/calendar-fill.png">
+      <div style="color: #0251C8;margin-bottom: -2px;font-size: 14px;margin-left: 10px;">{{dateend | date : 'dd MMM
+        yyyy'}}</div>
+    </div>
+  </div> <!-- Quotation/Appointment/Invoice -->
+  <div class="noscroll"
+    style="display: flex; align-items: center; padding: 0px 10px; padding-top: 12px; position: sticky; top: 0px;background-color: #f7f9fd;  overflow-x: scroll;overflow-y: hidden; z-index: 100; ">
+    <div (click)="tab = 0" [ngClass]="tab == 0? 'active' : 'activex'"
+      style="width: calc( 100% / 3);     min-width: max-content;">{{'locale.Requested'|translate}}</div>
+    <div (click)="tab = 1" [ngClass]="tab == 1? 'active' : 'activex'"
+      style="width: calc( 100% / 3);     min-width: max-content;">{{'locale.Quotation'|translate}}</div>
+    <div (click)="tab = 2" [ngClass]="tab == 2? 'activeRed' : 'activex'"
+      style="width: calc( 100% / 3);    min-width: max-content;">{{'locale.Rejected'|translate}}</div>
+  </div> <!-- List -->
+  <div style="background-color: white; min-height: calc(100% - 250px); width: 100%; padding: 0px 20px;">
+    <!-- Requested List -->
+    <div *ngIf="tab == 0">
+      <div *ngFor="let x of filterer(requested)" (click)="quotationRequested(x)"
+        style="padding: 20px 0px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #D0E6F4;">
+        <div style="display: flex; align-items: center;">
+          <div
+            style="font-family: 'Gotham Medium';  color: white; background-color: #09223C; letter-spacing: 0.8px; padding: 5px 7.5px 0 7.5px;             border-radius: 15px;width: 75px;height: 75px;display: flex;flex-direction: column;justify-content: space-between;align-items: center;">
+            <div *ngIf="x.appointment_date != null" style="font-size: 14px;">{{x.appointment_date | date : 'MMM yy'}}
+            </div>
+            <div *ngIf="x.appointment_date != null" style="font-size: 35px;">{{x.appointment_date | date : 'dd'}}</div>
+            <div *ngIf="x.appointment_date == null" style="font-size: 14px;">{{x.date | date : 'MMM yy'}}</div>
+            <div *ngIf="x.appointment_date == null" style="font-size: 35px;">{{x.date | date : 'dd'}}</div>
+          </div>
+          <div style="margin: 0 10px;">
+            <div style="font-family: 'Gotham Medium'; font-size: 16px;">{{x.car_plate || 'locale.No Car Selected'|translate}} </div>
+            <div style="font-size: 12px; margin-top: 10px; color: #7A7A7A; font-weight: 500;"> {{'locale.Requested
+              on'|translate}}</div>
+            <div style="font-size: 12px; margin-top: 5px; color: #7A7A7A; font-weight: 500;"> {{x.date | date : 'dd MMM
+              yyyy | hh:mm a'}} </div>
+          </div>
+        </div>
+        <div>
+          <div *ngIf="x.status == 'Pending'"
+            style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
+            <div *ngIf="x.appointment_date != null"
+              style="font-family: 'Gotham Medium'; color: #0251C8; font-size: 15px;font-family: 'Gotham Medium';width: 66px;">
+              {{x.appointment_date | date : 'hh:mm a'}}</div>
+            <div *ngIf="x.appointment_date == null"
+              style="font-family: 'Gotham Medium'; color: #0251C8; font-size: 15px;font-family: 'Gotham Medium';width: 66px;"> {{x.date |
+              date : 'hh:mm a'}}</div>
+            <div
+              style="background: #233862;border-radius: 15px;margin-top: 7px;color: white;font-size: 14px;height: 23px;width: 90px;            display: flex;justify-content: center;align-items: center;">
+              {{'localePending|translate}}</div>
+          </div>
+          <div *ngIf="x.status == 'Complete'"
+            style="margin-top: 7px;            display: flex;justify-content: center;align-items: center;flex-direction: column;">
+            <div style="color: #0251C8;font-size: 15px;font-family: 'Gotham Medium';">{{x.price | currency: 'RM '}}</div>
+            <div
+              style="background: #00BF13;border-radius: 15px;margin-top: 7px;color: white;font-size: 14px;height: 23px;width: 90px;            display: flex;justify-content: center;align-items: center;">
+              {{'locale.Approved'|translate}}</div>
+          </div>
+        </div>
+      </div>
+    </div> <!-- Quotation List -->
+    <div *ngIf="tab == 1">
+      <div *ngFor="let x of filterer(quotation)" (click)="quotationDetails(x)"
+        style="padding: 20px 0px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #D0E6F4;">
+        <div style="display: flex; align-items: center;">
+          <div
+            style="font-family: 'Gotham Medium';  color: white; background-color: #09223C; letter-spacing: 0.8px; padding: 5px 7.5px 0 7.5px;             border-radius: 15px;width: 75px;height: 75px;display: flex;flex-direction: column;justify-content: space-between;align-items: center;">
+            <div *ngIf="x.appointment_date != null" style="font-size: 14px;">{{x.appointment_date |date: 'MMM yy'}}
+            </div>
+            <div *ngIf="x.appointment_date != null" style="font-size: 35px;">{{x.appointment_date |date: 'dd'}}</div>
+            <div *ngIf="x.appointment_date == null" style="font-size: 14px;">{{x.date |date: 'MMM yy'}}</div>
+            <div *ngIf="x.appointment_date == null" style="font-size: 35px;">{{x.date |date: 'dd'}}</div>
+          </div>
+          <div style="margin: 0 10px;">
+            <div style="font-family: 'Gotham Medium'; font-size: 16px;">{{x.car_plate ||('locale.No Car Selected'|translate)}} </div>
+            <div style="font-size: 12px; margin-top: 10px; color: #7A7A7A; font-weight: 500;"> {{'locale.Requested
+              on'|translate}}</div>
+            <div style="font-size: 12px; margin-top: 5px; color: #7A7A7A; font-weight: 500;"> {{x.date |date: 'dd MMM
+              yyyy | hh:mm a'}} </div>
+          </div>
+        </div>
+        <div>
+          <div *ngIf="x.status == 'Pending'"
+            style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
+            <div *ngIf="x.appointment_date != null"
+              style="font-family: 'Gotham Medium'; color: #0251C8; font-size: 15px;font-family: 'Gotham Medium';width: 66px;">
+              {{x.appointment_date |date: 'hh:mm a'}}</div>
+            <div *ngIf="x.appointment_date == null"
+              style="font-family: 'Gotham Medium'; color: #0251C8; font-size: 15px;font-family: 'Gotham Medium';width: 66px;"> {{x.date
+              |date: 'hh:mm a'}}</div>
+            <div
+              style="background: #233862;border-radius: 15px;margin-top: 7px;color: white;font-size: 14px;height: 23px;width: 90px;            display: flex;justify-content: center;align-items: center;">
+              {{'localePending|translate}}</div>
+          </div>
+          <div *ngIf="x.status == 'Complete'"
+            style="margin-top: 7px;            display: flex;justify-content: center;align-items: center;flex-direction: column;">
+            <div style="color: #0251C8;font-size: 15px;font-family: 'Gotham Medium';">{{x.price | currency: 'RM '}}</div>
+            <div
+              style="background: #00BF13;border-radius: 15px;margin-top: 7px;color: white;font-size: 14px;height: 23px;width: 90px;            display: flex;justify-content: center;align-items: center;">
+              {{'locale.Approved'|translate}}</div>
+          </div>
+        </div>
+      </div>
+    </div> <!-- Rejected List -->
+    <div *ngIf="tab == 2">
+      <div *ngFor="let x of filterer(rejected)" (click)="quotationRequested(x)"
+        style="padding: 20px 0px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #D0E6F4;">
+        <div style="display: flex; align-items: center;">
+          <div
+            style="font-family: 'Gotham Medium';  color: white; background-color: #868686; letter-spacing: 0.8px; padding: 5px 7.5px 0 7.5px;             border-radius: 15px;width: 75px;height: 75px;display: flex;flex-direction: column;justify-content: space-between;align-items: center;">
+            <div *ngIf="x.appointment_date != null" style="font-size: 14px;">{{x.appointment_date |date: 'MMM yy'}}
+            </div>
+            <div *ngIf="x.appointment_date != null" style="font-size: 35px;">{{x.appointment_date |date: 'dd'}}</div>
+            <div *ngIf="x.appointment_date == null" style="font-size: 14px;">{{x.date |date: 'MMM yy'}}</div>
+            <div *ngIf="x.appointment_date == null" style="font-size: 35px;">{{x.date |date: 'dd'}}</div>
+          </div>
+          <div style="margin: 0 10px;">
+            <div style="font-family: 'Gotham Medium'; font-size: 16px; color: #868686;">{{x.car_plate ||language["No Car
+              Selected'|translate}} </div>
+            <div style="font-size: 12px; margin-top: 10px; color: #7A7A7A; font-weight: 500;"> {{'locale.Requested
+              on'|translate}}</div>
+            <div style="font-size: 12px; margin-top: 5px; color: #7A7A7A; font-weight: 500;"> {{x.date |date: 'dd MMM
+              yyyy | hh:mm a'}} </div>
+          </div>
+        </div>
+        <div style="display: flex;justify-content: center;align-items: center;flex-direction: column;">
+          <div style="font-family: 'Gotham Medium'; color: #868686; font-size: 15px;font-family: 'Gotham Medium';width: 66px;">
+            {{x.appointment_date |date: 'hh:mm a'}} </div>
+          <div style="font-family: 'Gotham Medium'; color: #868686; font-size: 15px;font-family: 'Gotham Medium';width: 66px;"> {{x.date
+            |date: 'hh:mm a'}} </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

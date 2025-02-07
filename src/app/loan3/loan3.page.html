@@ -1,0 +1,30 @@
+<ion-content style="--background: #002152;">
+
+  <ion-icon (click)='back()' style='color:#FFF;font-size:25px;padding:13px; position: fixed;'
+    name="chevron-back-outline">
+  </ion-icon>
+
+  <div style="height: 100%; width: 100%;">
+    <img src="assets/faq.png" alt="FAQ">
+
+    <div style="padding-inline:10px;">
+
+      <div class="accordion-panel" *ngFor="let item of faqlist; let i = index">
+        <div (click)="trigger != i ? trigger = i : trigger = null" style="width: 100%; display: flex;align-items: center;">
+          <div style="display: flex;align-items: center;">
+            <div style="font-size: 14px; font-weight: 500; margin-left: 7px;">{{item.title}}
+            </div>
+          </div>
+          <ion-icon name="add" style="font-size: 20px; margin-left: auto; transition: transform .3s; flex-shrink: 0;"
+            [ngStyle]="{'transform': trigger == i ? 'rotate(45deg)' : 'rotate(0deg)'}"></ion-icon>
+        </div>
+        <div class="accordion-content" [ngStyle]="{'grid-template-rows': trigger == i ? '1fr' : '0fr' }">
+          <div>
+            <div style="padding: 10px 20px 0 20px; text-align: justify;">{{item.desc}}</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

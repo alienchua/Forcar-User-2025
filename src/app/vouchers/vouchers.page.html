@@ -1,0 +1,147 @@
+<ion-content style='--background: #002152;'>
+
+  <div id="voucherFloatTop"
+    style="background-color: rgba(1, 173, 200, 0.35); width: 140vw; height: 140vw; position: absolute; top: -40vh; left: -50vw; border-radius: 100%; filter: blur(80px); z-index: -1; transition: right 1s, transform .5s;">
+  </div>
+
+  <div style="display: flex; align-items: center; color: white; padding: 10px; justify-content: space-between;">
+    <ion-icon name="chevron-back" style="font-size: 25px;" (click)="back()"></ion-icon>
+    <span style="font-family: 'Gotham Medium'; font-size: 18px;">{{'locale.My Rewards' | translate}}</span>
+    <ion-icon name="chevron-forward" style="font-size: 25px; opacity: 0;"></ion-icon>
+  </div>
+
+  <ion-segment [(ngModel)]="select" mode="md">
+
+    <ion-segment-button value="0"
+      style="--color-checked: white; --color:rgba(255, 255, 255, 0.637); --indicator-color: white;">
+      <ion-label style=" font-family: 'Gotham Thin'; text-transform: capitalize;">{{'locale.Active
+        Rewards'|translate}}</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="1"
+      style="--color-checked: white; --color:rgba(255, 255, 255, 0.637); --indicator-color: white;">
+      <ion-label style=" font-family: 'Gotham Thin'; text-transform: capitalize;">{{'locale.Past
+        Rewards'|translate}}</ion-label>
+    </ion-segment-button>
+
+  </ion-segment>
+
+  <div style="padding: 20px 15px;">
+
+    <div *ngIf="select == '0'">
+      <div *ngFor="let x of vouchers" (click)="detail(x.no)"
+        style="display: flex; margin-bottom: 25px; background-color: #ffffff26;padding: 15px; border-radius: 20px; box-shadow: 0 0 7px #ffffffb0;">
+        <div
+          style="min-height: 100px; min-width: 100px; max-height: 100px; max-width: 100px; display: flex; align-items: center; justify-content: center;background-color: white; border-radius: 10px;">
+          <img style="height: 100px; object-fit: cover; border-radius: 10px;"
+            src="{{x.photo?.[0] || 'assets/voucherdefaultimage.jpg'}}">
+        </div>
+
+        <div
+          style="display: flex; flex-direction: column; margin-left: 15px; justify-content: space-between; min-height: 100%; width: 100%;">
+          <div style="display: flex; justify-content: space-between;">
+            <div
+              style="font-size: 14px; font-family: 'Gotham Medium'; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: white;">
+              {{x.name}}</div>
+
+            <div style="font-size: 13px; font-family: 'Gotham Medium'; color: #FFF; margin-left: 5px;">
+              x{{x.qty - x.count_used}}
+            </div>
+
+          </div>
+
+          <div style="font-size: 13px; font-family: 'Gotham Medium'; color: #FFF; margin-top: 5px;">
+            {{x.merchant_name}}
+          </div>
+
+          <div style="font-size: 13px; font-family: 'Gotham Medium'; color: #FFF; margin-top: 5px;">
+            {{'locale.Discount'|translate}} {{x.type == 'Amount' ? (x.discount | currency: 'RM ') : (x.discount + '%')}}
+          </div>
+
+          <div style="flex-direction: column; display: flex;">
+            <div style="font-size: 11px; font-weight: 300; color: #81B4FF; margin-top: 5px;">{{'locale.Expired
+              on'|translate}} {{x.expire_date | date: 'dd MMM yyyy'}}</div>
+
+            <div style="display: flex; justify-content: flex-end; align-items: center;">
+
+              <div style="padding: 5px 10px; color: #FFF; font-size: 13px; font-family: 'Gotham Medium'; 
+              cursor: pointer;  margin-top: 10px; border-radius: 20px; background-color: #0067FF;">
+                {{'locale.Use Now'|translate}}
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <div *ngIf="!search(vouchers).length" style="height: 50vh; display: grid; place-items: center; color: #8090A9">
+        <div>
+          <img style="height: 120px;object-fit: cover;border-radius: 7px 7px 0 0; font-size: 12px;"
+            src="assets/empty.png">
+          <div>{{'locale.No record found' | translate}}</div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="select == '1'">
+      <div *ngFor="let x of vouchersx" (click)="detail(x.no)"
+        style="display: flex; margin-bottom: 25px; background-color: #ffffff26;padding: 15px; border-radius: 20px; box-shadow: 0 0 7px #ffffffb0;">
+        <div
+          style="min-height: 100px; min-width: 100px; max-height: 100px; max-width: 100px; display: flex; align-items: center; justify-content: center;background-color: white; border-radius: 10px;">
+          <img style="height: 100px; object-fit: cover; border-radius: 10px;"
+            src="{{x.photo?.[0] || 'assets/voucherdefaultimage.jpg'}}">
+        </div>
+
+        <div style="display: flex; flex-direction: column; margin-left: 15px; 
+            justify-content: space-between; min-height: 100%; width: 100%;">
+          <div style="display: flex; justify-content: space-between;">
+            <div
+              style="font-size: 14px; font-family: 'Gotham Medium'; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: white;">
+              {{x.name}}</div>
+
+            <div style="opacity: 0; font-size: 13px; font-family: 'Gotham Medium'; color: #FFF; margin-left: 5px;">
+              x{{x.qty - x.count_used}}
+            </div>
+
+          </div>
+
+          <div style="font-size: 13px; font-family: 'Gotham Medium'; color: #FFF; margin-top: 5px;">
+            {{x.merchant_name}}
+          </div>
+
+          <div style="font-size: 13px; font-family: 'Gotham Medium'; color: #FFF; margin-top: 5px;">
+            {{'locale.Discount'|translate}} {{x.type == 'Amount' ? (x.discount | currency: 'RM ') : (x.discount + '%')}}
+          </div>
+
+          <div>
+
+            <div style="font-size: 11px; font-weight: 300; color: #81B4FF; margin-top: 5px;">{{'locale.Expired
+              on'|translate}} {{x.expire_date | date: 'dd MMM yyyy'}}</div>
+
+            <div style="display: flex; justify-content: flex-end; align-items: center;">
+              <div *ngIf="x.count_used > 0" style="padding: 5px 10px; color: #FFF; font-size: 13px; font-weight: 800; 
+              cursor: pointer;  margin-top: 10px; background-color: #2b5eac; border-radius: 20px; ">
+                {{'locale.Used'|translate}}
+              </div>
+              <div *ngIf="x.expire_date < datenow" style="padding: 5px 10px; color: #FFF; font-size: 13px; font-weight: 800; 
+              cursor: pointer;  margin-top: 10px; background-color: #707070; border-radius: 20px; ">
+                {{'locale.Expired'|translate}}
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+      <div *ngIf="!vouchersx.length" style="height: 50vh; display: grid; place-items: center; color: #8090A9">
+        <div>
+          <img style="height: 120px;object-fit: cover;border-radius: 7px 7px 0 0; font-size: 12px;"
+            src="assets/empty.png">
+          <div>{{'locale.No record found' | translate}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

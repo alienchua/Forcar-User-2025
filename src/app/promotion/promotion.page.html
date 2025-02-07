@@ -1,0 +1,22 @@
+<ion-content style='--background: #002152;'>
+  <!-- Header -->
+  <div style="color: #FFF; display: flex; align-items: center; justify-content: space-between;padding: 10px;">
+    <ion-icon (click)="back()" style="font-size: 25px;" name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium';">{{'locale.Promotions'|translate}}</div>
+    <div style="width: 25px;"></div>
+  </div> 
+  <!-- Promotion List -->
+  <div style=" padding: 10px;">
+    <div *ngFor="let x of newsarr | paginate: { itemsPerPage: 4, currentPage: page }; let i = index"
+      (click)="godetails(x)" style="margin-bottom: 20px; border-radius: 12px; overflow: hidden;">
+      <img style="object-fit: cover; height: 170px; width: 100%;" src="{{x.thumbnail}}" alt="">
+      <div
+        style="font-size: 13px;font-family: 'Gotham Medium'; color: #0067FF; padding: 5px 5px 10px 10px; background-color: white;">
+        {{x.name}}</div>
+    </div>
+  </div>
+  <div class="pagination-style">
+    <pagination-controls (pageChange)="page = $event" previousLabel="" [autoHide]="true"
+      nextLabel=""></pagination-controls>
+  </div>
+</ion-content>

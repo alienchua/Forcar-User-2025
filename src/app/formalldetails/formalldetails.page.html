@@ -1,0 +1,89 @@
+<ion-content style="--background: white;">
+
+  <ion-icon (click)="back()" style="font-size: 20px; color: #ffffff; z-index: 1000;
+    background-color: #0000006b; border-radius: 50%; padding: 10px; position: fixed; top: 30px; left: 20px;"
+    name="chevron-back-outline"> </ion-icon>
+
+  <ion-icon (click)="updatewishlist()"
+    style="font-size: 20px; z-index: 1000; border-radius: 50%; padding: 10px; position: fixed; top: 30px; right: 20px; color: #fff;"
+    [style.background]="wishlisted ? '#d4199c' : '#d4199c80'" name="heart"> </ion-icon>
+
+
+
+  <swiper-container pager="true" style="overflow: hidden;">
+    <swiper-slide *ngFor="let x of product.picture" style="height: 40vh;">
+      <img style=" width: 100%; border-radius: 0px 0px 10px 10px; object-fit: contain; z-index: 1000;" [src]="x">
+      <img style=" height: 100%; width: 100%; border-radius: 0px 0px 10px 10px; filter: blur(5px);
+        object-fit: cover; z-index: -1; position: absolute; left: 0px; bottom: 0px;" [src]="x">
+    </swiper-slide>
+  </swiper-container>
+
+  <!-- <div *ngIf="product.type == 'Normal'" style="width: 100%; padding: 20px 15px; display: flex; align-items: center;
+    background-image: linear-gradient(to left, #1c6748, #09492f);">
+    <div style=" font-size: 24px; font-weight: bold;  color: white;">{{( product.discount == true ? product.price :
+      product.oriprice) / 100 | currency: 'RM '}}</div>
+    <div style=" text-decoration: line-through; font-size: 12px; color: rgba(255, 255, 255, 0.6);
+      margin-left: 10px;" *ngIf="product.discount">
+      {{product.oriprice / 100 | currency: 'RM '}}</div>
+  </div> -->
+
+  <div style="width: 100%; padding: 20px 15px; display: flex; align-items: center;
+  background-image: linear-gradient(to left, #1c6748, #09492f);">
+    <div style=" font-size: 16px; font-weight: bold;  color: white;">Price upon request</div>
+  </div>
+
+
+  <!-- Price upon request -->
+
+  <div style="padding: 15px;">
+
+    <dl style="margin-top: 0;">
+
+      <dt style="margin-block: 0rem 10rem; font-weight: bold;margin-bottom: 10px; font-size: 18px;">
+        {{product.name}}
+      </dt>
+      <dd style="white-space: break-spaces; color: #171717; margin-left: 5px; ">{{product.description}}</dd>
+
+      <dt style="font-weight: bold;margin-block: 1.6rem 10px; font-size: 18px;" *ngIf="vendors.length">
+        {{'locale.Exclusive for' | translate}}
+      </dt>
+      <dd style="white-space: break-spaces; color: #171717; margin-left: 5px; " *ngIf="vendors.length">
+      
+        <swiper-container style="overflow: hidden;" [pager]="vendors.length > 1"
+          [options]="{'slidesPerView': vendors.length > 1 ? 1.2 : 1}">
+          <swiper-slide *ngFor="let x of vendors"
+            style="align-items: start; padding: .3rem; background-color: #0067FF10; border-radius: calc(10px - .3rem);"
+            (click)="nav.navigateForward('forcaredetails?id='+x.id)">
+            <img style=" width: 100px; height: 100px; border-radius: 10px; object-fit: cover;"
+              [src]="imageParser(x.photo)">
+            <div
+              style="align-items: start; margin-left: 10px; display: flex; flex-direction: column; text-align: start;">
+              <span class="lineMaxOne" style="color: #0067FF; font-weight: bold;">{{x.workshop_name}}</span>
+              <span class="lineMaxTwo" style="font-size: .8rem;">{{x.address}}</span>
+              <span class="lineMaxOne"
+                style="margin-top: 2rem; margin-left: auto; color: #797979; font-size: .6rem;">{{calcdis(distancer.latitude,
+                distancer.longitude, x.latitude,
+                x.longitude)}}</span>
+            </div>
+          </swiper-slide>
+        </swiper-container>
+      </dd>
+
+      <dt style="margin-block: 1.6rem 10px; font-weight: bold; " *ngIf="product.tnc">
+        {{language['Terms and Conditions'][lang]}}
+      </dt>
+      <dd style="white-space: break-spaces; color: #171717; margin-left: 5px; " *ngIf="product.tnc">{{product.tnc}}</dd>
+
+    </dl>
+
+  </div>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" style="--background: #23B574;" (click)="requestQuotation()"> {{'locale.Enquiry' |
+      translate}}
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

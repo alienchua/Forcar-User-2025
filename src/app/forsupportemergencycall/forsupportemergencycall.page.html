@@ -1,0 +1,19 @@
+<ion-header>
+  <ion-toolbar style="--background: #002152; color: white;">
+    <ion-buttons slot="start">
+      <ion-button (click)="nav.pop()">
+        <ion-icon slot="icon-only" style="color: white;" name="chevron-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{'locale.Emergency Hotline' | translate}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="--background: #002152;">
+  <ion-list style="background: transparent;">
+    <ion-item style="--background: transparent; color: white;" lines="full" *ngFor="let item of hotline" (click)="phonecall(item.number)">
+      <ion-label slot="start" style="overflow: visible;">{{'locale.'+item.name | translate}}</ion-label>
+      <ion-label slot="end">{{item.number}}</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,32 @@
+<ion-content style='--background: white;'>
+  <!-- Header -->
+  <div
+    style="color: #09223C; display: flex; align-items: center; justify-content: space-between;padding: 15px;margin-top: 25px;">
+    <ion-icon (click)="back()" style="font-size: 20px;" name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium';">FORCAR {{'locale.Support'|translate}}</div>
+    <div style="width: 20px;"></div>
+  </div> 
+  <!-- Menu Towing / Battery -->
+  <div style="width: 100%;display: flex;margin-bottom: 10px;padding: 20px;">
+    <div (click)="gotowing()"
+      style="background: #0050c898; border-radius: 15px; display: flex;margin-right: 7.5px;      width: 50%; height: 110px; flex-direction: column; justify-content: space-between; padding: 10px 15px;">
+      <img style="align-self: flex-end;" src="assets/towing.png">
+      <div style="color: #FFFFFF; font-family: 'Gotham Medium'; font-size: 15px;">{{'locale.Towing Service'|translate}}</div>
+    </div>
+    <div (click)="gobattery()"
+      style="background: #0251C8; border-radius: 15px; display: flex;margin-left: 7.5px;      width: 50%;height: 110px; flex-direction: column;justify-content: space-between; padding: 10px 15px;">
+      <img style="align-self: flex-end;" src="assets/battery.png">
+      <div style="color: #FFFFFF; font-family: 'Gotham Medium'; font-size: 15px;">{{'locale.Battery'|translate}}</div>
+    </div>
+  </div> <!-- Promotions -->
+  <div style="display: flex; justify-content: space-between;align-items: center; margin-top: 10px;padding: 0 20px;">
+    <div style="font-family: 'Gotham Medium';font-size: 15px">{{'locale.Promotions'|translate}}</div>
+    <div (click)="gopromo()" style="display:flex;align-items: center; color: #0251C8;">
+      <div style="font-size:12px;">{{'locale.More'|translate}}</div>
+      <ion-icon style="font-size: 13px;" name="chevron-forward-outline"></ion-icon>
+    </div>
+  </div> <!-- Slides -->
+  <div style="padding: 10px 15px; display: flex; width: 100%;overflow-x: auto;"> <img *ngFor="let x of [1,2,3]"
+      style="width: 300px;height: 125px; border-radius: 10px; margin: 0px 5px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); "
+      src="https://i.pinimg.com/originals/bd/ee/4e/bdee4e68dac1084edd2d201671d87b3a.png" alt=""> </div>
+</ion-content>

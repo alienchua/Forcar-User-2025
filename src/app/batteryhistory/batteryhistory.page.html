@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true" style='--background: #FFF;'>
+
+  <div style="color:#2D2B29; display: flex; align-items: center; justify-content: space-between;">
+    <ion-icon name="chevron-back" class="ion-padding" size="large" (click)="nav.pop()"></ion-icon>
+    <span style="font-weight: bold; font-size: 20px;">{{'locale.History' | translate}}</span>
+    <ion-icon name="ellipse" class="ion-padding" size="large" style="opacity: 0;"></ion-icon>
+  </div>
+
+  <ion-card mode="md" style="background:white; border-radius: 20px; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);">
+
+    <ion-card-header style="padding-right: 6px; padding-top: 20px;">
+      <ion-card-title style="color: #2D2B29; font-weight: bold;">{{'locale.Recent Order' | translate}}</ion-card-title>
+      <ion-card-subtitle>
+
+        <ion-list style="background: inherit;">
+
+          <div *ngFor="let item of sorter(taskList); let i = index;">
+
+            <div *ngIf="!i || eightdater(item.complete_time) != eightdater(sorter(taskList)[i - 1].complete_time)"
+              style="font-size: 18px; color: #7b7b7b; font-weight: bold; margin-top: 20px;">
+              {{item.complete_time | date: 'dd MMM yyyy'}}
+              <hr style="background-color: #7b7b7b; margin-bottom: 0;">
+            </div>
+
+            <ion-item lines="none" style="--background: inherit; --color: #838383;" class="ion-no-padding"
+              (click)="openModal(item)">
+
+              <ion-label slot="start">
+                <h3>{{item.name}}</h3>
+                <p>{{item.car_detail}}</p>
+              </ion-label>
+              <ion-label slot="end" style="text-align: end;">
+                <h3>{{'locale.'+item.status | translate}} <span *ngIf="item.payment && item.status == 'Complete'">({{item.payment}})</span></h3>
+                <p>{{item.complete_time | date : 'hh:mm a'}}</p>
+              </ion-label>
+            </ion-item>
+          </div>
+
+        </ion-list>
+
+      </ion-card-subtitle>
+    </ion-card-header>
+
+  </ion-card>
+
+</ion-content>

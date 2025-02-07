@@ -1,0 +1,145 @@
+<ion-content style="--background: white;">
+  <div style="height: 100%; width: 100%;">
+
+    <div style="height: max-content; background: #002152; border-radius: 0 0 40px 40px; padding:  20px;">
+      <ion-icon (click)="back()" style="color: white; font-size: 28px;" name="chevron-back-outline"></ion-icon>
+      <div>
+        <div style="color: white; font-size: 14px; margin: 20px 0;">{{'locale.Hello' | translate}}, <span
+            style="font-family: 'Gotham Medium';">{{user?.name || '-'}}</span></div>
+
+        <div style="background: #FFF; width: 100%; height: max-content; border-radius: 30px; padding: 20px;"
+          *ngIf="!inProcess && !isApprove && loaded">
+          <div style="color: #0067FF; font-size: 14px;">
+            {{'locale.Tell us how much you earn every month to calculate your loan eligibility' | translate}}
+          </div>
+
+          <div
+            style="border-radius: 30px; background: #C8DEFF; padding: 15px; color: #0067FF; font-size: 14px; margin: 15px 0;">
+            <ion-input class="ion-no-padding" placeholder="eg. RM 8 000" type="number" [(ngModel)]="monthIncome"
+              style="--color:#0067FF;"></ion-input>
+          </div>
+
+          <div style="color: #0067FF; font-size: 14px;">
+            {{'locale.Providing the correct amount will help us give you the most accurate results' | translate}}
+          </div>
+
+          <div (click)="toLoan2()"
+            style="border-radius: 30px; background: #0067FF; padding: 15px; color: white; font-family: 'Gotham Medium'; text-align: center; font-size: 12px; margin-top: 20px;">
+            {{'locale.Next' | translate}}
+          </div>
+        </div>
+
+        <div *ngIf="!loaded" style="--color: white; font-size: 50px; text-align: center;">
+          <ion-spinner name="crescent"></ion-spinner>
+        </div>
+
+        <div *ngIf="inProcess">
+          <div style="display: flex; flex-direction: column; align-items: center; padding: 0 30px;">
+            <img style="margin: 40px 0;" src="/assets/loan.png" alt="">
+            <div style="color: white; text-align: center;">{{'locale.Your loan is currently pending for approval' |
+              translate}}</div>
+          </div>
+        </div>
+
+        <div *ngIf="isApprove">
+          <div
+            style="display: flex; flex-direction: column; align-items: center; padding: 10px 30px; color: #0067FF; background-color: #FFF; border-radius: 20px; margin: auto;">
+            <div style="font-size: 14px; font-family: 'Gotham Thin';">{{'locale.Available limit' | translate}}</div>
+            <div style="font-size: 40px; font-family: 'Gotham Medium';  margin: 5px 0px;">
+              {{limit - (lastrepayment?.amount - (lastrepayment?.total_payment / 100)) | currency : 'RM' : 'symbol' :
+              '1.0-0'}}
+            </div>
+            <div style="font-size: 12px; font-family: 'Gotham Thin';">
+              {{'locale.Total Limit' | translate}}: {{limit | currency : 'RM' : 'symbol' : '1.0-0'}}
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); color: white;
+          display: flex; align-items: center; margin-top: 20px;">
+
+            <div (click)="navto('loan-bill?uid=' + user.id )"
+              style="padding: 15px; display: flex; align-items: center; justify-content: center;  flex: 50%;">
+              <img style="height: 30px; margin-right: 10px;" src="assets/bill.png">
+              <div>{{'locale.My record' | translate}}</div>
+            </div>
+
+            <div (click)="documents()"
+              style="padding: 15px; display: flex; align-items: center; justify-content: center; flex: 50%;">
+              <img style="height: 30px; margin-right: 10px;" src="assets/docs.png">
+              <div>{{'locale.My document' | translate}}</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+
+    </div>
+
+    <div style="padding: 30px 20px 0px 20px;">
+
+      <div *ngIf="isApprove">
+
+        <div style="color: #494949; font-size: 10px; margin-bottom: 20px;">
+          {{'locale.limitdescription' | translate}}
+        </div>
+
+        <div style="font-size: 18px; font-family: 'Gotham Medium'; color: #0067FF;">
+          {{'locale.How to increase my limit?' | translate}}
+        </div>
+
+        <div class="vertical-stepper">
+          <div class="step">
+            <div class="step-number"></div>
+            <div class="step-content">
+              {{'locale.Frequently review and' | translate}} <span
+                style="font-family: 'Gotham Medium'; text-decoration: underline; font-weight: bold;"
+                (click)="openModal()">{{'locale.update new
+                document' | translate}}</span>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number"></div>
+            <div class="step-content">
+              {{'locale.Paying on time does increase your credit score and to request more limit' | translate}}
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number"></div>
+            <div class="step-content">
+              {{'locale.Being a good active user will also increase your credit score' | translate}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 18px; font-family: 'Gotham Medium'; color: #0067FF;">{{'locale.Why choose us?' |
+          translate}}</div>
+
+        <div class="vertical-stepper">
+          <div class="step">
+            <div class="step-number"></div>
+            <div class="step-content"><span style="font-family: 'Gotham Medium';">{{'locale.Easy' | translate}}</span>
+              {{'locale.Application' | translate}}</div>
+          </div>
+          <div class="step">
+            <div class="step-number"></div>
+            <div class="step-content">{{'locale.Get a' | translate}} <span style="font-family: 'Gotham Medium';">RM 100
+                {{'locale.to' | translate}} RM 10 000</span> {{'locale.loan with quick approval and instant
+              disbursement'
+              | translate}}</div>
+          </div>
+          <div class="step">
+            <div class="step-number"></div>
+            <div class="step-content">{{'locale.Flexible repayment from' | translate}} <span
+                style="font-family: 'Gotham Medium';">1 {{'locale.week' | translate}} {{'locale.to' | translate}} 1
+                {{'locale.year'
+                | translate}}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,415 @@
+<ion-content style="--background: #002152;">
+  <div style="height: 100%; width: 100%; padding: 20px; background: #002152;">
+    <div style="display: flex; justify-content: space-between; align-items: center; color: white;">
+      <ion-icon (click)="back()" style="font-size: 28px;" name="chevron-back-outline"></ion-icon>
+      <div style="font-family: 'Gotham Medium';">{{'locale.Invoice' | translate}}</div>
+      <img (click)="viewinvoice = !viewinvoice" style="max-width: 28px; max-height: 28px;" src="/assets/pdfred.png"
+        alt="">
+    </div>
+
+    <div style="display: flex; margin: 20px 0 10px 0; width: 100%; justify-content: space-between; gap: 10px;">
+      <div style="padding: 15px 20px; border-radius: 20px; flex: 60%; background: white;">
+        <div style="margin-bottom: 10px; font-size: 14px; color: #81B4FF;">{{'locale.INVOICE ID' | translate}}</div>
+        <div style="color: #0067FF; font-size: 14px;">{{item.invoice_id}}</div>
+      </div>
+
+      <div style="padding: 15px 20px; border-radius: 20px; flex: 40%; background: white;">
+        <div style="margin-bottom: 10px; font-size: 14px; color: #81B4FF;">{{'locale.DUE DATE' | translate}}</div>
+        <div style="color: #0067FF; font-size: 14px;">{{(item.deal_date | date: 'dd MMM yyyy') || '-'}}</div>
+      </div>
+    </div>
+
+    <div
+      style="display: flex; align-items: center; justify-content: space-between; background: #0051C8; border-radius: 30px; padding: 15px 15px 15px 25px;">
+      <div style="color: white;">
+        <div style="margin-bottom: 10px; font-size: 18px; font-family: 'Gotham Medium';">{{item.car_plate}}</div>
+        <div style="font-size: 14px;">{{item.car_modal}} <span *ngIf="item.car_year != null">({{item.car_year}})</span>
+          - {{item.car_color}}</div>
+      </div>
+    </div>
+
+    <div style="border-radius: 30px; padding: 20px; margin: 10px 0; background: white;">
+      <div style="display: flex; align-items: center;">
+        <img [src]="vendor?.vendor_photo || '/assets/forbryan.png'"
+          style="width: 70px; height: 70px; border-radius: 20px;" alt="">
+        <div style="margin-left: 10px; font-size: 14px;">
+          <div style="color: #002152; margin-bottom: 10px; font-family: 'Gotham Medium';">{{vendor.workshop_name}}</div>
+          <div style="color: #81B4FF;">{{vendor.phone}}</div>
+        </div>
+      </div>
+
+      <div style="padding-top: 30px; font-size: 14px;">
+        <div style="color: #81B4FF;">{{'locale.Product / Services' | translate}}</div>
+        <div *ngFor="let x of item.products" style="border-bottom: 3px solid #E6F0FF;">
+          <div style="margin: 20px 0; font-family: 'Gotham Medium'; display: flex; justify-content: space-between;">
+            <div style="color: #81B4FF;">{{'locale.Item' | translate}}</div>
+            <div style="color: #0067FF; max-width: 20ch; text-align: end;">{{x.name || x.item}}</div>
+          </div>
+
+          <div style="font-family: 'Gotham Medium'; display: flex; justify-content: space-between;">
+            <div style="color: #81B4FF;">{{'locale.Quantity' | translate}}</div>
+            <div style="color: #0067FF;">{{x.qty || 1}}</div>
+          </div>
+
+          <div *ngIf="x.sst"
+            style="font-family: 'Gotham Medium'; display: flex; justify-content: space-between; margin-top: 20px;">
+            <div style="color: #81B4FF;">SST</div>
+            <div style="color: #0067FF;">{{x.price * (this.item['sst'] / 100) | currency : 'RM '}}</div>
+          </div>
+
+          <div style="margin: 20px 0; font-family: 'Gotham Medium'; display: flex; justify-content: space-between;">
+            <div style="color: #81B4FF;">{{'locale.Price' | translate}}</div>
+            <div style="color: #0067FF;">{{x.price | currency : 'RM '}}</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; margin-top: 15px; justify-content: space-between; width: 100%;">
+          <div style="font-size: 14px; color: #81B4FF; font-family: 'Gotham Medium';">
+            {{'locale.Sub-total'|translate}}(RM)</div>
+          <div style="font-size: 14px; color: #0067FF;">{{ (getsubtotal() || item.price) - (getsst()||0) | currency: '
+            '}}</div>
+        </div>
+
+        <div style="display: flex; align-items: center; margin-top: 15px; justify-content: space-between; width: 100%;">
+          <div style="font-size: 14px; color: #81B4FF; font-family: 'Gotham Medium';">SST(RM)</div>
+          <div style="font-size: 14px; color: #0067FF;">{{getsst() || 0 | currency: ' '}}</div>
+        </div>
+
+        <div style="display: flex; align-items: center; margin-top: 15px; justify-content: space-between; width: 100%;">
+          <div style="font-size: 14px; color: #81B4FF; font-family: 'Gotham Medium';">{{'locale.Voucher
+            Discount'|translate}}(RM)
+          </div>
+          <div style="font-size: 14px; color: #0067FF;">{{ vouchercounter(item) |currency: ' ' }}</div>
+        </div>
+
+        <div style="display: flex; align-items: center; margin-top: 15px; justify-content: space-between; width: 100%;">
+          <div style="font-size: 14px; color: #81B4FF; font-family: 'Gotham Medium';">
+            {{'locale.Discount'|translate}}(RM)</div>
+          <div style="font-size: 14px; color: #0067FF;">{{item.offer || 0 | currency: ' '}}</div>
+        </div>
+
+        <div style="display: flex; align-items: center; margin-top: 15px; justify-content: space-between; width: 100%;">
+          <div style="font-size: 14px; color: #81B4FF; font-family: 'Gotham Medium';">{{'locale.Total'|translate}}(RM)
+          </div>
+          <div style="font-size: 14px; color: #0067FF;">{{((getsubtotal() || item.price) - vouchercounter(item) -
+            item.offer) |
+            currency: ' '}}</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="border-radius: 30px; padding: 20px; margin: 10px 0 20px 0; background: white;">
+      <div style="font-size: 14px;">
+        <div style="color: #81B4FF;">{{'locale.PAYMENT'|translate}}</div>
+        <div style="margin: 20px 0; font-family: 'Gotham Medium'; display: flex; justify-content: space-between;">
+          <div style="color: #81B4FF;">{{'locale.Total Paid' | translate}}</div>
+          <div style="color: #0067FF;"> {{item.total_recieve | currency: 'RM '}}</div>
+        </div>
+
+        <div *ngIf="item?.approved_amount"
+          style="margin: 20px 0; font-family: 'Gotham Medium'; display: flex; justify-content: space-between;">
+          <div style="color: #81B4FF;">{{'locale.Loan Amount' | translate}}</div>
+          <div style="color: #0067FF;"> {{item?.approved_amount || 0 | currency: 'RM '}}</div>
+        </div>
+
+        <div style="font-family: 'Gotham Medium'; display: flex; justify-content: space-between;"
+          *ngIf="item.price - item.total_recieve - vouchercounter(item) > 0">
+          <div style="color: #81B4FF;">{{'locale.Total Due' | translate}}</div>
+          <div style="color: #0067FF;"> {{get2Decimal(item.price - item.total_recieve - vouchercounter(item)) |
+            currency: 'RM '}}</div>
+        </div>
+      </div>
+    </div>
+
+    <br>
+
+    <div *ngIf="item.price - item.total_recieve - vouchercounter(item) > 0 && item.remark != 'Battery Support'"
+      style="display: flex; flex-direction: column; padding-bottom: 20px; background: #002152;">
+      <div (click)="presentAlert()" *ngIf="!item.approved_amount"
+        style="text-align: center; border-radius: 30px; padding: 15px 0; font-family: 'Gotham Medium'; font-size: 14px; background: #0067FF; color: white;">
+        {{'locale.Pay Now' | translate}}
+      </div>
+      <div *ngIf="item.approved_amount"
+        style="text-align: center; border-radius: 30px; padding: 15px 0; font-family: 'Gotham Medium'; font-size: 14px; background: #3c4d67; color: white;">
+        {{'locale.Paid by loan' | translate}}
+      </div>
+      <div (click)="toLoan()" *ngIf="!item?.approved_amount"
+        style="text-decoration: underline; color: #C7FF24; font-size: 14px; text-align: center; font-family: 'Gotham Medium'; margin-top: 20px;">
+        {{'locale.Apply for Installation Option' | translate}}</div>
+    </div>
+
+  </div>
+
+  <!-- <div [ngClass]="viewinvoice ? 'zoomIn' : 'zoomOut'"
+    style="overflow: scroll; background-color: white; padding: 15px 6px 60px 6px; width: 100%; height: 100%; position: fixed; top: 54px; left: 0px; display: grid;">
+
+    <div style="width: 100%; color: #000; font-weight: 700;">
+      
+
+      <br>
+
+      <div style="width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+
+        <div style="display: flex; align-items: center; gap: 5px">
+          <div>ID: </div>
+          <div>{{item.invoice_id}}</div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 5px">
+          <div>{{'locale.Date'|translate}}: </div>
+          <div>{{item.date | date : 'dd/MM/yyyy'}}</div>
+        </div>
+      </div>
+
+      <div style="padding-top: 40px; display: flex; flex-direction: column; gap: 30px">
+        <div style="display: flex; flex-direction: column; gap: 15px">
+          <div style="font-size: 16px">{{'locale.Service provided by'|translate}}:</div>
+          <div style="font-size: 14px; max-width: 260px; font-weight: 600;">
+            <div style="font-size: 14px; color: black; ">{{item.vendor_name}}</div>
+            <div style="font-size: 12px; color: black; margin-top: 5px;">{{item.vendor_address}}</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 15px">
+          <div style="font-size: 16px">{{'locale.Issued
+            to'|translate}}:</div>
+          <div
+            style="font-size: 14px; max-width: 260px; font-weight: 600; display: flex; flex-direction: column; gap: 5px">
+            <div>{{item.user_name}} ({{item.buyer_contact}})</div>
+            <div>{{item.car_modal}}<span *ngIf="item.car_plate">, {{item.car_plate}}</span><span
+                *ngIf="item.car_color">, {{item.car_color}}</span><span *ngIf="item.car_year">,
+                {{item.car_year}}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <tr>
+          <th>{{'locale.No'|translate}}.</th>
+          <th>{{'locale.Description'|translate}}</th>
+          <th>{{'locale.Quantity'|translate}}</th>
+          <th>{{'locale.Unit'|translate}}<div>(RM)</div>
+          </th>
+          <th>SST <div>(RM)</div>
+          </th>
+          <th>{{'locale.Total'|translate}} <div>(RM)</div>
+          </th>
+        </tr>
+        <tr *ngFor="let data of item.products; let i = index">
+          <td>{{i + 1}}</td>
+          <td>{{data.name}}</td>
+          <td>{{data.qty}}</td>
+          <td>{{data.price}}</td>
+          <td>{{data.sst ? (data.price * 0.06).toFixed(2) : 0}}</td>
+          <td>{{data.price * data.qty}}</td>
+        </tr>
+      </table>
+
+      <div style="padding-top: 30px; display: flex; flex-direction: column; 
+        gap: 4px; font-size: 18px; font-weight: 700; color: #000;">
+        <div style="display: flex; align-items: center; gap: 5px">
+          <div style="width: 100px;">{{'locale.Sub-total'|translate}}</div>:
+          <div>{{ getsubtotal() - getsst() | currency : 'RM '}}</div>
+        </div>
+        <div *ngIf="getsst()" style="display: flex; align-items: center; gap: 5px">
+          <div style="width: 100px;">SST</div>:
+          <div>{{(getsst() || 0 | currency : 'RM ')}}</div>
+        </div>
+        <div *ngIf="vouchercounter(item)" style="display: flex; align-items: center; gap: 5px">
+          <div style="width: 100px;">{{'locale.Voucher
+            Discount'|translate}}</div>:
+          <div>{{ vouchercounter(item) | currency : 'RM ' }}</div>
+        </div>
+        <div *ngIf="item.offer" style="display: flex; align-items: center; gap: 5px">
+          <div style="width: 100px;">{{'locale.Discount'|translate}}</div>:
+          <div>{{item.offer | currency : 'RM '}}</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 5px">
+          <div style="width: 100px;">{{'locale.Total'|translate}}</div>:
+          <div>{{getsubtotal() - item.offer - vouchercounter(item) |
+            currency: 'RM '}}</div>
+        </div>
+      </div>
+
+      <div *ngIf="item.remark" style="margin-top: 50px; width: 100%; height: 80px; padding: 5px; 
+        font-size: 16px; color: #000; font-weight: 600; border: 1px solid #000;">
+        {{'locale.Remark' | translate}}: {{item.remark}}
+      </div>
+
+    </div>
+
+    <div (click)="download()"
+      style="background: #0251C8;display: flex;justify-content: center;align-items: center;color: white; border-radius: 10px;font-size: 14px;font-family: 'Gotham Medium'; width: 100%; padding: 10px; margin-top: auto;">
+      {{'locale.Download Invoice'|translate}}</div>
+
+  </div> -->
+
+  <ion-modal [isOpen]="viewinvoice">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{'locale.Invoice'|translate}}</ion-title>
+          <ion-buttons slot="end" (click)="download()">
+            <ion-button>
+              <ion-icon slot="icon-only" ios="download-outline" md="download-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-buttons slot="start" (click)="viewinvoice = false">
+            <ion-button>
+              <ion-icon slot="icon-only" ios="chevron-back" md="chevron-back"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div style="color: #000; width: 100%; height: 100%;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <!-- <div>{{'locale.Service provided by'|translate}}:</div> -->
+            <img *ngIf="vendor?.logo" [src]="vendor.logo" style="max-width: 80px; height: auto; object-fit: contain;">
+            <div style="margin-left: auto;">
+              <span style="font-weight: bold;">{{'locale.Invoice'|translate}} No: </span>
+              {{item.invoice_id}}
+            </div>
+          </div>
+
+          <div style="font-size: 14px; max-width: 30ch; margin-top: 10px;">
+          <div style="font-weight: bold;">{{vendor?.company_name ? vendor.company_name : item.vendor_name}}</div>
+          <div style="font-size: 14px;" *ngIf="vendor?.reg">Com Reg.No: {{vendor.reg}}</div>
+          <div style="font-size: 14px;" *ngIf="vendor?.sstno">SST NO: {{vendor.sstno}}</div>
+            <div style="margin-top: 6px;">{{item.vendor_address}}</div>
+            <div style="margin-top: 6px;">+{{item.vendor_phone}}</div>
+            <div *ngIf="vendor?.company_email">{{vendor.company_email}}</div>
+          </div>
+
+          <hr style="background: black; margin-block: 10px;">
+
+          <div
+            style="display: flex; align-items: center; justify-content: space-between; margin-top: 0px; margin-bottom: 6px;">
+            <div>Customer :</div>
+            <div>{{'locale.Date'|translate}}: </div>
+          </div>
+
+          <div style="display: flex; font-size: 14px;">
+            <div style="flex: 50%;">
+              <div>{{item.user_name}}</div>
+              <div>+{{item.buyer_contact}}</div>
+              <div style="margin-top: 6px;">{{item.car_plate}}</div>
+              <div>{{item.car_modal}}</div>
+            </div>
+            <div style="text-align: end; flex: 50%;">
+              {{item.date | date : 'dd MMM yyyy'}}
+            </div>
+          </div>
+
+          <table style="border-collapse: collapse; width: 100%; margin-top: 20px;">
+            <tr style="color: #FFF;">
+              <th
+                style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+                No</th>
+              <th style="border: 1px solid #FFF; padding: 5px; font-size: 12px; ">Product
+              </th>
+              <th
+                style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+                Qty</th>
+              <th
+                style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+                U/P <div>(RM)</div>
+              </th>
+              <th
+                style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+                SST 8%<div>(RM)</div>
+              </th>
+              <th
+                style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+                Total <div>(RM)</div>
+              </th>
+            </tr>
+            <tr *ngFor="let x of  item.products; let i = index; let l = last"
+              style=" background: white; font-weight: 700;">
+              <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+                {{i + 1}}</td>
+              <td style="padding: 5px; font-size: 12px; color: #000; border: 1px solid #FFF;">
+                {{x.name}}
+              </td>
+              <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+                {{x.qty}}</td>
+              <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+                {{x.price}}</td>
+              <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+                {{(x.sst ? (x.price * (this.item['sst'] / 100) ).toFixed(2) : 0 )}}</td>
+              <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+                {{ (( x.price * x.qty ) + (x.sst ? (x.price * (this.item['sst'] / 100) ) * x.qty : 0)).toFixed(2) }}
+              </td>
+            </tr>
+          </table>
+          
+          <hr style="background: black; margin-bottom: 10px;">
+
+          <div style="display: flex; justify-content: flex-end;">
+            <div
+              style="min-width: 180px; margin: 10px 0; gap: 5px; display: flex; flex-direction: column; font-size: 14px;">
+              <div
+                style="display: flex; align-items: center; justify-content: space-between;padding: 10px 15px;padding: 0px 15px;">
+                <div>Subtotal</div>
+                <div>{{ (getsubtotal() - getsst()).toFixed(2) }}</div>
+              </div>
+              <div
+                style="display: flex; align-items: center; justify-content: space-between;padding: 10px 15px;padding: 0px 15px;">
+                <div>SST</div>
+                <div>{{ getsst().toFixed(2) }}</div>
+              </div>
+              <div
+                style="display: flex; align-items: center; justify-content: space-between;padding: 10px 15px;padding: 0px 15px;">
+                <div>Voucher (-)</div>
+                <div> {{ vouchercounter(item).toFixed(2)}}</div>
+              </div>
+              <div
+                style="display: flex; align-items: center; justify-content: space-between;padding: 10px 15px;padding: 0px 15px;">
+                <div>Discount (-)</div>
+                <div> {{ (item.offer || 0).toFixed(2) }}</div>
+              </div>
+              <div
+                style="display: flex; align-items: center; justify-content: space-between;padding: 10px 15px;padding: 0px 15px;">
+                <div>Rounding</div>
+                <div>{{ (rounding((getsubtotal() - (item.offer || 0) - vouchercounter(item))) -
+                  (getsubtotal() - (item.offer || 0) - vouchercounter(item))).toFixed(2) }}</div>
+              </div>
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; font-weight: 600; background:#D9D9D9; padding: 10px 15px;">
+                <div>Total Payable</div>
+                <div style="margin-left: 10px;">
+                  {{ rounding((getsubtotal() - item.offer - vouchercounter(item))).toFixed(2) }}</div>
+              </div>
+            </div>
+          </div>
+
+
+          <div
+            style="width: 100%; height: 80px; padding: 5px; font-size: 14px; color: #000; font-weight: 600; border: 1px solid #000;">
+            {{item.remark}}</div>
+          <br>
+          <div *ngIf="vendor?.vendors_remark" style="font-size:.8rem;">
+            Notice : {{vendor.vendors_remark}}
+          </div>
+
+          <br>
+
+          <!--<div (click)="download()" style="background: #0251C8;display: flex;justify-content: center;
+          align-items: center;color: white; border-radius: 4px;font-size: 14px;
+          font-family: 'Gotham Medium'; width: 100%; padding: 12px; ">
+            {{'locale.Download Invoice'|translate}}</div>-->
+
+          <br>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- <div [ngClass]="viewinvoice ? 'zoomIn' : 'zoomOut'"
+    style="background-color: white;width: 100%; height: calc(100% + -80px); position: fixed; top: 54px; left: 0px; overflow: scroll; min-height: 100vh;">
+
+    
+  </div> -->
+
+</ion-content>

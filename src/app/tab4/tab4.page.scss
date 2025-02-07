@@ -1,0 +1,13 @@
+.bottom {
+    opacity: 1;
+    padding: 15px;
+    z-index: 100;
+    top: 0px;
+}
+
+.bottomx {
+    opacity: 0;
+    padding: 0px;
+    z-index: -100;
+    top: 100vh;
+}

@@ -1,0 +1,62 @@
+.zoomIn {
+    animation: zoomIn .2s both;
+    z-index: 1000;
+}
+
+table,
+td,
+th {
+    border: 1px solid #FFF;
+    text-align: center;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 40px;
+}
+
+th,
+td {
+    padding: 5px;
+    font-size: 14px;
+    color: #FFF;
+    text-align: center;
+    border-bottom: 1px solid #FFF;
+}
+
+tr th{
+    background: #4C4C4C;
+}
+
+@keyframes zoomIn {
+    0% {
+        z-index: -1;
+        opacity: 0;
+        transform: scale3d(0.3, 0.3, 0.3);
+    }
+    50% {
+        z-index: 1000;
+        opacity: 1;
+    }
+}
+
+.zoomOut {
+    animation: zoomOut .2s both;
+    z-index: -1;
+}
+
+@keyframes zoomOut {
+    0% {
+        z-index: 1000;
+        opacity: 1;
+    }
+    50% {
+        z-index: 100;
+        transform: scale3d(0.3, 0.3, 0.3);
+    }
+    100% {
+        z-index: -1;
+        opacity: 0;
+    }
+}

@@ -1,0 +1,21 @@
+<ion-content style='--background: #002152;'>
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 10px;">
+    <ion-icon (click)="back()" style="font-size: 25px; color: #FFF;" name="chevron-back-outline"></ion-icon>
+    <span style="color: #FFF;">{{info.date |
+      date : 'dd MMM yyyy'}}</span>
+  </div>
+
+  <div style="padding-inline: 14px;">
+    <ion-img src="{{photo}}"></ion-img>
+    <h4 style="color: #FFF; font-family: 'Gotham Medium'; letter-spacing: 1px; margin-block: 20px;">{{info.name}}</h4>
+    <p>{{info.description}}</p>
+    <div *ngFor="let x of info.content; let i = index">
+      <div *ngIf="x.type == 'text'" style="color: #FFF;font-size: 15px;font-weight: 450;  white-space: pre-line; text-align: justify;">
+        {{x.value}} </div>
+      <div *ngIf="x.type == 'http'" id="{{'link' + i}}"
+        style="color: #FFF;font-size: 15px;font-weight: 450;  white-space: pre-wrap; margin-bottom: 10px;">
+        {{checklink(x.value, i)}}</div>
+      <img *ngIf="x.type == 'image'" src="{{x.value}}">
+    </div>
+  </div>
+</ion-content>

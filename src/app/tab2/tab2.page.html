@@ -1,0 +1,225 @@
+<ion-content>
+
+  <div style="display: flex; align-items: center; padding: 20px; height: 70px; text-align: center; justify-content: space-between; 
+    position: sticky; top: 0px; background-color: #002152; overflow-x: scroll; overflow-y: hidden; z-index: 100; ">
+    <div style="width: 100%; display: flex; justify-content: center;">
+      <div (click)="tab = 0" [ngClass]="tab == 0? 'tab' : 'tabx'" style="min-width: max-content; transition: .1s;">
+        {{'locale.Quotation'|translate}}</div>
+    </div>
+    <div style="width: 100%; display: flex; justify-content: center;">
+      <div (click)="tab = 1" [ngClass]="tab == 1? 'tab' : 'tabx'" style="min-width: max-content; transition: .1s;">
+        {{'locale.Appointment'|translate}}</div>
+    </div>
+    <div style="width: 100%; display: flex; justify-content: center;">
+      <div (click)="tab = 2" [ngClass]="tab == 2? 'tab' : 'tabx'" style="min-width: max-content; transition: .1s;">
+        {{'locale.Invoice'|translate}}</div>
+    </div>
+  </div>
+
+  <div style="padding: 0px 20px 20px 20px; background-color: #002152; min-height: 100%;">
+
+    <div
+      style="background-color: #003687; text-align: center; padding: 5px 15px; display: flex; align-items: center; border-radius: 20px; ">
+      <ion-icon style=" color: #FFF; font-size: 16px;" name="search-outline"></ion-icon>
+
+      <ion-input [(ngModel)]="keyword" style="font-size: 12px; color: #FFF; --placeholder-color: #FFF; 
+     --placeholder-opacity: 1; font-family: 'Gotham Medium'; letter-spacing: 0.6px; width: max-content;"
+        class="ion-no-padding" placeholder="{{'locale.Search'|translate}}" clearInput="true"></ion-input>
+    </div>
+
+    <div style="width: 100%; display: flex; align-items: center; padding: 10px 0 20px;">
+      <div
+        style="width: 47.5%; padding: 10px 15px; background: #FFFFFF; border-radius: 50px; color: #0067FF; text-align: center; font-size: 14px;"
+        (click)="datestartfilter()">
+        <div>{{datestart |date: 'dd MMM
+          yyyy'}}</div>
+      </div>
+      <div style="width: 5%; border: 1px solid #0067FF; margin: 0 7px;">
+
+      </div>
+      <div
+        style="width: 47.5%; padding: 10px 15px; background: #FFFFFF; border-radius: 50px; color: #0067FF; text-align: center; font-size: 14px;"
+        (click)="dateendfilter()">
+        <div>{{dateend |date: 'dd MMM
+          yyyy'}}</div>
+      </div>
+    </div>
+
+    <div *ngIf="(tab==0 && !loadedQuotation) || (tab==1 && !loadedApt) || (tab==2 && !loadedInv)">
+      <div style="border-radius: 30px;">
+        <ion-skeleton-text *ngFor="let item of [1,2,3,4,5]" [animated]="true"
+          style="margin-bottom: 15px; height: 100px; width: 100%;"></ion-skeleton-text>
+      </div>
+    </div>
+
+    <div
+      *ngIf="(!quotation.length && loadedQuotation && tab==0) || (!appointment.length && loadedApt && tab==1) || (!invoice.length && loadedInv && tab==2)"
+      style="height: 50vh; display: grid; place-items: center; color: #8090A9">
+      <div>
+        <img style="height: 120px;object-fit: cover;border-radius: 7px 7px 0 0; font-size: 12px;"
+          src="assets/empty.png">
+        <div>{{'locale.No record found' | translate}}</div>
+      </div>
+    </div>
+
+    <div *ngIf="tab==0 && loadedQuotation">
+      <div *ngFor="let x of filterer(quotation) | paginate: { itemsPerPage: 10, currentPage: pageQuotation }"
+        (click)="quotationDetails(x)">
+        <div
+          style="border-bottom: 1px solid rgb(129, 180, 255); display: flex; margin-top: 15px; padding-bottom: 15px; gap: 10px;">
+
+          <img [src]="jsonparser(x?.vendor_photo) || '/assets/forbryan.png'"  onerror="this.src='/assets/forbryan.png'"
+            style=" object-fit: cover; height: 80px; width: 80px; border-radius: 15px;">
+
+          <div style="display: flex; flex-direction: column; justify-content: space-between; width: 100%;">
+            <div style="font-family: 'Gotham Medium'; color: white; font-size: 13px;" class="lineMaxOne">
+              {{x.vendor_name}}</div>
+
+            <div style="font-family: 'Gotham Medium'; margin-top: 5px; padding: 5px 10px; border-radius: 30px; background-color: rgb(0, 103, 255);
+               color: white; width: max-content; font-size: 12px;">
+              {{x.car_plate || ('locale.No Car Selected'|translate) }}
+            </div>
+
+            <div
+              style="font-size: 12px; color: rgb(129, 180, 255); display: flex; justify-content: space-between; align-items: end;">
+              <span>
+                {{x.date |date: 'dd MMM
+                yyyy | hh:mm a'}}
+              </span>
+              <div *ngIf="x.status == 'Pending'"
+                style="border-radius: 30px; background: rgb(0, 103, 255); color: white; font-family: 'Gotham Medium'; text-align: center; width: max-content; padding: 5px 10px; font-size: 12px; min-width: 80px;">
+                {{'locale.pending'|translate}}
+              </div>
+              <div *ngIf="x.status == 'Complete'"
+                style="border-radius: 30px; background: #5bd385; color: white; font-family: 'Gotham Medium'; text-align: center; width: max-content; padding: 5px 10px; font-size: 12px; min-width: 80px;">
+                RM {{x.price}}
+              </div>
+              <div *ngIf="x.status == 'Reject'"
+                style="border-radius: 30px; background: rgb(241 99 99); color: white; font-family: 'Gotham Medium'; text-align: center; width: max-content; padding: 5px 10px; font-size: 12px; min-width: 80px;">
+                {{'locale.Rejected'|translate}}
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+      <div class="pagination-style">
+        <pagination-controls (pageChange)="pageQuotation = $event" previousLabel="" [autoHide]="true"
+          nextLabel=""></pagination-controls>
+      </div>
+    </div>
+
+    <div *ngIf="tab==1">
+      <div *ngFor="let x of filterer(appointment) | paginate: { itemsPerPage: 10, currentPage: pageAppointment }"
+        (click)="appointmentDetails(x)">
+        <div
+        style="border-bottom: 1px solid rgb(129, 180, 255); display: flex; margin-top: 15px; padding-bottom: 15px; gap: 10px;">
+
+        <img [src]="jsonparser(x?.vendor_photo) || '/assets/forbryan.png'"  onerror="this.src='/assets/forbryan.png'"
+          style=" object-fit: cover; height: 80px; width: 80px; border-radius: 15px;">
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; width: 100%;">
+          <div style="font-family: 'Gotham Medium'; color: white; font-size: 13px;" class="lineMaxOne">
+            {{x.vendor_name}}</div>
+
+          <div style="font-family: 'Gotham Medium'; margin-top: 5px; padding: 5px 10px; border-radius: 30px; background-color: rgb(0, 103, 255);
+             color: white; width: max-content; font-size: 12px;">
+            {{x.car_plate || ('locale.No Car Selected'|translate) }}
+          </div>
+
+          <div
+            style="font-size: 12px; color: rgb(129, 180, 255); display: flex; justify-content: space-between; align-items: end;">
+            <span>
+              {{x.date |date: 'dd MMM
+              yyyy | hh:mm a'}}
+            </span>
+            <div *ngIf="x.status == 'Pending'"
+              style="border-radius: 30px; background: rgb(0, 103, 255); color: white; font-family: 'Gotham Medium'; text-align: center; width: max-content; padding: 5px 10px; font-size: 12px; min-width: 80px;">
+              {{'locale.pending'|translate}}
+            </div>
+            <div *ngIf="x.status == 'Complete'"
+              style="border-radius: 30px; background: #5bd385; color: white; font-family: 'Gotham Medium'; text-align: center; width: max-content; padding: 5px 10px; font-size: 12px; min-width: 80px;">
+              RM {{x.price}}
+            </div>
+            <div *ngIf="x.status == 'Reject'"
+              style="border-radius: 30px; background: rgb(241 99 99); color: white; font-family: 'Gotham Medium'; text-align: center; width: max-content; padding: 5px 10px; font-size: 12px; min-width: 80px;">
+              {{'locale.Rejected'|translate}}
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      </div>
+      <div class="pagination-style">
+        <pagination-controls (pageChange)="pageAppointment = $event" previousLabel="" [autoHide]="true"
+          nextLabel=""></pagination-controls>
+      </div>
+    </div>
+
+    <div *ngIf="tab==2">
+
+      <div *ngFor="let x of filterer(invoice) | paginate: { itemsPerPage: 10, currentPage: pageInvoice }"
+        (click)="invoiceDetails(x)">
+        <div
+          style="border-bottom: 1px solid rgb(129, 180, 255); display: flex; margin-top: 15px; padding-bottom: 15px; gap: 10px;">
+
+          <img [src]="x.vendor_photo ? jsonparser(x?.vendor_photo) : '/assets/forbryan.png'" onerror="this.src='/assets/forbryan.png'"
+            style=" object-fit: cover; height: 80px; width: 80px; border-radius: 15px;">
+
+          <div style="display: flex; flex-direction: column; justify-content: space-between; width: 100%;">
+            <div style="font-family: 'Gotham Medium'; color: white; font-size: 13px;" class="lineMaxOne">
+              {{x.vendor_name}}</div>
+
+            <div style="font-family: 'Gotham Medium'; margin-top: 5px; padding: 5px 10px; border-radius: 30px; background-color: rgb(0, 103, 255);
+            color: white; width: max-content; font-size: 12px;">
+              {{x.car_plate || ('locale.No Car Selected'|translate) }}
+            </div>
+
+            <div
+              style="font-size: 12px; color: rgb(129, 180, 255); display: flex; justify-content: space-between; align-items: end;">
+              <span>
+                {{x.date |date: 'dd MMM
+                yyyy | hh:mm a'}}
+              </span>
+              <div *ngIf="x.status != 'Cancel' && checkfullpaid(x)"
+                style="border-radius: 30px; background: rgb(0, 103, 255); color: white; font-family: 'Gotham Medium'; text-align: center; width: max-content; padding: 5px 10px; font-size: 12px; position: relative; min-width: 80px;">
+                RM {{x.price - x.total_recieve - x.voucher_discount}}
+                <div
+                  style="position: absolute; top: -20px; width: max-content; display: flex; align-items: center; right: 0;">
+                  <div
+                    [ngStyle]="{'background-color': x.deal_date ? ((x.deal_date - date) /  86400000 ) > 0 ? '#5bd385' : '#f16363' : '#5bd385'}"
+                    style='height:8px;width:8px;border-radius:100px;margin-right:8px;;'></div>
+                  <div style="font-size:12px;color:#FFF;font-family: 'Gotham Medium';">
+                    {{x.deal_date ? ((x.deal_date - date) / 86400000).toFixed(0) : '0'}} 
+                    {{'locale.Day(s)'|translate}}&nbsp;{{ ((x.deal_date ? ((x.deal_date - date) / 86400000) : 0)) >= 0 ? "Left" : ""}}
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="x.status != 'Cancel' && !checkfullpaid(x)"
+                style="border-radius: 30px; background: #5bd385; color: white; font-family: 'Gotham Medium'; text-align: center; width: max-content; padding: 5px 10px; font-size: 12px; min-width: 80px;">
+                RM {{x.price}}
+              </div>
+              <div *ngIf="x.status == 'Cancel'"
+                style="border-radius: 30px; background: #f16363; color: white; font-family: 'Gotham Medium'; text-align: center; width: max-content; padding: 5px 10px; font-size: 12px; min-width: 80px;">
+                RM {{x.price}}
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <div class="pagination-style">
+        <pagination-controls (pageChange)="pageInvoice = $event" previousLabel="" [autoHide]="true"
+          nextLabel=""></pagination-controls>
+      </div>
+    </div>
+
+
+
+  </div>
+
+</ion-content>

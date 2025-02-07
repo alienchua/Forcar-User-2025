@@ -1,0 +1,29 @@
+.now {
+    background-color: #0067FF;
+    color: #FFF;
+    font-weight: bold;
+}
+
+.nowx {
+    background-color: #FFF;
+    color: #5A9DFF;
+    font-weight: bold;
+}
+
+.show {
+    top: 100vh;
+}
+
+.showx {
+    top: 0;
+}
+
+.bottomer {
+    bottom: 0px;
+    z-index: 100;
+}
+
+.bottomerx {
+    bottom: -100vh;
+    z-index: -100;
+}

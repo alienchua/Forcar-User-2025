@@ -1,0 +1,48 @@
+<ion-content style='--background: #002152;'>
+
+  <div style="display: flex; align-items: center; padding: 15px;
+    padding-bottom: 10px; position: sticky; top: 0px; z-index: 1000; color: white;">
+    <ion-icon (click)="back()" style="font-size: 25px;" name="chevron-back-outline"></ion-icon>
+    <div style="margin-left: 10px; font-family: 'Gotham Medium'; font-size: 18px;">{{'locale.Edit Profile'|translate}}</div>
+  </div>
+
+  <div style="padding:13px;">
+    <div style="background-color: #FFF; border-radius: 30px; padding: 10px; margin-top: 30px;">
+
+      <div style="display: flex; flex-direction: column; padding-inline: 15px; padding-bottom: 15px;">
+
+        <div style="width: 100%; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; margin: 20px 0px;"> <img style="height: 25vw; max-width: 200px;
+          max-height: 200px; width: 25vw; border-radius: 100px; object-fit: cover;" src="{{user.photo
+          || 'https://t3.ftcdn.net/jpg/03/46/83/96/360_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg' }}">
+          <div style='width:100%;position: relative; display: flex; align-items: center; justify-content: center;'>
+            <label for="{{'filessquare_edit'}}" class="btn">
+              <div style="font-size: 12px; margin-top: 10px;
+                color: #0067FF; font-weight: 800;">{{'locale.Change profile photo'|translate}}</div>
+            </label> <input style="display: none" id="{{'filessquare_edit'}}" class="inputclass" accept="image/*"
+              type="file" (change)="fileChange($event,500)">
+          </div>
+        </div>
+
+        <ion-input
+          style="font-size: 14px; --padding-start: 20px; --background: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px !important; --placeholder-color: #0067FF;"
+          [(ngModel)]="user.name" placeholder="{{'locale.Enter your name'|translate}}"> </ion-input>
+
+        <ion-input
+          style="font-size: 14px; --padding-start: 20px; --background: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px !important; --placeholder-color: #0067FF;"
+          [(ngModel)]="user.phone" placeholder="{{'locale.Enter your phone'|translate}}"> </ion-input>
+
+        <ion-input
+          style="font-size: 14px; --padding-start: 20px; --background: #C8DEFF; color: #0067FF; border-radius: 30px; margin-top: 20px; padding-block:10px !important; --placeholder-color: #0067FF;"
+          [(ngModel)]="user.email2" placeholder="{{'locale.Enter your email'|translate}}"> </ion-input>
+
+        <ion-button (click)="complete()"
+          style="margin-top: 30px; width: 100%; --border-radius: 30px; --background: #0251C8; --color: white; font-family: 'Gotham Medium'; height: 50px;">
+          {{'locale.Update'|translate}}
+        </ion-button>
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

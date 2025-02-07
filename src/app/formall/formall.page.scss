@@ -1,0 +1,65 @@
+.active {
+    border: 1px solid white;
+    background-color: white;
+    color: #0251c8;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    border-bottom: 0;
+    padding: 12px 0px;
+    text-align: center;
+    position: relative;
+    border-radius: 15px 15px 0 0;
+    box-shadow: 0px 0px 15px rgba(2, 81, 200, 0.2);
+}
+.active:after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: 5px solid white;
+    position: absolute;
+    bottom: -4px;
+    border-top: 0;
+    border-left: 0;
+    border-radius: 0 0 15px 0;
+    left: -11px;
+}
+.active:before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: 5px solid white;
+    position: absolute;
+    bottom: -4px;
+    border-top: 0;
+    border-right: 0;
+    border-radius: 0 0 0 15px;
+    right: -11px;
+}
+
+.activex {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    font-weight: bold;
+    padding: 12px 0px;
+    text-align: center;
+}
+
+.selectedx {
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+}
+
+.selected {
+    background: #CAFFE7;
+    color: #00693a;
+}
+
+ion-grid{
+    padding-inline-start: unset !important;
+    padding-inline-end: unset !important;
+}
+
+ion-searcbar{
+    padding-bottom: 0 !important
+}

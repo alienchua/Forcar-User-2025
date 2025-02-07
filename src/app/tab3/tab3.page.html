@@ -1,0 +1,321 @@
+<ion-content style='--background: #002152;'>
+
+  <div style="padding: 30px 15px;">
+
+
+    <div style="background-color: #03102440; padding: 30px 10px; border-radius: 10px; margin-bottom: 30px;">
+
+      <!-- Profile -->
+      <div style="display: grid;padding-bottom: 10px; place-items: center;">
+
+        <div style="width: fit-content; height: fit-content; position: relative;">
+          <img src="{{user.photo || 'assets/icon/icon.png'}}"
+            style="min-height: 85px;max-height: 85px; object-fit: cover; min-width: 85px;max-width: 85px;border-radius: 50px; background-color: #0a2855;">
+
+          <ion-icon name="pencil-sharp" (click)="edit()"
+            style="position: absolute; right: 0; bottom: 0; background-color: #0067FF; color: white; border:2px solid white; padding: 5px; border-radius: 100%; font-size: 12px;"></ion-icon>
+        </div>
+
+      </div>
+
+      <!-- Name -->
+      <div style="display: flex; align-items: center; justify-content: center;">
+        <div style="font-family: 'Gotham Medium';font-size:18px; color: #FFF;">{{user.name}}</div>
+      </div>
+
+    </div>
+
+    <!-- <details>
+      <summary
+        style="font-size: 14px; color: #FFF;  display: flex; align-items: center; margin-top: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+        <ion-icon name="earth" style="font-size: 25px; margin-right: 7px;"></ion-icon> {{'locale.Language'|translate}}
+        <ion-icon name="chevron-forward" style="font-size: 20px; margin-left: auto;" class="willRotate"></ion-icon>
+      </summary>
+      <div (click)="action('en')"
+        style="color: #FFF; display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF;">
+        <div style="display: flex; align-items: center;">
+          <div style="font-size: 14px;  margin-left: 25px;">English</div>
+        </div>
+        <ion-icon name="radio-button-on" style="font-size: 20px; margin-right: 10px;" *ngIf="lang == 'en'"></ion-icon>
+        <ion-icon name="radio-button-off" style="font-size: 20px; margin-right: 10px;" *ngIf="lang != 'en'"></ion-icon>
+      </div>
+      <div (click)="action('zh')"
+        style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF;">
+        <div style="display: flex; align-items: center;">
+          <div style="font-size: 14px;  margin-left: 25px;">中文</div>
+        </div>
+        <ion-icon name="radio-button-on" style="font-size: 20px; margin-right: 10px;" *ngIf="lang == 'zh'"></ion-icon>
+        <ion-icon name="radio-button-off" style="font-size: 20px; margin-right: 10px;" *ngIf="lang != 'zh'"></ion-icon>
+      </div>
+      <div (click)="action('ms')"
+        style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+        <div style="display: flex; align-items: center;">
+          <div style="font-size: 14px;  margin-left: 25px;">Bahasa</div>
+        </div>
+        <ion-icon name="radio-button-on" style="font-size: 20px; margin-right: 10px;" *ngIf="lang == 'ms'"></ion-icon>
+        <ion-icon name="radio-button-off" style="font-size: 20px; margin-right: 10px;" *ngIf="lang != 'ms'"></ion-icon>
+      </div>
+    </details> -->
+
+    <!-- Pre Approval -->
+
+    <div (click)="preapproval()"
+      style="display: flex;justify-content: space-between;align-items: center; margin-top: 15px; color: #FFF; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+      <div style="display: flex;align-items: center;">
+        <ion-icon name="receipt" style="font-size: 25px;"></ion-icon>
+        <div style="font-size: 14px;  margin-left: 7px;">{{'locale.Financing'|translate}}
+        </div>
+      </div>
+      <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+    </div>
+
+    <!-- promocode -->
+
+    <div (click)="promo()"
+    style="display: flex;justify-content: space-between;align-items: center; margin-top: 15px; color: #FFF; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+    <div style="display: flex;align-items: center;">
+      <ion-icon name="ticket" style="font-size: 25px;"></ion-icon>
+      <div style="font-size: 14px;  margin-left: 7px;">{{'locale.Promo Code'|translate}}</div>
+    </div>
+    <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+  </div>
+  
+
+    <!-- Language -->
+
+    <div class="accordion-panel">
+      <div (click)="trigger1 = !trigger1" style="width: 100%; display: flex;align-items: center;">
+        <div style="display: flex;align-items: center;">
+          <ion-icon name="earth" style="font-size: 25px;"></ion-icon>
+          <div style="font-size: 14px;  margin-left: 7px;">{{'locale.Language'|translate}}</div>
+        </div>
+        <ion-icon name="chevron-forward" style="font-size: 20px; margin-left: auto; transition: transform .3s;"
+          [ngStyle]="{'transform': trigger1 ? 'rotate(90deg)' : 'rotate(0deg)'}"></ion-icon>
+      </div>
+      <div class="accordion-content" [ngStyle]="{'grid-template-rows': trigger1 ? '1fr' : '0fr' }">
+        <div>
+          <div (click)="action('en')"
+            style="color: #FFF; display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF;">
+            <div style="display: flex; align-items: center;">
+              <div style="font-size: 14px;  margin-left: 25px;">English</div>
+            </div>
+            <ion-icon name="radio-button-on" style="font-size: 20px; margin-right: 10px;"
+              *ngIf="lang == 'en'"></ion-icon>
+            <ion-icon name="radio-button-off" style="font-size: 20px; margin-right: 10px;"
+              *ngIf="lang != 'en'"></ion-icon>
+          </div>
+          <div (click)="action('zh')"
+            style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF;">
+            <div style="display: flex; align-items: center;">
+              <div style="font-size: 14px;  margin-left: 25px;">中文</div>
+            </div>
+            <ion-icon name="radio-button-on" style="font-size: 20px; margin-right: 10px;"
+              *ngIf="lang == 'zh'"></ion-icon>
+            <ion-icon name="radio-button-off" style="font-size: 20px; margin-right: 10px;"
+              *ngIf="lang != 'zh'"></ion-icon>
+          </div>
+          <div (click)="action('ms')"
+            style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF; padding-bottom:15px;">
+            <div style="display: flex; align-items: center;">
+              <div style="font-size: 14px;  margin-left: 25px;">Bahasa</div>
+            </div>
+            <ion-icon name="radio-button-on" style="font-size: 20px; margin-right: 10px;"
+              *ngIf="lang == 'ms'"></ion-icon>
+            <ion-icon name="radio-button-off" style="font-size: 20px; margin-right: 10px;"
+              *ngIf="lang != 'ms'"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password -->
+
+    <div (click)="chgpassword()"
+      style="display: flex;justify-content: space-between;align-items: center; margin-top: 15px; color: #FFF; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+      <div style="display: flex;align-items: center;">
+        <ion-icon name="lock-closed" style="font-size: 25px;"></ion-icon>
+        <div style="font-size: 14px;  margin-left: 7px;">{{'locale.Change Password'|translate}}</div>
+      </div>
+      <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+    </div>
+
+    <!-- About Us -->
+
+    <!-- <details>
+      <summary
+        style="font-size: 14px; color: #FFF;  display: flex; align-items: center; margin-top: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+        <ion-icon name="reader" style="font-size: 25px; margin-right: 7px;"></ion-icon> {{'locale.About Us'|translate}}
+        <ion-icon name="chevron-forward" style="font-size: 20px; margin-left: auto;" class="willRotate"></ion-icon>
+      </summary>
+      <div (click)="action('ms')"
+        style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+        <div style="display: flex; align-items: center;">
+          <div style="font-size: 14px;  margin-left: 25px;">FORCAR Website</div>
+        </div>
+        <ion-icon name="link" style="font-size: 20px; margin-right: 10px;"></ion-icon>
+      </div>
+    </details> -->
+
+    <!-- <div class="accordion-panel">
+      <div (click)="trigger2 = !trigger2" style="width: 100%; display: flex;align-items: center;">
+        <div style="display: flex;align-items: center;">
+          <ion-icon name="reader" style="font-size: 25px;"></ion-icon>
+          <div style="font-size: 14px;  margin-left: 7px;">{{'locale.About Us'|translate}}</div>
+        </div>
+        <ion-icon name="chevron-forward" style="font-size: 20px; margin-left: auto; transition: transform .3s;"
+          [ngStyle]="{'transform': trigger2 ? 'rotate(90deg)' : 'rotate(0deg)'}"></ion-icon>
+      </div>
+      <div class="accordion-content" [ngStyle]="{'grid-template-rows': trigger2 ? '1fr' : '0fr' }">
+        <div>
+          <div (click)="action('ms')"
+            style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF; padding-bottom:15px;">
+            <div style="display: flex; align-items: center;">
+              <div style="font-size: 14px;  margin-left: 25px;">FORCAR Website</div>
+            </div>
+            <ion-icon name="link" style="font-size: 20px; margin-right: 10px;"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Help Center -->
+
+    <div (click)="contactus()"
+      style="display: flex;justify-content: space-between;align-items: center; margin-top: 15px; color: #FFF; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+      <div style="display: flex;align-items: center;">
+        <ion-icon name="help-circle" style="font-size: 25px;"></ion-icon>
+        <div style="font-size: 14px;  margin-left: 7px;">{{'locale.Help
+          Center'|translate}} (FAQ)</div>
+      </div>
+      <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+    </div>
+
+    <!-- Contact Us -->
+
+    <div (click)="ticket()"
+      style="display: flex;justify-content: space-between;align-items: center; margin-top: 15px; color: #FFF; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+      <div style="display: flex;align-items: center;">
+        <ion-icon name="chatbubble-ellipses" style="font-size: 25px;"></ion-icon>
+        <div style="font-size: 14px;  margin-left: 7px;">{{'locale.Contact
+          Us'|translate}}</div>
+      </div>
+      <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+    </div>
+
+    <!-- Term and condition -->
+    <!-- <details>
+      <summary
+        style="font-size: 14px; color: #FFF;  display: flex; align-items: center; margin-top: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+        <ion-icon name="alert-circle" style="font-size: 25px; margin-right: 7px;"></ion-icon> {{'locale.Terms of
+        Use'|translate}}
+        <ion-icon name="chevron-forward" style="font-size: 20px; margin-left: auto;" class="willRotate"></ion-icon>
+      </summary>
+      <div (click)="terms()"
+        style="color: #FFF; display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF;">
+        <div style="display: flex; align-items: center;">
+          <div style="font-size: 14px;  margin-left: 25px;">{{'locale.Terms of
+            Use'|translate}}</div>
+        </div>
+        <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+      </div>
+      <div (click)="termspp()"
+        style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF;">
+        <div style="display: flex; align-items: center;">
+          <div style="font-size: 14px;  margin-left: 25px;">{{'locale.Privacy
+            Policy'|translate}}</div>
+        </div>
+        <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+      </div>
+      <div (click)="termsrefund()"
+        style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+        <div style="display: flex; align-items: center;">
+          <div style="font-size: 14px;  margin-left: 25px;">{{'locale.Refund
+            Policy'|translate}}</div>
+        </div>
+        <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+      </div>
+    </details> -->
+
+    <div class="accordion-panel">
+      <div (click)="trigger3 = !trigger3" style="width: 100%; display: flex;align-items: center;">
+        <div style="display: flex;align-items: center;">
+          <ion-icon name="alert-circle" style="font-size: 25px;"></ion-icon>
+          <div style="font-size: 14px;  margin-left: 7px;">{{'locale.Terms & Policies'|translate}}
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" style="font-size: 20px; margin-left: auto; transition: transform .3s;"
+          [ngStyle]="{'transform': trigger3 ? 'rotate(90deg)' : 'rotate(0deg)'}"></ion-icon>
+      </div>
+      <div class="accordion-content" [ngStyle]="{'grid-template-rows': trigger3 ? '1fr' : '0fr' }">
+        <div>
+          <div (click)="terms()"
+            style="color: #FFF; display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF;">
+            <div style="display: flex; align-items: center;">
+              <div style="font-size: 14px;  margin-left: 25px;">{{'locale.Terms of
+                Use'|translate}}</div>
+            </div>
+            <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+          </div>
+          <div (click)="termspp()"
+            style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF;">
+            <div style="display: flex; align-items: center;">
+              <div style="font-size: 14px;  margin-left: 25px;">{{'locale.Privacy
+                Policy'|translate}}</div>
+            </div>
+            <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+          </div>
+          <div (click)="termsrefund()"
+            style="display: flex;justify-content: space-between;align-items: center; margin-top: 20px; color: #FFF; padding-bottom:15px;">
+            <div style="display: flex; align-items: center;">
+              <div style="font-size: 14px;  margin-left: 25px;">{{'locale.Refund
+                Policy'|translate}}</div>
+            </div>
+            <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div (click)="deleteaccount()"
+    style="display: flex;justify-content: space-between;align-items: center; margin-top: 15px; color: #FFF; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom:15px;">
+      <div style="display: flex;align-items: center;">
+        <ion-icon name="trash-outline" style="font-size: 25px;"></ion-icon>
+        <div style="font-size: 14px;  margin-left: 7px;">{{'locale.Delete Account'|translate}}</div>
+      </div>
+      <ion-icon name="chevron-forward" style="font-size: 20px;"></ion-icon>
+    </div>
+
+
+    <div style="margin-top: 15px; color: #FFF;">
+      <div style="font-size: 14px; letter-spacing: 1px; margin-left: 7px;">{{'locale.Follow us and keep
+        updated!'|translate}}</div>
+      <div style="display: flex; gap: 20px; margin-top: 15px; font-size: 22px; padding-left: 10px;">
+        <a href="https://www.facebook.com/forcarapp/" style="color:white;"><ion-icon
+            name="logo-facebook"></ion-icon></a>
+        <a href="https://www.instagram.com/forcar.com.my/" style="color:white;"><ion-icon
+            name="logo-instagram"></ion-icon></a>
+        <a href="https://www.linkedin.com/company/everythingforyourcar/" style="color:white;"><ion-icon
+            name="logo-linkedin"></ion-icon></a>
+      </div>
+    </div>
+    
+
+    <!-- Logout -->
+    <div (click)="logout()"
+      style="display: flex;justify-content: space-between;align-items: center; margin-top: 10px; color: #c91818;">
+      <div style="display: flex;align-items: center;">
+        <ion-icon name="exit-outline" style="font-size: 25px; margin-left: 3px;"></ion-icon>
+        <div style="font-size: 14px; font-weight: 800; margin-left: 7px;">{{'locale.Log Out'|translate}}</div>
+      </div>
+    </div>
+
+    <div id="tab3FloatTop"
+      style="background-color: rgba(1, 173, 200, 0.3); width: 140vw; height: 140vw; position: absolute; top: -40vh; right: -50vw; border-radius: 100%; filter: blur(80px); z-index: -1; transition: right 1s, transform .5s;">
+    </div>
+    <div id="tab3FloatBottom"
+      style="background-color: rgba(1, 173, 200, 0.3); width: 80vw; height: 80vw; position: absolute; bottom: 0vh; left: -30vw; border-radius: 100%; filter: blur(100px); z-index: -1; transition: left 1s, transform .5s;">
+    </div>
+
+  </div>
+
+</ion-content>

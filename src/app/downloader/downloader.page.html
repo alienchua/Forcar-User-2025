@@ -1,0 +1,195 @@
+<ion-content style='--background: white;'>
+  <div style="background-color: white; width: 100%; height: 100%; ">
+
+    <div *ngIf="this.type != 'receipt'"
+      style="background-color: white;width: 100%; min-height: 100%; overflow-x: scroll; ">
+
+      <div style="padding: 20px; color: #000; width: 100%;">
+
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <img *ngIf="vendor?.logo" [src]="vendor.logo" style="max-width: 80px; height: auto; object-fit: contain;">
+          <div style="margin-left: auto;" *ngIf="type === 'inv'">
+            <span style="font-weight: bold;">{{'locale.Invoice'|translate}} No: </span>
+            {{order.invoice_id}}
+          </div>
+          <div style="margin-left: auto;" *ngIf="type === 'quo'">
+            <span style="font-weight: bold;">{{'locale.Quotation'|translate}} No: </span>
+            {{order.quo_id}}
+          </div>
+        </div>
+
+        <div style="font-size: 14px; max-width: 70%; margin-top: 10px;">
+          <div style="font-weight: bold;">{{vendor?.company_name ? vendor.company_name : order.vendor_name}}</div>
+          <div style="font-size: 14px;" *ngIf="vendor?.reg">Com Reg.No: {{vendor.reg}}</div>
+          <div style="font-size: 14px;" *ngIf="vendor?.sstno">SST NO: {{vendor.sstno}}</div>
+          <div style="margin-top: 6px;">{{order.vendor_address}}</div>
+          <div style="margin-top: 6px;">+{{order.vendor_phone}}</div>
+          <div *ngIf="vendor?.company_email">{{vendor.company_email}}</div>
+ 
+        </div>
+
+        <hr style="background: black; margin-block: 10px;">
+
+        <div
+          style="display: flex; align-items: center; justify-content: space-between; margin-top: 0px; margin-bottom: 6px;">
+          <div>Customer :</div>
+          <div>{{'locale.Date'|translate}}: </div>
+        </div>
+
+        
+        <div style="display: flex; font-size: 14px;">
+          <div style="flex: 50%;">
+            <div>{{ order.invoice_name ||  order.buyer_name}}</div>
+            <div>+{{ order.invoice_contact || order.buyer_contact}}</div>
+            <div style="margin-top: 6px;">{{order.car_plate}}</div>
+            <div>{{order.car_modal}}</div>
+            <div *ngIf="order?.invoice_chasis">{{order.invoice_chasis}}</div>
+          </div>
+          <div style="text-align: end; flex: 50%;">
+            {{order.date | date : 'dd MMM yyyy'}}
+          </div>
+        </div>
+
+        <table style="border-collapse: collapse; width: 100%; margin-top: 20px;">
+          <tr style="color: #FFF;">
+            <th
+              style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+              No</th>
+            <th style="border: 1px solid #FFF; padding: 5px; font-size: 12px; ">Product
+            </th>
+            <th
+              style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+              Qty</th>
+            <th
+              style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+              U/P <div>(RM)</div>
+            </th>
+            <th
+              style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+              SST 8%<div>(RM)</div>
+            </th>
+            <th
+              style="border: 1px solid #FFF; text-align: center; padding: 5px; font-size: 12px; text-align: center; ">
+              Total <div>(RM)</div>
+            </th>
+          </tr>
+          <tr *ngFor="let x of  order.products; let i = index; let l = last;"
+            style=" background: white; font-weight: 700;" >
+            <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+              {{i + 1}}</td>
+            <td style="padding: 5px; font-size: 12px; color: #000; border: 1px solid #FFF;">
+              {{x.name}}
+            </td>
+            <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+              {{x.qty}}</td>
+            <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+              {{x.price}}</td>
+            <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+              {{(x.sst ? (x.price * (this.order['sst'] / 100) ).toFixed(2) : 0 )}}</td>
+            <td style="padding: 5px; font-size: 12px; color: #000; text-align: center; border: 1px solid #FFF;">
+              {{ (( x.price * x.qty ) + (x.sst ? (x.price * (this.order['sst'] / 100) ) * x.qty : 0)).toFixed(2) }}
+            </td>
+          </tr>
+        </table>
+        
+        <hr style="background: black; margin-bottom: 10px;">
+
+        <div style="display: flex; justify-content: flex-end;">
+          <div
+            style="min-width: 180px; margin: 10px 0; gap: 5px; display: flex; flex-direction: column; font-size: 14px;">
+            <div
+              style="display: flex; align-items: center; justify-content: space-between;padding: 0px 15px;">
+              <div>Subtotal</div>
+              <div>{{ (getsubtotal() - getsst()).toFixed(2) }}</div>
+            </div>
+            <div
+              style="display: flex; align-items: center; justify-content: space-between;padding: 0px 15px;">
+              <div>SST</div>
+              <div>{{ getsst().toFixed(2) }}</div>
+            </div>
+            <div
+              style="display: flex; align-items: center; justify-content: space-between;padding: 0px 15px;">
+              <div>Voucher (-)</div>
+              <div> {{ vouchercounter(order).toFixed(2)}}</div>
+            </div>
+            <div
+              style="display: flex; align-items: center; justify-content: space-between;padding: 0px 15px;">
+              <div>Discount (-)</div>
+              <div> {{ (order.offer || 0).toFixed(2) }}</div>
+            </div>
+            <div
+              style="display: flex; align-items: center; justify-content: space-between;padding: 0px 15px;">
+              <div>Rounding</div>
+              <div>{{ (rounding((getsubtotal() - (order.offer || 0) - vouchercounter(order))) -
+                (getsubtotal() - (order.offer || 0) - vouchercounter(order))).toFixed(2) }}</div>
+            </div>
+            <div
+              style="display: flex; align-items: center; justify-content: space-between; font-weight: 600; background:#D9D9D9; padding: 10px 15px;">
+              <div>Total Payable</div>
+              <div style="margin-left: 10px;">{{ rounding((getsubtotal() - order.offer - vouchercounter(order))).toFixed(2) }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="width: 100%; height: 80px; padding: 5px; font-size: 14px; color: #000; font-weight: 600; border: 1px solid #000;">
+          {{order.remark}}</div>
+
+        <br>
+
+        <div *ngIf="vendor?.vendors_remark" style="font-size:.8rem; white-space: pre-line;">
+          {{vendor.vendors_remark}}
+        </div>
+
+      </div>
+
+    </div>
+
+    <div *ngIf="this.type == 'receipt'" style="background-color: white;width: 100%; 
+      min-height: 100%; position: fixed; left: 0px; z-index: 1000;
+      overflow-x: scroll; transition: .2s; padding: 20px;">
+
+      <div style="border: 1px solid #333; padding: 15px; color: black;">
+
+        <div style="display: flex; justify-content: space-between;">
+          <div>
+            <div>{{order.user_name}}</div>
+            <div>+{{order.user_contact}}</div>
+          </div>
+          <div style="font-weight: bold;"> No. {{order.receipt_number || 'None'}}</div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <span style="font-weight: bold; width: 150px;">Amount:</span> {{this.amounter(order.amount_actual) | currency:
+          'RM'}}
+          ({{numberToWords(order.amount_actual)}} Only)
+        </div>
+        <div style="margin-top: 20px;">
+          <span style="font-weight: bold; width: 150px;">Payment Method:</span>
+          {{this.capitalizeFirstLetter(order.type)}}
+        </div>
+        <div style="margin-top: 20px;">
+          <span style="font-weight: bold; width: 150px;">Invoice No:</span> {{order.invoice_id}}
+        </div>
+        <div style="margin-top: 20px;">
+          <span style="font-weight: bold; width: 150px;">Payment Remark:</span> {{order.payment_remark}}
+        </div>
+        <div style="margin-top: 20px;">
+          <span style="font-weight: bold; width: 150px;">Issue By:</span> {{order.vendor_name}}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-footer style='background: white;'>
+  <div (click)="type == 'receipt' ? receiptpdf() : pdf(order)"
+    style="color: white;padding: 10px;display: flex;justify-content: center;">
+    <div
+      style="background: #0251C8;display: flex;justify-content: center;align-items: center; padding: 10px; border-radius: 10px;font-size: 14px;font-family: 'Gotham Medium'; width: 100%;">
+      {{'locale.Download PDF'|translate}} </div>
+  </div>
+</ion-footer>

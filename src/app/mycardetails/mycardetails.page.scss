@@ -1,0 +1,126 @@
+.full {
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+}
+
+.fullx {
+    width: 0%;
+    height: 0%;
+    bottom: 0px;
+    right: 0px;
+    opacity: 0;
+}
+
+.bottom {
+    bottom: 0px;
+    z-index: 100;
+}
+
+.bottomx {
+    bottom: -100vh;
+    z-index: -100;
+}
+
+.bottom2 {
+    width: 100%;
+    height: 100%;
+    bottom: 0px;
+    left: 0vw;
+    z-index: 100;
+}
+
+.bottomx2 {
+    width: 0%;
+    height: 0%;
+    bottom: 50vh;
+    left: 50vw;
+    z-index: -100;
+}
+
+.bottom3 {
+    opacity: 1;
+    padding: 15px;
+    z-index: 100;
+}
+
+.bottomx3 {
+    opacity: 0;
+    padding: 0px;
+    z-index: -100;
+}
+
+.parent {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    gap: 5px;
+
+    div {
+        background-color: #003A91;
+        border-radius: 30px;
+    }
+}
+
+.c-stepper {
+    padding: 0px;
+    margin-bottom: 0;
+
+    .c-stepper__item {
+        position: relative;
+        display: flex;
+        gap: 10px;
+        margin-left: 15px;
+
+        &:before {
+            content: "";
+            height: 15px;
+            flex: 0 0 15px;
+            border-radius: 50%;
+            background-color: var(--checkedcolor);
+            z-index: 2;
+            margin-top: 15px;
+        }
+
+        &:not(:last-child) {
+            padding-bottom: 20px;
+            &:after {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 15px;
+                bottom: -15px;
+                z-index: 1;
+                transform: translateX(calc((15px / 2) - 1px));
+                width: 2px;
+                background-color: var(--checkedcolorline);
+            }
+        }
+    }
+
+    .c-stepper__title {
+        font-weight: bold;
+        font-size: 14px;
+        margin-top: 0px;
+        color: #81B4FF;
+    }
+
+    .c-stepper__desc {
+        color: #002152;
+        font-size: 12px;
+        line-height: 1.4;
+        font-weight: 700;
+        margin-top: 0;
+    }
+
+    .c-stepper__content {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+        border-radius: 6px;
+        padding: 0 10px;
+    }
+}

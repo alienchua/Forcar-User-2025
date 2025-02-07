@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Forcar</string>
+    <string name="title_activity_main">Forcar</string>
+    <string name="package_name">com.forcar.user</string>
+    <string name="custom_url_scheme">com.forcar.user</string>
+</resources>

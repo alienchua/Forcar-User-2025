@@ -1,0 +1,19 @@
+<ion-content style='--background: #002152;'>
+  <div style="padding: 10px;">
+    <div style="display: flex; align-items: center; justify-content: space-between;padding: 15px;">
+      <ion-icon (click)="back()" style="font-size: 25px; color: #FFF;" name="chevron-back-outline"></ion-icon>
+      <div style="font-size: 18px; font-family: 'Gotham Medium'; color: #FFF;">FORCAR {{'locale.Channel'|translate}}</div>
+      <ion-icon name=""></ion-icon>
+    </div>
+    <div *ngFor="let x of filterer(channel) | paginate: { itemsPerPage: 4, currentPage: page }; let i = index;"
+      (click)="todetails(x)" style="margin-bottom: 20px; border-radius: 12px; overflow: hidden;">
+      <img style="object-fit: cover; height: 170px; width: 100%;" src="{{x.thumbnail}}" alt="">
+      <div style="font-size: 13px;font-family: 'Gotham Medium'; color: #0067FF; padding: 5px 5px 10px 10px; background: white;">
+        {{x.name}}</div>
+    </div>
+    <div class="pagination-style">
+      <pagination-controls (pageChange)="page = $event" previousLabel="" [autoHide]="true"
+        nextLabel=""></pagination-controls>
+    </div>
+  </div>
+</ion-content>

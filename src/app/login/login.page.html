@@ -1,0 +1,261 @@
+<ion-content style='--background: #031024;'>
+
+  <div
+    style="display: flex; place-items: center; width: 100vw; height: 100vh; position: relative; z-index: 1; overflow: hidden;">
+    <div style="background-color: rgba(255, 255, 255, 0); border-radius: 20px; width: 100%;">
+
+      <img src="../../assets/icon/homelogo.png" alt="Home Logo"
+        style="width: 25vw; display: block; margin: auto; margin-bottom: 50px;">
+
+      <div
+        style="display: flex; width: 300vw; overflow-x: scroll; transform: translateX(-100vw); transition: transform .3s;"
+        id="loginSlideForm">
+
+        <!-- Forgot password -->
+
+        <div style="width: 100vw; padding: 20px; transition: opacity 1s;" [ngStyle]="{'opacity': toshow == 2 ? 1 : 0}">
+
+          <div *ngIf="step == 0">
+            <div style="margin-block: 20px; opacity: .5; color: white;">
+              {{'locale.Forget Password'|translate}}
+              <div style="font-size: 12px; margin-top: 10px;">
+                {{"locale.Type in your registered mobile no. with FORCAR. We'll send you an SMS to change your password."|translate}}
+              </div>
+            </div>
+
+            <ion-input [(ngModel)]="user.contact"
+              style="--padding-start: 10px; font-size: 14px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.5);--padding-top:17px; --padding-bottom:17px; color: white;"
+              placeholder="{{'locale.Mobile No.'|translate}}"> </ion-input>
+
+            <div style="display: flex; gap: 10px;margin-top: 30px;">
+              <div (click)="back()"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Back'|translate}} </div>
+              <div (click)="nexter()"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Next'|translate}} </div>
+            </div>
+          </div>
+
+          <div *ngIf="step == 1">
+            <div style="margin-block: 20px; opacity: .5; color: white;">
+              {{'locale.Verify with OTP Code'|translate}}
+              <div style="font-size: 12px; margin-top: 10px;">
+                {{'locale.Enter the 6 digit code we sent via SMS to your mobile number'|translate}} <span
+                  style="font-family: 'Gotham Medium';">+{{condis(user.contact)}}</span> {{'locale.within 2 minutes'|translate}}
+              </div>
+            </div>
+
+            <div class="mb-6 text-center"
+              style="margin: 30px 0px; font-size: 20px; display: flex; align-items: center; justify-content: center; ">
+              <div id="otp" class="flex justify-center"> <input (keyup)='OTPer("second", "first")' [(ngModel)]="key[0]"
+                  class="m-2 text-center form-control form-control-solid rounded focus:border-blue-400 focus:shadow-outline"
+                  type="text" id="first" maxlength="1" /> <input (keyup)='OTPer("third", "second")' [(ngModel)]="key[1]"
+                  class="m-2 text-center form-control form-control-solid rounded focus:border-blue-400 focus:shadow-outline"
+                  type="text" id="second" maxlength="1" /> <input (keyup)='OTPer("fourth", "third")'
+                  [(ngModel)]="key[2]"
+                  class="m-2 text-center form-control form-control-solid rounded focus:border-blue-400 focus:shadow-outline"
+                  type="text" id="third" maxlength="1" /> <input (keyup)='OTPer("fifth", "fourth")' [(ngModel)]="key[3]"
+                  class="m-2 text-center form-control form-control-solid rounded focus:border-blue-400 focus:shadow-outline"
+                  type="text" id="fourth" maxlength="1" /> <input (keyup)='OTPer("sixth", "fifth")' [(ngModel)]="key[4]"
+                  class="m-2 text-center form-control form-control-solid rounded focus:border-blue-400 focus:shadow-outline"
+                  type="text" id="fifth" maxlength="1" /> <input (keyup)='OTPer("finish","sixth")' [(ngModel)]="key[5]"
+                  class="m-2 text-center form-control form-control-solid rounded focus:border-blue-400 focus:shadow-outline"
+                  type="text" id="sixth" maxlength="1" /> </div>
+            </div>
+
+            <div
+              style="color: #999999; margin-top: 10px; font-size: 14px; display: flex; align-items: center; justify-content: space-between;">
+              <span style="flex: 60%;">{{"locale.Didn't get the SMS?"|translate}}</span>
+              <span style="text-align: end; flex: 40px;">
+                <span *ngIf="timer> 0" style="font-size: 12px;
+                color: #999999; margin-left: 10px;">{{'locale.Confirm your phone number'|translate}}({{timer}})</span>
+                <span *ngIf="timer == 0" (click)="resend()" style="font-size: 12px; color: #0067FF;">{{'locale.Resend Code'|translate}}</span>
+              </span>
+            </div>
+
+            <div style="display: flex; gap: 10px;margin-top: 30px;">
+              <div (click)="step = 0"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Back'|translate}} </div>
+              <div (click)="verified()"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Next'|translate}} </div>
+            </div>
+          </div>
+
+          <div *ngIf="step == 2">
+            <div style="margin-block: 20px; opacity: .5; color: white;">
+              {{'locale.Change Password'|translate}}
+            </div>
+
+            <div
+              style="padding: 15px 10px; font-size: 14px; border-radius: 10px; margin-top: 10px; display: flex; align-items: center; margin-bottom: 10px; border: 1px solid rgba(255, 255, 255, 0.5); color: white;">
+              <ion-input [(ngModel)]="user.password" class="ion-no-padding" [type]='show ? "text" : "password" '
+                placeholder="{{'locale.Password'|translate}}"> </ion-input>
+              <ion-icon (click)="show = !show" style="font-size: 20px;"
+                [name]="show ? 'eye-outline' : 'eye-off-outline'">
+              </ion-icon>
+            </div>
+
+            <div style="display: flex; gap: 10px;margin-top: 30px;">
+              <div (click)="step = 1"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Back'|translate}} </div>
+              <div (click)="complete()"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Confirm'|translate}} </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Login -->
+
+        <div style="width: 100vw; padding: 20px; transition: opacity 1s;" [ngStyle]="{'opacity': toshow == 1 ? 1 : 0}">
+
+          <div style="margin-block: 20px; opacity: .5; color: white;">{{'locale.Log in with mobile number'|translate}}
+          </div>
+
+          <ion-input [(ngModel)]="phone" (keypress)="numberOnlyValidation($event)" fill="solid" style="--padding-start: 10px; border: 1px solid rgba(255, 255, 255, 0.5);
+          font-size: 14px; border-radius: 10px; color: white; --padding-top:17px; --background: transparent; --padding-bottom:17px;"
+            placeholder="{{'locale.Mobile No. eg.'|translate}} 60" type="tel">
+          </ion-input>
+
+          <div 
+            style="padding: 15px 10px; font-size: 14px; border-radius:
+          10px; margin-top: 10px; display: flex; align-items: center ; border: 1px solid rgba(255, 255, 255, 0.5); color: white;">
+            <ion-input class="ion-no-padding" [type]='show ? "text" : "password"' [(ngModel)]="password"
+              placeholder="{{'locale.Password'|translate}}"> </ion-input>
+            <ion-icon (click)="show=!show" style="font-size: 20px;" [name]="show ? 'eye-outline' : 'eye-off-outline' ">
+            </ion-icon>
+          </div>
+
+          <div (click)="login()"
+            style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; margin-top: 30px;">
+            {{'locale.Log in'|translate}} </div>
+
+          <hr style="background-color: rgba(255, 255, 255, 0.5); margin-block: 20px;">
+
+          <div style="font-size: 12px; color: #ffffff80; display: flex; justify-content: space-between;">
+            <span (click)="forgotpassword()">{{'locale.Forgot Password'|translate}}</span>
+            <span (click)="signup()">{{'locale.Sign Up'|translate}}</span>
+          </div>
+
+        </div>
+
+        <!-- Sign up -->
+
+        <div style="width: 100vw; padding: 20px; transition: opacity 1s;" [ngStyle]="{'opacity': toshow == 0 ? 1 : 0}">
+
+          <div *ngIf="stepforward == 0">
+            <div style="margin-block: 20px; opacity: .5; color: white;">
+              {{'locale.Register with mobile number'|translate}}
+            </div>
+
+            <ion-input [(ngModel)]="user.contact"
+              style="--padding-start: 10px; background-color: transparent; font-size: 14px; border-radius: 10px; color: white; border: 1px solid rgba(255, 255, 255, 0.5); --padding-top:17px; --padding-bottom:17px;"
+              placeholder="{{'locale.Mobile No.'|translate}}"> </ion-input>
+
+            <div style="padding: 15px 10px;
+                background-color: transparent; font-size: 14px; border-radius: 10px; margin-top: 10px; display: flex; align-items:
+                center ; color: white; border: 1px solid rgba(255, 255, 255, 0.5);">
+              <ion-input [(ngModel)]="user.password" class="ion-no-padding" [type]='show ? "text" : "password" '
+                placeholder="{{'locale.Password'|translate}}"> </ion-input>
+              <ion-icon (click)="show=!show" style="font-size: 20px;" [name]="show ? 'eye-outline'
+                  : 'eye-off-outline' "> </ion-icon>
+            </div>
+            <div style="display: flex; align-items: center;
+              margin: 20px 0px; color: white;">
+              <ion-checkbox [(ngModel)]="terms" mode='ios' style='min-width: 26px; margin-right: 10px;'></ion-checkbox>
+              <div (click)="termers()" style="font-size: 13px;">{{'locale.By checking this box, you are agreeing to
+                our'|translate}} <span style="color: #0067FF;">{{'locale.Terms & Policies'|translate}}</span> </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;margin-top: 30px;">
+              <div (click)="back()"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Back'|translate}} </div>
+              <div (click)="nexterSignUp()"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Next'|translate}} </div>
+            </div>
+          </div>
+
+          <div *ngIf="stepforward == 1">
+            <div style="margin-block: 20px; opacity: .5; color: white;">
+              {{'locale.Confirm your phone number'|translate}}
+              <div style="font-size: 12px;">
+                {{'locale.Enter the 6
+                digit
+                code we sent via SMS to your mobile number'|translate}} <span style="font-weight:
+              bold;">+{{condis(user.contact)}}</span> {{'locale.within 2 minutes'|translate}}
+              </div>
+            </div>
+
+            <div class="mb-6 text-center" style="margin: 30px 0px; font-size: 20px; display: flex; align-items: center;
+          justify-content: center; ">
+              <div id="otp" class="flex justify-center"> <input (keyup)='OTPer("second", "first")' [(ngModel)]="key[0]"
+                  class="m-2 text-center form-control
+          form-control-solid rounded focus:border-blue-400 focus:shadow-outline" type="text" id="first"
+                  maxlength="1" />
+                <input (keyup)='OTPer("third", "second")' [(ngModel)]="key[1]" class="m-2
+          text-center form-control form-control-solid rounded focus:border-blue-400 focus:shadow-outline" type="text"
+                  id="second" maxlength="1" /> <input (keyup)='OTPer("fourth", "third")' [(ngModel)]="key[2]" class="m-2 text-center form-control form-control-solid rounded
+          focus:border-blue-400 focus:shadow-outline" type="text" id="third" maxlength="1" /> <input
+                  (keyup)='OTPer("fifth", "fourth")' [(ngModel)]="key[3]" class="m-2 text-center form-control
+          form-control-solid rounded focus:border-blue-400 focus:shadow-outline" type="text" id="fourth"
+                  maxlength="1" />
+                <input (keyup)='OTPer("sixth", "fifth")' [(ngModel)]="key[4]" class="m-2
+          text-center form-control form-control-solid rounded focus:border-blue-400 focus:shadow-outline" type="text"
+                  id="fifth" maxlength="1" /> <input (keyup)='OTPer("finish","sixth")' [(ngModel)]="key[5]" class="m-2 text-center form-control form-control-solid rounded
+          focus:border-blue-400 focus:shadow-outline" type="text" id="sixth" maxlength="1" />
+              </div>
+            </div>
+
+            <div
+              style="color: #999999; margin-top: 10px; font-size: 14px; display: flex; align-items: center; justify-content: space-between;">
+              <span style="flex: 60%;">{{"locale.Didn't get the SMS?"|translate}}</span>
+              <span style="text-align: end; flex: 40px;">
+                <span *ngIf="timer> 0" style="font-size: 12px;
+                color: #999999; margin-left: 10px;">{{'locale.Confirm your phone number'|translate}}({{timer}})</span>
+                <span *ngIf="timer == 0" (click)="resend()" style="font-size: 12px; color: #0067FF;">{{'locale.Resend
+                  Code'|translate}}</span>
+              </span>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 30px;">
+              <div (click)="stepforward = 0"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Back'|translate}} </div>
+              <div (click)="verifiedSignUp()"
+                style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; width: 50%;">
+                {{'locale.Confirm'|translate}} </div>
+            </div>
+          </div>
+
+          <!-- <div (click)="back()"
+            style="padding: 15px; border-radius: 30px; text-align: center; font-size: 14px; font-weight: 400;  color: white; background-color: #0067FF; margin-top: 20px; width: 50%; margin-right: auto;">
+            {{'locale.Back'|translate}} </div> -->
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div id="loginFloatTop"
+      style="background-color: rgba(1, 173, 200, 0.35); width: 85vw; height: 85vw; position: absolute; top: -20vh; right: -40vw; border-radius: 100%; filter: blur(80px); z-index: -1; transition: right 1s, transform .5s;">
+    </div>
+    <div id="loginFloatBottom"
+      style="background-color: #015bc835; width: 85vw; height: 85vw; position: absolute; bottom: -20vh; left: -40vw; border-radius: 100%; filter: blur(80px); z-index: -1; transition: left 1s, transform .5s;">
+    </div>
+
+  </div>
+
+  <span
+
+    style="position: fixed; color: rgba(255, 255, 255, 0.212); bottom: 20px; text-align: center; width: 100%; font-size:10px;">{{'locale.version'|translate}}
+    - 4.1.16</span>
+
+</ion-content>

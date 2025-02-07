@@ -1,0 +1,16 @@
+.accordion-content {
+    display: grid;
+    transition: grid-template-rows 500ms;
+
+    div {
+        overflow: hidden;
+    }
+}
+
+.accordion-panel {
+    font-size: 14px;
+    color: #FFF;
+    margin-top: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 15px;
+}

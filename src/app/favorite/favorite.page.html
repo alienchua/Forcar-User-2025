@@ -1,0 +1,84 @@
+<ion-content style="--background: #002152;">
+  <div id="favFloatTop"
+    style="background-color: rgba(1, 173, 200, 0.2); width: 140vw; height: 140vw; position: absolute; top: -40vh; right: -50vw; border-radius: 100%; filter: blur(80px); z-index: -1; transition: right 1s, transform .5s;">
+  </div>
+  <div id="favFloatBottom"
+    style="background-color: rgba(1, 173, 200, 0.15); width: 80vw; height: 80vw; position: absolute; bottom: -0vh; left: -30vw; border-radius: 100%; filter: blur(80px); z-index: -1; transition: left 1s, transform .5s;">
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between;padding: 15px;">
+    <ion-icon (click)="nav.pop()" style="font-size: 25px; color: #FFF;" name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium'; color: #FFF;">{{'locale.Breakdown Support'|translate}}
+    </div>
+    <ion-icon name=""></ion-icon>
+  </div>
+
+  <div style="position: relative;">
+    <!-- <h6 style="font-size: 18px; font-family: 'Gotham Medium'; color: #FFF; padding-inline: 15px; max-width:29ch;">
+      {{"locale.Car breakdown? Don't worry, we've got your back!" | translate}}</h6> -->
+    <div [class.fade-in-bottom]="!firstLoad" style="display: flex; justify-content: center; gap: 10px;">
+      <!-- <img src="assets/itman.png" alt="" style="display: block;">
+      <img src="assets/tyreman.png" alt="" style="display: block;"> -->
+      <img src="assets/worry.png" alt="" style="display: block; width: 65%; max-width: 300px;">
+    </div>
+  </div>
+
+  <div style="color: white; padding: 15px;">
+
+    <h6 style="margin-bottom: 20px; font-family: 'Gotham Medium';">{{'locale.Choose your aid'|translate}}</h6>
+
+    <!-- <div style="background-color: #FFB800; border-radius: 20px; position: relative; padding: 16px; color: #012355;"
+      (click)="nav.navigateForward('forsupportbattery')">
+      <div style="max-width: 60%;">
+        <div style="font-size: 20px; font-family: 'Gotham Medium'; font-family:'Gotham Black', sans-serif;">{{'locale.Car Battery'|translate}}</div>
+        <p style="margin-block: 10px 5px; font-size: 14px; font-family: 'Gotham Medium'; width: 20ch;">
+        {{'locale.aidforbattery' | translate}}
+        </p>
+      </div>
+      <img src="assets/battery3D.png" alt="Battery"
+        style="position: absolute; right: 0; top: -15%; width: 40%; transform: scaleX(-1);">
+    </div> -->
+
+    <div
+      style="background-color: #ff9c7e; border-radius: 20px; position: relative; padding: 16px; color: #012355; margin-bottom: 15px; min-height: 130px;"
+      (click)="nav.navigateForward('forsupportemergencycall')">
+      <img src="assets/emergencycall.png" alt="Battery"
+        style="width: 30%; float: right; margin-top: -30px; margin-right: -25px; max-width: 100px;">
+
+      <div style="font-size: 20px; font-family: 'Gotham Medium';">{{'locale.Emergency Hotline' | translate}}</div>
+      <div style="margin-block: 10px 5px; font-size: 16px; " >
+        {{'locale.aidforemergencyhotline' | translate}}
+        <br>{{'locale.Quick and easy!' | translate}}
+      </div>
+
+    </div>
+
+
+    <div
+      style="background-color: #7effff; border-radius: 20px; position: relative; padding: 16px; color: #012355; margin-bottom: 15px; min-height: 130px;"
+      (click)="nav.navigateForward('forsupporttowingcall')">
+      <img src="assets/sos.png" alt="Battery" style="width: 30%; float: right; margin-top: -30px; margin-right: -25px; max-width: 100px;">
+
+      <div style="font-size: 20px; font-family: 'Gotham Medium';">{{'locale.Towing Hotline' | translate}}</div>
+      <div style="margin-block: 10px 5px; font-size: 16px; " >
+        {{'locale.aidfortowinghotline' | translate}}
+      </div>
+
+    </div>
+
+    <div
+      style="background-color: #FFB800; border-radius: 20px; position: relative; padding: 16px; color: #012355; margin-bottom: 15px; min-height: 130px;"
+      (click)="nav.navigateForward('forsupportbattery')">
+      <img src="assets/battery3D.png" alt="Battery"
+        style="width: 30%; transform: scaleX(-1); float: right; margin-top: -30px; margin-right: -25px; max-width: 100px;">
+
+      <div style="font-size: 20px; font-family: 'Gotham Medium';">{{'locale.Car
+        Battery'|translate}}</div>
+      <div style="margin-block: 10px 5px; font-size: 16px; " >
+        {{'locale.aidforbattery' | translate}}
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

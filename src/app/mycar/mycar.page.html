@@ -1,0 +1,136 @@
+<ion-content style='--background: #002152;'>
+
+  <div id="mycarFloatTop"
+    style="background-color: rgba(1, 173, 200, 0.35); width: 140vw; height: 140vw; position: absolute; top: -40vh; right: -50vw; border-radius: 100%; filter: blur(80px); z-index: -1; transition: right 1s, transform .5s;">
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between;padding: 15px;">
+    <ion-icon (click)="back()" style="font-size: 25px; color: #FFF;" name="chevron-back-outline"></ion-icon>
+    <div style="font-size: 18px; font-family: 'Gotham Medium'; color: #FFF;">{{'locale.My Cars'|translate}}</div>
+    <ion-icon *ngIf="!edit" (click)="option()" style="font-size: 20px;color: #FFF;" name="ellipsis-vertical"></ion-icon>
+    <ion-icon *ngIf="edit" (click)="edit =! edit" style="font-size: 20px;color: #FFF;" name="checkmark"></ion-icon>
+  </div>
+
+  <div style='width:100%;display:flex;flex-wrap: wrap;padding-left:15px; margin-top: 10px;'>
+    <div *ngFor='let x of (cars || []);let i = index' style='margin-right:15px;
+    margin-bottom:15px; background-color:white; position: relative; box-shadow: 0px 0px 15px rgba(0, 123, 200, 0.2);
+     border-radius:5px; border-radius: 30px; padding: 15px; width: 100%;'>
+
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div (click)="tocardetails(x)">
+          <div style="font-family: 'Gotham Medium'; font-size: 18px; color: #09223C; text-transform: uppercase;">{{x.carplate}}
+            {{x.year}}</div>
+          <div style="font-size: 13px; color: #0251C8;margin-top: 5px;">{{x.brand_name}} {{x.model}}</div>
+        </div>
+
+        <img (click)="tocardetails(x)" style="height: 90px; text-align: center;"
+          src="{{x.brand_logo || 'assets/icon/icon.png'}}" alt="">
+      </div>
+
+      <ion-icon *ngIf="edit" (click)="delete(x)" style="color: #ff5f5f; position: absolute; font-size: 20px;
+      top: 15px; right: 15px;" name="trash"></ion-icon>
+    </div>
+  </div>
+
+  <div *ngIf="!lengthof(cars)"
+    style="display: grid; place-items: center; height: 70vh;">
+    <div>
+      <img style="height: 120px;object-fit: cover;border-radius: 7px 7px 0 0; display: block; margin: auto;" src="assets/empty.png">
+      <div style="margin-top: 15px; font-size: 14px; color: white;">{{'locale.No record found. Please'|translate}}
+        <span (click)="onCreate()" style="text-decoration: underline; color: #7eaaec;">{{'locale.add
+          car'|translate}}</span>
+      </div>
+    </div>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" (click)="create = true;" *ngIf="!create && !edit">
+    <ion-fab-button style="--background:#0067FF; --color: white;">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<div [ngClass]="create ? 'bottom' : 'bottomx'"
+  style="position: fixed; left: 0;background: rgba(0, 0, 0, 0.50);   width: 100%; height: 100%;backdrop-filter: blur(3px); transition: .2s;">
+  <div
+    style="height: 85%;width: 100%;position: fixed;bottom: 0; left: 0;    z-index: 110;background-color: #FFF;border-radius: 30px 30px 0 0;padding: 0 20px 20px 20px; overflow-y: scroll;">
+    <ion-icon (click)="closeCreate()" style="font-size: 25px; color: #0067FF; padding: 15px 0 0 10px;"
+      name="close-outline"></ion-icon>
+    <div style="color: #0067FF;">
+      <div style="display: flex; align-items: center">
+
+        <div style="padding: 0 15px;margin-top: 20px; width: 50%;">
+          <div style="font-size: 14px;font-weight: 500;">{{'locale.Car Brand'|translate}} <span
+              style="color: red;">*</span></div>
+
+          <div (click)="selector()"
+            style="height: 40px;border-radius: 10px; display: flex; align-items: center; padding: 10px; margin-top: 5px;--padding-start: 10px;font-size: 12px;font-weight: 450; background-color: #C8DEFF;">
+            {{ brandname.name || ('locale.Car Brand'|translate)}} </div>
+        </div>
+
+        <!-- <div *ngIf="brandname" style="padding: 0 15px;margin-top: 20px;  width: 50%;">
+          <div style="font-size: 14px;font-weight: 500;">{{'locale.Car Model'|translate}} <span
+              style="color: red;">*</span></div>
+          <ion-select *ngIf="lengthof(modellist)" placeholder="Car Model" [(ngModel)]="modelname"
+            style="height: 40px;background-color: #C8DEFF;border-radius: 10px;margin-top: 5px; --padding-start: 10px;font-size: 12px;font-weight: 450;">
+            <ion-select-option *ngFor="let x of modellist" value="{{x}}">{{x}}</ion-select-option>
+          </ion-select>
+
+          <ion-input *ngIf="!lengthof(modellist) " placeholder="{{'locale.Car Model'|translate}}"
+            [(ngModel)]="modelname"
+            style="height: 40px;background-color:#C8DEFF;border-radius: 10px;margin-top: 5px;--padding-start: 10px;font-size: 12px;font-weight: 450;">
+          </ion-input>
+        </div> -->
+
+        <div *ngIf="brandname" style="padding: 0 15px;margin-top: 20px;  width: 50%;"
+          [ngStyle]="{'opacity': brandname?.name ? 1 : .5}">
+          <div style="font-size: 14px;font-weight: 500;">{{'locale.Car Model'|translate}} <span
+              style="color: red;">*</span></div>
+          <div (click)="brandname.name ? selector2() : null"
+            style="height: 40px;background-color: #C8DEFF;  display: flex; align-items: center; padding: 10px; border-radius: 10px;margin-top: 5px;--padding-start: 10px;font-size: 12px;font-weight: 450;">
+            {{ modelname || ('locale.Car Model'|translate)}} </div>
+        </div>
+
+      </div>
+      <div *ngIf="modelname == 'Others'" style="padding: 0 15px;margin-top: 10px;">
+        <div style="font-size: 14px;font-weight: 500;">{{'locale.Car Model'|translate}} <span
+            style="color: red;">*</span></div>
+        <ion-input placeholder="{{'locale.Car Model'|translate}}" [(ngModel)]="modelname2"
+          style="height: 40px;background-color: #C8DEFF;border-radius: 10px;margin-top: 5px;--padding-start: 10px;font-size: 12px;font-weight: 450;">
+        </ion-input>
+      </div>
+      <div style="padding: 0 15px;margin-top: 10px;">
+        <div style="font-size: 14px;font-weight: 500;">{{'locale.Car Plate'|translate}} <span
+            style="color: red;">*</span></div>
+        <ion-input placeholder="{{'locale.Car Plate'|translate}}" [(ngModel)]="addcars.carplate" (ionChange)="toUpper()"
+          style="height: 40px;background-color:#C8DEFF;border-radius: 10px;margin-top: 5px;--padding-start: 10px;font-size: 12px;font-weight: 450; text-transform: capitalize;">
+        </ion-input>
+      </div>
+      <div style="padding: 0 15px;margin-top: 10px;">
+        <div style="font-size: 14px;font-weight: 500;">{{'locale.Car Year'|translate}} <span
+            style="color: red;">*</span>
+        </div>
+        <ion-input placeholder="{{'locale.Car Year'|translate}}" [(ngModel)]="addcars.year" type="tel"
+          style="height: 40px;background-color: #C8DEFF;border-radius: 10px;margin-top: 5px;--padding-start: 10px;font-size: 12px;font-weight: 450;">
+        </ion-input>
+      </div>
+      <div style="padding: 0 15px;margin-top: 10px;">
+        <div style="font-size: 14px;font-weight: 500;">{{'locale.Color'|translate}}</div>
+        <ion-input placeholder="{{'locale.Color'|translate}}" [(ngModel)]="addcars.color"
+          style="height: 40px;background-color: #C8DEFF;border-radius: 10px;margin-top: 5px;--padding-start: 10px;font-size: 12px;font-weight: 450; text-transform: capitalize;">
+        </ion-input>
+      </div>
+      <div style="padding: 0 15px;margin-top: 10px;">
+        <div style="font-size: 14px;font-weight: 500;">{{'locale.Remarks'|translate}} </div>
+        <ion-textarea [(ngModel)]="addcars.remark" placeholder="({{'locale.Optional'|translate}})" auto-grow="true"
+          style="min-height: 80px;margin-top: 5px;--padding-start: 10px; --padding-end: 10px; background-color: #C8DEFF;border-radius: 10px;font-size: 12px;font-weight: 450; --placeholder-color:#0067FF;">
+        </ion-textarea>
+      </div>
+      <div style="color: white;padding: 10px; margin-top: 10px;">
+        <div (click)="addcar()"
+          style="width: 100%;height: 100%;background: #0067FF;display: flex;justify-content: center;align-items: center; border-radius: 30px;font-size: 14px;font-family: 'Gotham Medium'; padding: 16px 10px;">
+          {{'locale.Add'|translate}} </div>
+      </div>
+    </div>
+  </div>
+</div>
