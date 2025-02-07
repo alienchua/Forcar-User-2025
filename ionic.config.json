@@ -1,0 +1,7 @@
+{
+  "name": "forcar-front",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
