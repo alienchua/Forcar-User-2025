@@ -61,6 +61,8 @@ export class ForcarePage implements OnInit {
           this.user = f['data']
         })
 
+        this.dataer()
+
         try {
           const geo = await Geolocation.checkPermissions();
           if (geo.location == 'denied' || geo.coarseLocation == 'denied') {

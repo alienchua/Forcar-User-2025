@@ -69,14 +69,22 @@ export class Tab2Page implements OnInit {
             console.log(this.appointment)
           })
 
-          this.http.post('https://forcar.vsnap.my/selectuserquotations', { userid: a.uid }).subscribe(f => {
+          this.http.post('https://api.forcar.com.my:3000/selectuserquotations', { userid: a.uid }).subscribe(f => {
             this.quotation = f['data'].filter(a => a['status'] == 'Complete' || a['status'] == 'Pending' || a['status'] == 'Rejected').sort((a, b) => a.appointment_date - b.appointment_date)
             f['data'] ? this.loadedQuotation = true : '';
           })
 
-          this.http.post('https://forcar.vsnap.my/selectuserorders', { userid: a.uid }).subscribe(f => {
+          this.http.post('https://api.forcar.com.my:3000/selectuserorders', { userid: a.uid }).subscribe(f => {
             this.invoice = f['data'].sort((a, b) => b.date - a.date);
             f['data'] ? this.loadedInv = true : '';
+
+            console.log(this.invoice[0])
+            let temp = this.invoice[0]
+
+            // console.log(temp['price'])
+            // console.log(temp['total_recieve'])
+            // console.log(temp['voucher_discount'])
+
           })
 
         }
@@ -165,7 +173,8 @@ export class Tab2Page implements OnInit {
   }
 
   checkfullpaid(x) {
-    return Math.round(x['price'] - x['total_recieve']) - Math.round(x['voucher_discount'] || 0) > 0
+    // console.log( Math.round(x['price'] - x['total_recieve']) - Math.round(x['voucher_discount'] || 0) )
+    return Math.round(x['price'] - x['total_recieve']) - Math.round(x['voucher_discount'] || x['voucherdiscount'] || 0) > 0
   }
 
   vouchercounter(x) {

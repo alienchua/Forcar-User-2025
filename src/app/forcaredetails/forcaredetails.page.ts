@@ -87,6 +87,7 @@ export class ForcaredetailsPage implements OnInit {
   availableServices = [];
   ngOnInit() {
 
+    console.log('test')
     this.datetime.datetime = new Date().toISOString();
 
     this.bento.getTriggerer().subscribe(a => {

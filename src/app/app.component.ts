@@ -24,7 +24,7 @@ import { environment } from 'src/environments/environment';
 export class AppComponent {
 
 
-  version_appstore = '040116';
+  version_appstore = '040123';
 
   constructor(private platform: Platform, private storage: Storage, private fcm: FcmService) {
     this.storage.create();

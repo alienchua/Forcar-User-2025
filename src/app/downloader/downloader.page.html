@@ -110,7 +110,7 @@
             <div
               style="display: flex; align-items: center; justify-content: space-between;padding: 0px 15px;">
               <div>Voucher (-)</div>
-              <div> {{ vouchercounter(order).toFixed(2)}}</div>
+              <div> {{ (vouchercounter(order) + order.voucher_discount2).toFixed(2)}}</div>
             </div>
             <div
               style="display: flex; align-items: center; justify-content: space-between;padding: 0px 15px;">
@@ -120,13 +120,13 @@
             <div
               style="display: flex; align-items: center; justify-content: space-between;padding: 0px 15px;">
               <div>Rounding</div>
-              <div>{{ (rounding((getsubtotal() - (order.offer || 0) - vouchercounter(order))) -
-                (getsubtotal() - (order.offer || 0) - vouchercounter(order))).toFixed(2) }}</div>
+              <div>{{ (rounding((getsubtotal() - (order.offer || 0) - vouchercounter(order) - order.voucher_discount2 )) -
+                (getsubtotal() - (order.offer || 0) - vouchercounter(order) - order.voucher_discount2)).toFixed(2) }}</div>
             </div>
             <div
               style="display: flex; align-items: center; justify-content: space-between; font-weight: 600; background:#D9D9D9; padding: 10px 15px;">
               <div>Total Payable</div>
-              <div style="margin-left: 10px;">{{ rounding((getsubtotal() - order.offer - vouchercounter(order))).toFixed(2) }}</div>
+              <div style="margin-left: 10px;">{{ rounding((getsubtotal() - order.offer - vouchercounter(order) - order.voucher_discount2)).toFixed(2) }}</div>
             </div>
           </div>
         </div>

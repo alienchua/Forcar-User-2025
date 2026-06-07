@@ -1,13 +1,24 @@
 <ion-content style='--background: #002152;' [fullscreen]="true">
 
 
-  <swiper-container *ngIf="lengthof(vendor)" pager="true" style="z-index: -1;">
+  <!-- <swiper-container *ngIf="lengthof(vendor)" pager="true" style="z-index: -1;">
     <swiper-slide *ngFor="let x of parser(vendor.photo)" style="height: 32vh; position: relative; z-index: -1;">
       <img src="{{x?.name}}"
         style="height: 100%; width: 100%; object-fit: cover; position: absolute; top: 0px; z-index: 0; filter: blur(5px); "
         alt=""> <img src="{{x?.name}}" style="width: 100%; object-fit: cover; z-index: 100;" alt="">
     </swiper-slide>
-  </swiper-container>
+  </swiper-container> -->
+  <ion-slides  style='width:100%;height:100%;border-bottom:3px solid white;' mode="ios" pager="ios">
+    <ion-slide *ngFor="let x of (parser(vendor.photo)); let i = index"
+      style="height: 32vh;position: relative; z-index: -1">
+      <div
+        style="display: flex;align-items: center;justify-content: center;width:100vw; height:calc(100vw);position: relative;background:black;">
+        <img src="{{x.name}}" alt=""
+          style="height: 100%; width: 100%; object-fit: cover; position: absolute; top: 0px; z-index: 0; ">
+      </div>
+
+    </ion-slide>
+  </ion-slides>
 
   <!-- Back / Heart -->
   <div style="width:100%;height:35px; border-radius: 100%; position: absolute;top: 10px;left: 0; padding: 10px 15px;
@@ -123,7 +134,7 @@
 
       </div>
 
-      <!-- <div *ngIf="!lengthof(vendor.operation_day)">
+      <div *ngIf="!lengthof(vendor.operation_day)">
 
         <div *ngFor="let x of operationHour" style="display: flex;margin-top: 10px;">
 
@@ -137,7 +148,7 @@
 
         </div>
 
-      </div> -->
+      </div>
 
     </div>
 
